@@ -273,6 +273,16 @@ export async function buildModernPortal(outputDirArg) {
     .filter-bar { display:none; align-items:center; gap:10px; margin:0 0 16px; font-size:13.5px; font-weight:700; }
     .filter-bar.on { display:flex; }
     .clear-filter { border:1px solid var(--border); background:var(--surface); border-radius:999px; padding:6px 14px; font-weight:700; cursor:pointer; font-family:inherit; }
+    .toolbar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:0 0 18px; }
+    .toolbar select, .toolbar label { font-family:inherit; font-size:13px; font-weight:700; }
+    .toolbar select { border:1px solid var(--border); background:var(--surface); border-radius:999px; padding:8px 12px; color:var(--text); cursor:pointer; }
+    .toolbar label { display:inline-flex; gap:6px; align-items:center; cursor:pointer; color:var(--muted); }
+    .hero-stats { display:flex; gap:26px; margin-top:26px; flex-wrap:wrap; }
+    .hero-stats div b { display:block; font-family:'Fraunces',serif; font-size:24px; color:var(--navy); }
+    .hero-stats div span { font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
+    .footer-links { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-bottom:10px; }
+    .footer-links a { color:#E7DCCB; text-decoration:none; font-weight:700; }
+    .footer-links a:hover { color:var(--copper); }
     .empty-state { display:none; text-align:center; color:var(--muted); padding:40px 0; font-weight:600; }
 
     /* Spotlight Hero */
@@ -358,6 +368,11 @@ export async function buildModernPortal(outputDirArg) {
           <h1 data-i18n="heroTitle">Calm, Practical Guides for Everyday Living</h1>
           <p data-i18n="heroText">Thoughtfully structured books on home organization, mindful finance, caregiving, and balanced living — available in digital and print editions worldwide.</p>
           <a href="#catalog-books" class="btn-copper" data-i18n="explore">Explore Books</a>
+          <div class="hero-stats">
+            <div><b>${catalogSeries.reduce((n,s)=>n+s.booksCount,0)}</b><span data-i18n="booksWord">books</span></div>
+            <div><b>${catalogSeries.length}</b><span data-i18n="series">Series</span></div>
+            <div><b>4</b><span>EN \u00b7 DE \u00b7 FR \u00b7 IT</span></div>
+          </div>
         </div>
         ${spotlight ? `
         <div class="spotlight-card">
@@ -374,11 +389,20 @@ export async function buildModernPortal(outputDirArg) {
       <div class="section-head" id="catalog-books">
         <h2 data-i18n="featured">Featured &amp; Latest Books</h2><span id="booksCount" style="font-size:13px;color:var(--muted);font-weight:700;"></span>
       </div>
+      <div class="toolbar">
+        <select id="sortSelect" onchange="applySort()" aria-label="Sort">
+          <option value="series" data-i18n-opt="sortSeries">Sort: by series</option>
+          <option value="title" data-i18n-opt="sortTitle">Sort: title A-Z</option>
+          <option value="priceAsc" data-i18n-opt="sortPriceAsc">Sort: price low-high</option>
+          <option value="priceDesc" data-i18n-opt="sortPriceDesc">Sort: price high-low</option>
+        </select>
+        <label><input type="checkbox" id="onlyBuyable" onchange="filterCatalog()"> <span data-i18n="onlyBuyable">Available to buy only</span></label>
+      </div>
       <div class="filter-bar" id="filterBar"><span id="filterLabel"></span><button class="clear-filter" onclick="clearSeriesFilter()" data-i18n="showAll">Show all books</button></div>
       <div class="empty-state" id="emptyState" data-i18n="noResults">No books match your search.</div>
       <section class="books-grid" id="booksGrid">
         ${catalogSeries.flatMap(s => s.books).map(b => `
-          <article class="book-card" data-series="${esc(b.seriesId)}" data-editions="${esc(JSON.stringify(b.editions.map(e=>({lang:e.langCode,title:e.title,cover:e.coverImg,price:e.price,landing:e.landingUrl,amazon:e.amazonUrl,apple:e.appleBooksUrl,google:e.googlePlayUrl,d2d:e.draft2digitalUrl}))))}" data-title="${esc((b.title + ' ' + b.seriesTitle + ' ' + b.editions.map(e=>e.title).join(' ')).toLowerCase())}">
+          <article class="book-card" data-series="${esc(b.seriesId)}" data-buyable="${b.hasBuyLink ? 1 : 0}" data-price="${esc(b.fromPrice)}" data-sort-title="${esc(b.title.toLowerCase())}" data-editions="${esc(JSON.stringify(b.editions.map(e=>({lang:e.langCode,title:e.title,cover:e.coverImg,price:e.price,landing:e.landingUrl,amazon:e.amazonUrl,apple:e.appleBooksUrl,google:e.googlePlayUrl,d2d:e.draft2digitalUrl}))))}" data-title="${esc((b.title + ' ' + b.seriesTitle + ' ' + b.editions.map(e=>e.title).join(' ')).toLowerCase())}">
             <a class="book-cover" href="./${esc(b.id)}/"><img src="${esc(b.coverImg)}" alt="${esc(b.title)}" loading="lazy"></a>
             <a class="book-title" href="./${esc(b.id)}/">${esc(b.title)}</a>
             <p class="book-blurb">${esc(b.blurb)}</p>
@@ -408,16 +432,24 @@ export async function buildModernPortal(outputDirArg) {
   </main>
 
   <footer class="site-footer">
-    <div class="container">&copy; 2026 S.F.H PRESS. All rights reserved.</div>
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://www.facebook.com/SFHBooks" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://www.instagram.com/sfhbooks/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.youtube.com/@SFHBooks" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.tiktok.com/@user1439221320173" target="_blank" rel="noopener noreferrer">TikTok</a>
+      </div>
+      &copy; 2026 S.F.H PRESS. All rights reserved.
+    </div>
   </footer>
 
   <script>
     const I18N = {
-      en:{home:'Home',books:'Books',series:'Series',eyebrow:'S.F.H PRESS \u2022 OFFICIAL CATALOG',heroTitle:'Calm, Practical Guides for Everyday Living',heroText:'Thoughtfully structured books on home organization, mindful finance, caregiving, and balanced living \u2014 available in digital and print editions worldwide.',explore:'Explore Books',featured:'Featured & Latest Books',bookSeries:'Book Series',booksWord:'books',editions:'editions',preview:'Preview',search:'Search books or series...',showAll:'Show all books',noResults:'No books match your search.',showing:'Showing'},
-      de:{home:'Start',books:'B\u00fccher',series:'Reihen',eyebrow:'S.F.H PRESS \u2022 OFFIZIELLER KATALOG',heroTitle:'Ruhige, praktische Ratgeber f\u00fcr den Alltag',heroText:'Sorgf\u00e4ltig strukturierte B\u00fccher \u00fcber Haushalt, Finanzen, Pflege und ausgeglichenes Leben \u2014 weltweit als E-Book und Print erh\u00e4ltlich.',explore:'B\u00fccher entdecken',featured:'Empfohlene & neue B\u00fccher',bookSeries:'Buchreihen',booksWord:'B\u00fccher',editions:'Ausgaben',preview:'Vorschau',search:'B\u00fccher oder Reihen suchen...',showAll:'Alle B\u00fccher zeigen',noResults:'Keine B\u00fccher gefunden.',showing:'Angezeigt'},
-      fr:{home:'Accueil',books:'Livres',series:'S\u00e9ries',eyebrow:'S.F.H PRESS \u2022 CATALOGUE OFFICIEL',heroTitle:'Des guides calmes et pratiques pour le quotidien',heroText:'Des livres soigneusement structur\u00e9s sur la maison, les finances, les aidants et l\u2019\u00e9quilibre de vie \u2014 disponibles en num\u00e9rique et en papier dans le monde entier.',explore:'D\u00e9couvrir les livres',featured:'Livres \u00e0 la une & nouveaut\u00e9s',bookSeries:'S\u00e9ries de livres',booksWord:'livres',editions:'\u00e9ditions',preview:'Aper\u00e7u',search:'Rechercher un livre ou une s\u00e9rie...',showAll:'Tous les livres',noResults:'Aucun livre trouv\u00e9.',showing:'Affich\u00e9s'},
-      it:{home:'Home',books:'Libri',series:'Serie',eyebrow:'S.F.H PRESS \u2022 CATALOGO UFFICIALE',heroTitle:'Guide calme e pratiche per la vita quotidiana',heroText:'Libri strutturati con cura su casa, finanze, assistenza e vita equilibrata \u2014 disponibili in digitale e in stampa in tutto il mondo.',explore:'Esplora i libri',featured:'Libri in evidenza & novit\u00e0',bookSeries:'Serie di libri',booksWord:'libri',editions:'edizioni',preview:'Anteprima',search:'Cerca libri o serie...',showAll:'Mostra tutti i libri',noResults:'Nessun libro trovato.',showing:'Visualizzati'},
-      ar:{home:'\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629',books:'\u0627\u0644\u0643\u062a\u0628',series:'\u0627\u0644\u0633\u0644\u0627\u0633\u0644',eyebrow:'S.F.H PRESS \u2022 \u0627\u0644\u0643\u062a\u0627\u0644\u0648\u062c \u0627\u0644\u0631\u0633\u0645\u064a',heroTitle:'\u0623\u062f\u0644\u0629 \u0647\u0627\u062f\u0626\u0629 \u0648\u0639\u0645\u0644\u064a\u0629 \u0644\u0644\u062d\u064a\u0627\u0629 \u0627\u0644\u064a\u0648\u0645\u064a\u0629',heroText:'\u0643\u062a\u0628 \u0645\u0646\u0638\u0645\u0629 \u0628\u0639\u0646\u0627\u064a\u0629 \u0641\u064a \u062a\u0646\u0638\u064a\u0645 \u0627\u0644\u0645\u0646\u0632\u0644 \u0648\u0627\u0644\u0645\u0627\u0644 \u0648\u0627\u0644\u0631\u0639\u0627\u064a\u0629 \u0648\u0627\u0644\u062a\u0648\u0627\u0632\u0646.',explore:'\u0627\u0633\u062a\u0643\u0634\u0641 \u0627\u0644\u0643\u062a\u0628',featured:'\u0643\u062a\u0628 \u0645\u0645\u064a\u0632\u0629 \u0648\u062c\u062f\u064a\u062f\u0629',bookSeries:'\u0633\u0644\u0627\u0633\u0644 \u0627\u0644\u0643\u062a\u0628',booksWord:'\u0643\u062a\u0628',editions:'\u0637\u0628\u0639\u0627\u062a',preview:'\u0645\u0639\u0627\u064a\u0646\u0629',search:'\u0627\u0628\u062d\u062b \u0639\u0646 \u0643\u062a\u0627\u0628 \u0623\u0648 \u0633\u0644\u0633\u0644\u0629...',showAll:'\u0639\u0631\u0636 \u0643\u0644 \u0627\u0644\u0643\u062a\u0628',noResults:'\u0644\u0627 \u062a\u0648\u062c\u062f \u0643\u062a\u0628 \u0645\u0637\u0627\u0628\u0642\u0629.',showing:'\u064a\u0639\u0631\u0636'}
+      en:{sortSeries:'Sort: by series',sortTitle:'Sort: title A-Z',sortPriceAsc:'Sort: price low-high',sortPriceDesc:'Sort: price high-low',onlyBuyable:'Available to buy only',home:'Home',books:'Books',series:'Series',eyebrow:'S.F.H PRESS \u2022 OFFICIAL CATALOG',heroTitle:'Calm, Practical Guides for Everyday Living',heroText:'Thoughtfully structured books on home organization, mindful finance, caregiving, and balanced living \u2014 available in digital and print editions worldwide.',explore:'Explore Books',featured:'Featured & Latest Books',bookSeries:'Book Series',booksWord:'books',editions:'editions',preview:'Preview',search:'Search books or series...',showAll:'Show all books',noResults:'No books match your search.',showing:'Showing'},
+      de:{sortSeries:'Sortierung: nach Reihe',sortTitle:'Sortierung: Titel A-Z',sortPriceAsc:'Sortierung: Preis aufsteigend',sortPriceDesc:'Sortierung: Preis absteigend',onlyBuyable:'Nur k\u00e4uflich',home:'Start',books:'B\u00fccher',series:'Reihen',eyebrow:'S.F.H PRESS \u2022 OFFIZIELLER KATALOG',heroTitle:'Ruhige, praktische Ratgeber f\u00fcr den Alltag',heroText:'Sorgf\u00e4ltig strukturierte B\u00fccher \u00fcber Haushalt, Finanzen, Pflege und ausgeglichenes Leben \u2014 weltweit als E-Book und Print erh\u00e4ltlich.',explore:'B\u00fccher entdecken',featured:'Empfohlene & neue B\u00fccher',bookSeries:'Buchreihen',booksWord:'B\u00fccher',editions:'Ausgaben',preview:'Vorschau',search:'B\u00fccher oder Reihen suchen...',showAll:'Alle B\u00fccher zeigen',noResults:'Keine B\u00fccher gefunden.',showing:'Angezeigt'},
+      fr:{sortSeries:'Tri : par s\u00e9rie',sortTitle:'Tri : titre A-Z',sortPriceAsc:'Tri : prix croissant',sortPriceDesc:'Tri : prix d\u00e9croissant',onlyBuyable:'Disponibles \u00e0 l\u2019achat',home:'Accueil',books:'Livres',series:'S\u00e9ries',eyebrow:'S.F.H PRESS \u2022 CATALOGUE OFFICIEL',heroTitle:'Des guides calmes et pratiques pour le quotidien',heroText:'Des livres soigneusement structur\u00e9s sur la maison, les finances, les aidants et l\u2019\u00e9quilibre de vie \u2014 disponibles en num\u00e9rique et en papier dans le monde entier.',explore:'D\u00e9couvrir les livres',featured:'Livres \u00e0 la une & nouveaut\u00e9s',bookSeries:'S\u00e9ries de livres',booksWord:'livres',editions:'\u00e9ditions',preview:'Aper\u00e7u',search:'Rechercher un livre ou une s\u00e9rie...',showAll:'Tous les livres',noResults:'Aucun livre trouv\u00e9.',showing:'Affich\u00e9s'},
+      it:{sortSeries:'Ordina: per serie',sortTitle:'Ordina: titolo A-Z',sortPriceAsc:'Ordina: prezzo crescente',sortPriceDesc:'Ordina: prezzo decrescente',onlyBuyable:'Solo acquistabili',home:'Home',books:'Libri',series:'Serie',eyebrow:'S.F.H PRESS \u2022 CATALOGO UFFICIALE',heroTitle:'Guide calme e pratiche per la vita quotidiana',heroText:'Libri strutturati con cura su casa, finanze, assistenza e vita equilibrata \u2014 disponibili in digitale e in stampa in tutto il mondo.',explore:'Esplora i libri',featured:'Libri in evidenza & novit\u00e0',bookSeries:'Serie di libri',booksWord:'libri',editions:'edizioni',preview:'Anteprima',search:'Cerca libri o serie...',showAll:'Mostra tutti i libri',noResults:'Nessun libro trovato.',showing:'Visualizzati'},
+      ar:{home:'\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629',books:'\u0627\u0644\u0643\u062a\u0628',series:'\u0627\u0644\u0633\u0644\u0627\u0633\u0644',eyebrow:'S.F.H PRESS \u2022 \u0627\u0644\u0643\u062a\u0627\u0644\u0648\u062c \u0627\u0644\u0631\u0633\u0645\u064a',heroTitle:'\u0623\u062f\u0644\u0629 \u0647\u0627\u062f\u0626\u0629 \u0648\u0639\u0645\u0644\u064a\u0629 \u0644\u0644\u062d\u064a\u0627\u0629 \u0627\u0644\u064a\u0648\u0645\u064a\u0629',heroText:'\u0643\u062a\u0628 \u0645\u0646\u0638\u0645\u0629 \u0628\u0639\u0646\u0627\u064a\u0629 \u0641\u064a \u062a\u0646\u0638\u064a\u0645 \u0627\u0644\u0645\u0646\u0632\u0644 \u0648\u0627\u0644\u0645\u0627\u0644 \u0648\u0627\u0644\u0631\u0639\u0627\u064a\u0629 \u0648\u0627\u0644\u062a\u0648\u0627\u0632\u0646.',explore:'\u0627\u0633\u062a\u0643\u0634\u0641 \u0627\u0644\u0643\u062a\u0628',featured:'\u0643\u062a\u0628 \u0645\u0645\u064a\u0632\u0629 \u0648\u062c\u062f\u064a\u062f\u0629',bookSeries:'\u0633\u0644\u0627\u0633\u0644 \u0627\u0644\u0643\u062a\u0628',booksWord:'\u0643\u062a\u0628',editions:'\u0637\u0628\u0639\u0627\u062a',preview:'\u0645\u0639\u0627\u064a\u0646\u0629',search:'\u0627\u0628\u062d\u062b \u0639\u0646 \u0643\u062a\u0627\u0628 \u0623\u0648 \u0633\u0644\u0633\u0644\u0629...',showAll:'\u0639\u0631\u0636 \u0643\u0644 \u0627\u0644\u0643\u062a\u0628',noResults:'\u0644\u0627 \u062a\u0648\u062c\u062f \u0643\u062a\u0628 \u0645\u0637\u0627\u0628\u0642\u0629.',showing:'\u064a\u0639\u0631\u0636',sortSeries:'\u062a\u0631\u062a\u064a\u0628: \u062d\u0633\u0628 \u0627\u0644\u0633\u0644\u0633\u0644\u0629',sortTitle:'\u062a\u0631\u062a\u064a\u0628: \u0627\u0644\u0639\u0646\u0648\u0627\u0646',sortPriceAsc:'\u0627\u0644\u0633\u0639\u0631: \u0645\u0646 \u0627\u0644\u0623\u0642\u0644',sortPriceDesc:'\u0627\u0644\u0633\u0639\u0631: \u0645\u0646 \u0627\u0644\u0623\u0639\u0644\u0649',onlyBuyable:'\u0627\u0644\u0645\u062a\u0627\u062d \u0644\u0644\u0634\u0631\u0627\u0621 \u0641\u0642\u0637'}
     };
     let uiLang = ['en','de','fr','it','ar'].includes(localStorage.getItem('sfh_ui_lang')) ? localStorage.getItem('sfh_ui_lang') : 'en';
     let activeSeries = new URLSearchParams(location.search).get('series') || '';
@@ -428,6 +460,7 @@ export async function buildModernPortal(outputDirArg) {
       document.getElementById('langSelect').value = uiLang;
       document.getElementById('sfhSearch').placeholder = t('search');
       document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.getAttribute('data-i18n')); });
+      document.querySelectorAll('[data-i18n-opt]').forEach(el => { el.textContent = t(el.getAttribute('data-i18n-opt')); });
       document.querySelectorAll('#booksGrid .book-card').forEach(card => {
         let eds = []; try { eds = JSON.parse(card.getAttribute('data-editions') || '[]'); } catch(e) {}
         const ed = eds.find(e => e.lang === uiLang) || eds[0];
@@ -456,12 +489,23 @@ export async function buildModernPortal(outputDirArg) {
       const q = (document.getElementById('sfhSearch').value || '').toLowerCase().trim();
       let shown = 0;
       document.querySelectorAll('#booksGrid .book-card').forEach(c => {
-        const ok = (!q || (c.getAttribute('data-title') || '').includes(q)) && (!activeSeries || c.getAttribute('data-series') === activeSeries);
+        const ok = (!q || (c.getAttribute('data-title') || '').includes(q)) && (!activeSeries || c.getAttribute('data-series') === activeSeries) && (!document.getElementById('onlyBuyable').checked || c.getAttribute('data-buyable') === '1');
         c.style.display = ok ? '' : 'none'; if (ok) shown++;
       });
       document.getElementById('booksCount').textContent = t('showing') + ' ' + shown;
       document.getElementById('emptyState').style.display = shown ? 'none' : 'block';
       document.getElementById('filterBar').classList.toggle('on', !!activeSeries);
+    }
+    function applySort() {
+      const mode = document.getElementById('sortSelect').value;
+      const grid = document.getElementById('booksGrid');
+      const cards = Array.from(grid.children);
+      const price = c => parseFloat((c.getAttribute('data-price') || '0').replace(/[^0-9.]/g, '')) || 0;
+      if (mode === 'title') cards.sort((a,b) => (a.getAttribute('data-sort-title')||'').localeCompare(b.getAttribute('data-sort-title')||''));
+      else if (mode === 'priceAsc') cards.sort((a,b) => price(a) - price(b));
+      else if (mode === 'priceDesc') cards.sort((a,b) => price(b) - price(a));
+      else cards.sort((a,b) => (a.getAttribute('data-series')||'').localeCompare(b.getAttribute('data-series')||'', undefined, {numeric:true}));
+      cards.forEach(c => grid.appendChild(c));
     }
     function filterBySeries(id, title, ev) {
       if (ev) ev.preventDefault();
