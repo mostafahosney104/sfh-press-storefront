@@ -781,11 +781,11 @@ ${JSON.stringify(bookSchema, null, 2)}
     .hero-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 44px; align-items: start; }
 
     /* Left 3D Hardcover Stage */
-    .cover-panel { background: var(--cream-soft); border: 1px solid var(--border); border-radius: 18px; padding: 36px 24px 22px; display: flex; flex-direction: column; align-items: center; perspective: 1100px; }
+    .cover-panel { background: radial-gradient(circle at 50% 42%, #FAF7F1 0%, var(--cream-soft) 100%); border: 1px solid var(--border); border-radius: 18px; padding: 40px 24px 24px; display: flex; flex-direction: column; align-items: center; perspective: 1200px; }
     .book-3d-wrap { position: relative; display: flex; align-items: stretch; transform: rotateY(-12deg); filter: drop-shadow(14px 22px 28px rgba(13, 42, 48, 0.28)); transition: transform .25s ease; }
     .book-3d-wrap:hover { transform: rotateY(-5deg); }
     .book-spine { width: 18px; background: linear-gradient(90deg, #072A30 0%, #0D4A54 70%, #062126 100%); border-radius: 4px 0 0 4px; box-shadow: inset -2px 0 4px rgba(0,0,0,0.35); }
-    .cover-3d { width: 100%; max-width: 290px; aspect-ratio: 2/3; border-radius: 0 8px 8px 0; overflow: hidden; box-shadow: 6px 0 0 #EDE6D9, 10px 0 0 #DDD3C2; background: var(--paper); }
+    .cover-3d { position: relative; width: 100%; max-width: 290px; aspect-ratio: 2/3; border-radius: 0 8px 8px 0; overflow: hidden; box-shadow: 6px 0 0 #EDE6D9, 10px 0 0 #D8CEBC; background: var(--paper); } .cover-3d::after { content: ""; position: absolute; inset: 0; background: linear-gradient(125deg, rgba(255,255,255,0.22) 0%, transparent 45%, rgba(0,0,0,0.08) 100%); pointer-events: none; }
     .cover-3d img { width: 100%; height: 100%; object-fit: cover; }
     .thumb-strip { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; justify-content: center; }
     .thumb-btn { width: 62px; height: 62px; border-radius: 8px; overflow: hidden; border: 2px solid var(--border); padding: 0; background: var(--paper); cursor: pointer; }
@@ -817,7 +817,7 @@ ${JSON.stringify(bookSchema, null, 2)}
     .store-btn.apple { background: #18343B; }
     .store-btn.google { background: #0D5C63; }
     .store-btn.d2d { background: #475569; }
-    .store-btn.coming { opacity: 0.62; cursor: default; }
+    .store-btn.coming { opacity: 0.88; cursor: default; } .store-btn.coming .store-status { font-size: 11px; font-weight: 600; background: rgba(255,255,255,0.16); padding: 3px 9px; border-radius: 999px; letter-spacing: 0.04em; }
     .store-left { display: inline-flex; align-items: center; gap: 12px; }
     .store-left svg { width: 20px; height: 20px; flex-shrink: 0; }
     .micro-row { display: flex; flex-wrap: wrap; gap: 18px; font-size: 12.5px; color: var(--muted); padding-top: 6px; }
@@ -834,7 +834,7 @@ ${JSON.stringify(bookSchema, null, 2)}
     .media-card-head { padding: 14px 18px; border-bottom: 1px solid var(--border); font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--teal-deep); display: flex; justify-content: space-between; align-items: center; }
     .media-card-body { padding: 16px; }
     .media-card video { width: 100%; border-radius: 10px; background: #000; }
-    .sample-box { background: var(--cream); border: 1px solid var(--border); border-radius: 10px; padding: 16px; font-size: 13.5px; color: var(--ink); max-height: 290px; overflow-y: auto; }
+    .sample-box h1, .sample-box h2 { font-size: 17px !important; font-family: var(--serif); margin: 0 0 8px; color: var(--teal-deep); } .sample-box { background: var(--cream); border: 1px solid var(--border); border-radius: 10px; padding: 16px; font-size: 13.5px; color: var(--ink); max-height: 290px; overflow-y: auto; }
 
     /* More in series */
     .series-more { margin-top: 48px; padding-top: 34px; border-top: 1px solid var(--border); }
@@ -911,6 +911,7 @@ ${JSON.stringify(bookSchema, null, 2)}
             <img id="mainCoverImg" src="${escapeHtml(coverSrc || publicCoverUrl)}" alt="${escapeHtml(title)}" />
           </div>
         </div>
+        <div style="width:68%;height:14px;margin-top:16px;background:radial-gradient(ellipse at center,rgba(13,42,48,0.24) 0%,transparent 72%);"></div>
         <div class="thumb-strip">
           <button type="button" class="thumb-btn active" onclick="swapPreview(this, '${escapeHtml(coverSrc || publicCoverUrl)}')"><img src="${escapeHtml(coverSrc || publicCoverUrl)}" alt="Cover" /></button>
           ${sampleImgs.filter(s => s && s !== coverSrc).map((s, idx) => `<button type="button" class="thumb-btn" onclick="swapPreview(this, '${escapeHtml(s)}')"><img src="${escapeHtml(s)}" alt="Sample ${idx + 1}" /></button>`).join('')}
@@ -947,21 +948,21 @@ ${JSON.stringify(bookSchema, null, 2)}
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.958 10.09c0 1.232.029 2.256-.591 3.351-.502.891-1.301 1.438-2.186 1.438-1.214 0-1.922-.924-1.922-2.292 0-2.692 2.415-3.182 4.7-3.182v.685zm3.186 7.705c-.209.189-.512.201-.745.074-1.052-.872-1.238-1.276-1.814-2.106-1.734 1.767-2.962 2.297-5.209 2.297-2.66 0-4.731-1.641-4.731-4.925 0-2.565 1.391-4.309 3.37-5.164 1.715-.754 4.11-.891 5.942-1.095v-.41c0-.753.06-1.642-.383-2.294-.385-.579-1.124-.82-1.775-.82-1.205 0-2.277.618-2.54 1.897-.054.285-.261.567-.549.582l-3.061-.333c-.259-.056-.548-.266-.472-.66C6.057 1.264 9.018 0 11.716 0c1.484 0 3.421.396 4.59 1.52 1.484 1.384 1.344 3.23 1.344 5.24v4.749c0 1.428.591 2.054 1.148 2.825.197.274.24.602-.01.811-.622.521-1.731 1.486-2.341 2.027l-.003-.007z"/></svg>
               <span>Buy on Amazon Kindle</span>
             </span>
-            <span>${amazonUrl ? '›' : 'Coming soon'}</span>
+            <span class="${amazonUrl ? '' : 'store-status'}">${amazonUrl ? '›' : 'Coming soon'}</span>
           </a>
           <a class="store-btn apple${appleUrl ? '' : ' coming'}" href="${escapeHtml(appleUrl || '#')}" ${appleUrl ? `target="_blank" rel="noopener" onclick="trackClick('${project.id}','apple')"` : 'onclick="return false;"'}>
             <span class="store-left">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.96 1.07.08 2.15-.52 2.82-1.33"/></svg>
               <span>Buy on Apple Books</span>
             </span>
-            <span>${appleUrl ? '›' : 'Coming soon'}</span>
+            <span class="${appleUrl ? '' : 'store-status'}">${appleUrl ? '›' : 'Coming soon'}</span>
           </a>
           <a class="store-btn google${googleUrl ? '' : ' coming'}" href="${escapeHtml(googleUrl || '#')}" ${googleUrl ? `target="_blank" rel="noopener" onclick="trackClick('${project.id}','google')"` : 'onclick="return false;"'}>
             <span class="store-left">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5v-17c0-.59.34-1.11.84-1.35L13.69 12l-9.85 9.85c-.5-.24-.84-.76-.84-1.35zm13.81-5.38L6.05 21.34l8.49-8.49 2.27 2.27zm3.35-4.31c.34.27.59.69.59 1.19s-.22.9-.57 1.18l-2.29 1.32-2.5-2.5 2.5-2.5 2.27 1.31zM6.05 2.66l10.76 6.22-2.27 2.27-8.49-8.49z"/></svg>
               <span>Buy on Google Play</span>
             </span>
-            <span>${googleUrl ? '›' : 'Coming soon'}</span>
+            <span class="${googleUrl ? '' : 'store-status'}">${googleUrl ? '›' : 'Coming soon'}</span>
           </a>
           ${project.draft2digitalUrl ? `<a class="store-btn d2d" href="${escapeHtml(project.draft2digitalUrl)}" target="_blank" rel="noopener" onclick="trackClick('${project.id}','draft2digital')"><span class="store-left">More Retailers (Draft2Digital)</span><span>›</span></a>` : ''}
         </div>
