@@ -72,7 +72,7 @@ export async function buildModernPortal(outputDirArg) {
           if (dstStat.mtimeMs >= srcStat.mtimeMs) needUpdate = false;
         } catch (_) {}
         if (needUpdate) {
-          await sharp(cover.localPath).resize(400, 600, { fit: 'cover' }).webp({ quality: 82 }).toFile(targetWebp);
+          await sharp(cover.localPath).resize(400, 600, { fit: 'cover' }).webp({ quality: 84 }).toFile(targetWebp);
         }
         return `/covers/${proj.id}.webp`;
       }
@@ -245,14 +245,17 @@ export async function buildModernPortal(outputDirArg) {
     <line x1="20" y1="38" x2="10" y2="48"/>
   </svg>`;
 
-  const renderBookCard = (b, eager = false) => {
+  const renderBookCard = (b) => {
     const targetUrl = esc(b.editions[0]?.landingUrl || `/${b.id}/`);
     const edLangs = b.editions.map(e => esc(e.langCode.toUpperCase())).slice(0, 4).join(' · ');
     const searchBlob = esc(`${b.title} ${b.seriesTitle} ${b.blurb} ${b.author}`.toLowerCase());
     return `
       <article class="book-card" data-series="${esc(b.seriesId)}" data-search="${searchBlob}" data-buyable="${b.hasBuyLink ? '1' : '0'}" data-price="${esc(b.fromPrice)}" data-sort-title="${esc(b.title.toLowerCase())}">
         <a class="cover-stage" href="${targetUrl}">
-          <img src="${esc(b.coverImg)}" alt="${esc(b.title)}" ${eager ? 'loading="eager"' : 'loading="eager"'} decoding="async" width="400" height="600" />
+          <div class="mini-3d">
+            <img src="${esc(b.coverImg)}" alt="${esc(b.title)}" loading="eager" decoding="async" width="400" height="600" />
+          </div>
+          <div class="mini-shadow"></div>
         </a>
         <div class="card-body">
           <div class="card-cat">${esc(b.seriesTitle)}</div>
@@ -291,15 +294,16 @@ export async function buildModernPortal(outputDirArg) {
   <style>
     :root {
       --cream: #FBF8F3;
-      --cream-soft: #F4EFE6;
+      --cream-soft: #F3EDE2;
+      --sand: #EAE0CF;
       --paper: #FFFFFF;
       --teal: #0D4A54;
-      --teal-deep: #083A44;
+      --teal-deep: #07353E;
       --gold: #C8A24A;
-      --gold-bright: #DFC06E;
-      --ink: #1A2226;
+      --gold-bright: #E2C472;
+      --ink: #182024;
       --muted: #5F6B72;
-      --border: #E8E0D2;
+      --border: #E6DDD0;
       --serif: 'Cormorant Garamond', Georgia, serif;
       --sans: 'Plus Jakarta Sans', 'Tajawal', -apple-system, sans-serif;
     }
@@ -310,93 +314,98 @@ export async function buildModernPortal(outputDirArg) {
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
 
-    /* Static Top Header (matches ref_home.jpg) */
+    /* Static Editorial Header */
     .topbar { position: static; background: var(--cream); border-bottom: 1px solid var(--border); }
-    .topbar-inner { max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); }
+    .topbar-inner { max-width: 1240px; margin: 0 auto; padding: 15px 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); }
     .brand .bird-mark { width: 34px; height: 30px; color: var(--gold); flex-shrink: 0; }
     .brand-text { display: flex; flex-direction: column; line-height: 1; }
-    .brand-main { font-family: var(--serif); font-size: 23px; font-weight: 600; letter-spacing: 0.08em; color: var(--ink); }
-    .brand-sub { font-size: 9px; font-weight: 600; letter-spacing: 0.34em; color: var(--muted); margin-top: 3px; text-transform: uppercase; }
-    .nav-links { display: flex; align-items: center; gap: 28px; font-size: 14px; font-weight: 500; color: var(--ink); }
-    .nav-links a { display: inline-flex; align-items: center; gap: 4px; }
+    .brand-main { font-family: var(--serif); font-size: 23px; font-weight: 600; letter-spacing: 0.1em; color: var(--ink); }
+    .brand-sub { font-size: 9px; font-weight: 600; letter-spacing: 0.36em; color: var(--muted); margin-top: 3px; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 30px; font-size: 14px; font-weight: 500; color: var(--ink); }
+    .nav-links a { display: inline-flex; align-items: center; gap: 4px; transition: color .15s; }
     .nav-links a:hover { color: var(--teal); }
     .topbar-right { display: flex; align-items: center; gap: 14px; }
-    .icon-btn { width: 34px; height: 34px; border: 0; background: transparent; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .icon-btn { width: 32px; height: 32px; border: 0; background: transparent; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
     .icon-btn:hover { color: var(--teal); }
-    .lang-group { position: relative; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
-    .lang-btn { border: 0; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 600; cursor: pointer; padding: 4px 6px; border-radius: 6px; display: inline-flex; align-items: center; gap: 3px; }
+    .lang-divider { width: 1px; height: 15px; background: var(--border); }
+    .lang-group { display: inline-flex; align-items: center; gap: 4px; }
+    .lang-btn { border: 0; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 600; cursor: pointer; padding: 4px 7px; border-radius: 6px; transition: color .15s; }
     .lang-btn.active { color: var(--ink); font-weight: 700; }
-    .lang-divider { width: 1px; height: 14px; background: var(--border); }
 
-    /* Hero Band (Deep Petrol Teal + Warm Cream Arch) */
-    .hero { background: linear-gradient(105deg, var(--teal-deep) 0%, var(--teal) 54%, #1A5E68 100%); color: #fff; position: relative; overflow: hidden; }
-    .hero-bg-bird { position: absolute; left: 2%; top: 22%; width: 220px; height: 190px; color: rgba(223, 192, 110, 0.14); pointer-events: none; }
-    .hero-inner { max-width: 1240px; margin: 0 auto; padding: 48px 24px 54px; display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 36px; align-items: center; position: relative; z-index: 2; }
-    .hero-eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(251, 248, 243, 0.85); margin-bottom: 14px; }
-    .hero-eyebrow::after { content: ''; width: 44px; height: 1px; background: rgba(223, 192, 110, 0.65); }
-    .hero h1 { font-family: var(--serif); font-size: clamp(42px, 4.8vw, 62px); line-height: 1.02; font-weight: 600; margin: 0 0 16px; letter-spacing: -0.01em; color: #FBF8F3; }
+    /* Hero Band (Deep Petrol Teal + Studio Linen Stage) */
+    .hero { background: linear-gradient(100deg, var(--teal-deep) 0%, #0B4650 56%, #145B66 100%); color: #fff; position: relative; overflow: hidden; }
+    .hero-bg-bird { position: absolute; left: 2%; top: 20%; width: 240px; height: 210px; color: rgba(226, 196, 114, 0.13); pointer-events: none; }
+    .hero-inner { max-width: 1240px; margin: 0 auto; padding: 52px 28px 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; position: relative; z-index: 2; }
+    .hero-eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(251, 248, 243, 0.85); margin-bottom: 16px; }
+    .hero-eyebrow::after { content: ''; width: 46px; height: 1px; background: rgba(226, 196, 114, 0.65); }
+    .hero h1 { font-family: var(--serif); font-size: clamp(44px, 5vw, 66px); line-height: 1.01; font-weight: 600; margin: 0 0 18px; letter-spacing: -0.015em; color: #FBF8F3; }
     .hero h1 .h-line { display: block; }
-    .hero h1 .gold-italic { display: inline-block; font-style: italic; font-weight: 500; color: var(--gold-bright); position: relative; padding-bottom: 8px; }
-    .hero-arc-svg { position: absolute; left: 0; bottom: -2px; width: 100%; height: 10px; pointer-events: none; }
-    .hero-lead { font-size: 15px; line-height: 1.65; color: rgba(251, 248, 243, 0.86); max-width: 440px; margin: 0 0 26px; }
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-bottom: 26px; }
-    .btn-gold { display: inline-flex; align-items: center; gap: 10px; background: var(--gold-bright); color: #162226; font-weight: 700; font-size: 14px; padding: 13px 26px; border-radius: 999px; transition: transform .15s, background .15s; }
-    .btn-gold:hover { transform: translateY(-1px); background: #E9CE82; }
+    .hero h1 .gold-italic { display: inline-block; font-style: italic; font-weight: 500; color: var(--gold-bright); position: relative; padding-bottom: 10px; }
+    .hero-arc-svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 11px; pointer-events: none; }
+    .hero-lead { font-size: 15.5px; line-height: 1.65; color: rgba(251, 248, 243, 0.86); max-width: 440px; margin: 0 0 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-bottom: 28px; }
+    .btn-gold { display: inline-flex; align-items: center; gap: 10px; background: var(--gold-bright); color: #162226; font-weight: 700; font-size: 14px; padding: 14px 28px; border-radius: 999px; box-shadow: 0 10px 24px rgba(0,0,0,0.2); transition: transform .15s, background .15s; }
+    .btn-gold:hover { transform: translateY(-1px); background: #ECD38A; }
     .btn-ghost { display: inline-flex; align-items: center; gap: 10px; color: #FBF8F3; font-size: 14px; font-weight: 500; }
-    .play-ring { width: 28px; height: 28px; border-radius: 999px; border: 1.5px solid rgba(251, 248, 243, 0.65); display: inline-flex; align-items: center; justify-content: center; font-size: 10px; padding-left: 2px; }
+    .play-ring { width: 30px; height: 30px; border-radius: 999px; border: 1.5px solid rgba(251, 248, 243, 0.7); display: inline-flex; align-items: center; justify-content: center; font-size: 10px; padding-left: 2px; }
     .btn-ghost .ghost-label { border-bottom: 1px solid rgba(251, 248, 243, 0.45); padding-bottom: 2px; }
-    .btn-ghost:hover { color: var(--gold-bright); }
-    .hero-trust { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; font-size: 12.5px; color: rgba(251, 248, 243, 0.84); padding-top: 6px; }
-    .hero-trust span { display: inline-flex; align-items: center; gap: 6px; }
+    .hero-trust { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; font-size: 12.5px; color: rgba(251, 248, 243, 0.82); }
+    .hero-trust span { display: inline-flex; align-items: center; gap: 7px; }
 
-    /* Hero Right Arch & 3 Fanned 3D Covers */
+    /* Hero Right: Studio Linen Backdrop + Botanical Sprig + 3D Fanned Hardcovers */
     .hero-visual { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .arch-stage { position: relative; width: 100%; max-width: 500px; min-height: 330px; background: radial-gradient(circle at 50% 45%, #FBF8F3 0%, #ECE2D0 100%); border-radius: 260px 260px 24px 24px; padding: 38px 24px 44px; display: flex; align-items: center; justify-content: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28); }
-    .arch-stage::before { content: ''; position: absolute; inset: 12px; border-radius: 250px 250px 18px 18px; border: 1px solid rgba(200, 162, 74, 0.28); pointer-events: none; }
-    .arch-bird { position: absolute; top: 24px; right: 32px; width: 42px; height: 36px; color: var(--gold); opacity: 0.9; }
-    .fanned-covers { display: flex; align-items: flex-end; justify-content: center; position: relative; z-index: 2; perspective: 900px; }
-    .fan-book { width: 136px; aspect-ratio: 2/3; border-radius: 3px 7px 7px 3px; overflow: hidden; box-shadow: -8px 18px 34px rgba(13, 42, 48, 0.34), 4px 0 0 #E7DFD2; border: 1px solid rgba(255,255,255,0.65); transition: transform .25s ease; background: var(--cream-soft); }
+    .studio-stage { position: relative; width: 100%; max-width: 520px; min-height: 360px; background: radial-gradient(circle at 50% 44%, #FBF8F3 0%, #EFE6D6 68%, #E2D5BF 100%); border-radius: 260px 260px 28px 28px; padding: 42px 24px 52px; display: flex; align-items: center; justify-content: center; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.34); overflow: hidden; }
+    .studio-stage::before { content: ''; position: absolute; inset: 14px; border-radius: 250px 250px 20px 20px; border: 1px solid rgba(200, 162, 74, 0.32); pointer-events: none; }
+    .studio-table { position: absolute; left: 0; right: 0; bottom: 0; height: 78px; background: linear-gradient(180deg, rgba(226, 213, 191, 0) 0%, rgba(210, 194, 168, 0.55) 100%); pointer-events: none; }
+    .studio-botanical { position: absolute; top: 8px; right: 10px; width: 136px; height: 136px; color: rgba(13, 74, 84, 0.34); pointer-events: none; z-index: 4; }
+    .arch-bird { position: absolute; top: 34px; right: 78px; width: 44px; height: 38px; color: var(--gold); z-index: 4; }
+    .fanned-covers { display: flex; align-items: flex-end; justify-content: center; position: relative; z-index: 3; perspective: 1200px; }
+    .fan-book { position: relative; width: 142px; aspect-ratio: 2/3; border-radius: 3px 8px 8px 3px; overflow: hidden; box-shadow: -12px 22px 36px rgba(13, 42, 48, 0.36), 5px 0 0 #EBE3D5, 8px 0 0 #D8CEBC; transition: transform .25s ease; background: var(--cream-soft); }
+    .fan-book::after { content: ''; position: absolute; inset: 0; background: linear-gradient(125deg, rgba(255,255,255,0.24) 0%, transparent 42%, rgba(0,0,0,0.08) 100%); pointer-events: none; }
     .fan-book img { width: 100%; height: 100%; object-fit: cover; }
-    .fan-book.left { transform: rotate(-9deg) translateX(22px) translateY(8px); z-index: 1; }
-    .fan-book.center { width: 156px; transform: translateY(-10px); z-index: 3; box-shadow: 0 24px 48px rgba(8, 30, 36, 0.42), 5px 0 0 #E7DFD2; }
-    .fan-book.right { transform: rotate(9deg) translateX(-22px) translateY(10px); z-index: 2; }
-    .fan-book:hover { transform: translateY(-14px) scale(1.03); z-index: 5; }
-    .hero-pill { margin-top: -18px; align-self: flex-end; margin-right: 28px; position: relative; z-index: 6; background: var(--paper); color: var(--ink); font-size: 12.5px; font-weight: 600; padding: 9px 18px; border-radius: 999px; box-shadow: 0 10px 24px rgba(0,0,0,0.14); display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border); }
+    .fan-book.left { transform: rotate(-9deg) rotateY(12deg) translateX(26px) translateY(8px); z-index: 1; }
+    .fan-book.center { width: 164px; transform: translateY(-10px); z-index: 3; box-shadow: 0 28px 54px rgba(8, 30, 36, 0.44), 6px 0 0 #EBE3D5, 10px 0 0 #D8CEBC; }
+    .fan-book.right { transform: rotate(9deg) rotateY(-12deg) translateX(-26px) translateY(10px); z-index: 2; }
+    .fan-book:hover { transform: translateY(-16px) scale(1.03); z-index: 5; }
+    .hero-pill { margin-top: -20px; align-self: flex-end; margin-right: 28px; position: relative; z-index: 6; background: var(--paper); color: var(--ink); font-size: 12.5px; font-weight: 600; padding: 10px 20px; border-radius: 999px; box-shadow: 0 12px 28px rgba(0,0,0,0.16); display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border); }
 
-    /* Mobile-first Search & Pills (shown on <= 720px) */
+    /* Mobile-only strips */
     .mobile-app-strip { display: none; }
     .mobile-series-banner { display: none; }
     .mobile-bottom-nav { display: none; }
 
     /* Main Sections */
-    .section { max-width: 1240px; margin: 0 auto; padding: 48px 24px; }
-    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 26px; flex-wrap: wrap; }
-    .section-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+    .section { max-width: 1240px; margin: 0 auto; padding: 52px 28px; }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 28px; flex-wrap: wrap; }
+    .section-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
     .section-eyebrow::after { content: ''; width: 28px; height: 1px; background: var(--gold); }
-    .section-head h2 { font-family: var(--serif); font-size: clamp(28px, 3vw, 38px); font-weight: 600; margin: 0; color: var(--ink); line-height: 1.1; }
+    .section-head h2 { font-family: var(--serif); font-size: clamp(30px, 3vw, 40px); font-weight: 600; margin: 0; color: var(--ink); line-height: 1.08; }
     .section-head h2 em { font-style: italic; font-weight: 500; color: var(--teal); }
     .section-blurb { font-size: 14px; color: var(--muted); max-width: 360px; margin: 0; }
     .view-all-link { font-size: 13.5px; font-weight: 600; color: var(--ink); white-space: nowrap; }
     .view-all-link:hover { color: var(--teal); }
 
-    /* 4-Column Book Grid */
+    /* 4-Column Standing 3D Book Cards */
     .book-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
-    .book-card { background: var(--paper); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: transform .18s, box-shadow .18s; }
-    .book-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(26, 34, 38, 0.08); }
-    .cover-stage { background: var(--cream-soft); padding: 22px 26px; display: flex; align-items: center; justify-content: center; }
-    .cover-stage img { width: 100%; max-width: 175px; height: auto; aspect-ratio: 2/3; object-fit: cover; border-radius: 4px 7px 7px 4px; box-shadow: 4px 10px 22px rgba(26, 34, 38, 0.18), 3px 0 0 #E5DDD0; }
+    .book-card { background: var(--paper); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+    .book-card:hover { transform: translateY(-4px); box-shadow: 0 18px 34px rgba(24, 32, 36, 0.09); }
+    .cover-stage { background: radial-gradient(circle at 50% 42%, #FAF7F1 0%, var(--cream-soft) 100%); padding: 26px 26px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; perspective: 800px; }
+    .mini-3d { width: 100%; max-width: 162px; transform: rotateY(-11deg); border-radius: 3px 7px 7px 3px; overflow: hidden; box-shadow: -6px 12px 22px rgba(13, 42, 48, 0.22), 4px 0 0 #E7DFD2, 7px 0 0 #D8CEBC; transition: transform .22s ease; }
+    .book-card:hover .mini-3d { transform: rotateY(-4deg) translateY(-2px); }
+    .mini-3d img { width: 100%; height: auto; aspect-ratio: 2/3; object-fit: cover; }
+    .mini-shadow { width: 72%; height: 10px; margin-top: 10px; background: radial-gradient(ellipse at center, rgba(13, 42, 48, 0.2) 0%, transparent 72%); }
     .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
-    .card-cat { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-cat { font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .card-title { font-family: var(--serif); font-size: 20px; font-weight: 600; line-height: 1.2; margin: 0 0 6px; color: var(--ink); }
     .card-langs { font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
-    .card-footer { margin-top: auto; display: flex; align-items: center; justify-content: space-between; padding-top: 8px; }
+    .card-footer { margin-top: auto; display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px solid #F2ECE1; }
     .card-price { font-size: 15px; font-weight: 700; color: var(--ink); }
-    .card-plus { width: 30px; height: 30px; border-radius: 999px; border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 17px; color: var(--ink); transition: all .15s; }
+    .card-plus { width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 17px; color: var(--ink); transition: all .15s; }
     .card-plus:hover { background: var(--teal); border-color: var(--teal); color: #fff; }
 
     /* Search & Filter Toolbar */
-    .catalog-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 22px; background: var(--paper); border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; }
+    .catalog-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 22px; background: var(--paper); border: 1px solid var(--border); border-radius: 14px; padding: 12px 18px; }
     .search-box { flex: 1; min-width: 240px; display: flex; align-items: center; gap: 10px; }
     .search-box input { width: 100%; border: 0; outline: none; font-size: 14px; font-family: inherit; background: transparent; color: var(--ink); }
     .toolbar-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
@@ -411,14 +420,14 @@ export async function buildModernPortal(outputDirArg) {
     .series-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
     .series-card { background: var(--paper); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: flex; align-items: center; gap: 14px; transition: border-color .15s, transform .15s; }
     .series-card:hover { border-color: var(--teal); transform: translateY(-2px); }
-    .series-thumb { width: 64px; height: 96px; flex-shrink: 0; border-radius: 6px; overflow: hidden; background: var(--cream-soft); }
+    .series-thumb { width: 64px; height: 96px; flex-shrink: 0; border-radius: 6px; overflow: hidden; background: var(--cream-soft); box-shadow: 0 6px 14px rgba(0,0,0,0.12); }
     .series-thumb img { width: 100%; height: 100%; object-fit: cover; }
     .series-eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); }
     .series-meta h3 { font-family: var(--serif); font-size: 19px; font-weight: 600; margin: 4px 0 0; color: var(--ink); line-height: 1.2; }
 
-    /* Single-Row Dark Teal Footer Strip (matches ref_home.jpg) */
+    /* Single-Row Dark Teal Footer Strip */
     .footer-band { background: var(--teal-deep); color: #FBF8F3; }
-    .footer-trust { max-width: 1240px; margin: 0 auto; padding: 24px 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; align-items: center; }
+    .footer-trust { max-width: 1240px; margin: 0 auto; padding: 26px 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; align-items: center; }
     .trust-item { display: flex; align-items: center; gap: 12px; border-right: 1px solid rgba(255,255,255,0.12); padding-right: 16px; }
     .trust-icon { width: 28px; height: 28px; color: var(--gold-bright); flex-shrink: 0; }
     .trust-title { font-size: 13.5px; font-weight: 700; margin: 0 0 2px; }
@@ -441,10 +450,9 @@ export async function buildModernPortal(outputDirArg) {
     @media (max-width: 720px) {
       .nav-links, .icon-btn, .hero-visual, .hero-actions, .hero-trust { display: none; }
       .topbar-inner { padding: 12px 16px; }
-      /* Mobile Editorial Cream Hero matching ref_mobile.jpg */
       .hero { background: var(--cream); color: var(--ink); }
       .hero-bg-bird { display: none; }
-      .hero-inner { padding: 18px 16px 14px; text-align: left; }
+      .hero-inner { padding: 18px 16px 12px; text-align: left; }
       .hero-eyebrow { color: var(--gold); margin-bottom: 8px; }
       .hero-eyebrow::after { display: none; }
       .hero h1 { color: var(--teal-deep); font-size: 36px; margin-bottom: 10px; }
@@ -457,12 +465,14 @@ export async function buildModernPortal(outputDirArg) {
       .m-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
       .m-pill { white-space: nowrap; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--paper); font-size: 12.5px; font-weight: 600; color: var(--ink); cursor: pointer; }
       .m-pill.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+      #featuredSection .book-grid { display: flex; overflow-x: auto; gap: 14px; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: none; }
+      #featuredSection .book-card { min-width: 175px; max-width: 175px; scroll-snap-align: start; flex-shrink: 0; }
       .mobile-series-banner { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 8px 16px 24px; background: linear-gradient(120deg, var(--teal-deep), var(--teal)); color: #fff; border-radius: 16px; padding: 18px; }
       .mobile-series-banner h3 { font-family: var(--serif); font-size: 22px; margin: 4px 0 10px; line-height: 1.15; }
       .mobile-series-banner a { display: inline-block; background: var(--gold-bright); color: #162226; font-size: 12.5px; font-weight: 700; padding: 8px 14px; border-radius: 999px; }
       .section { padding: 24px 16px; }
       .book-grid { gap: 12px; }
-      .cover-stage { padding: 14px; }
+      .cover-stage { padding: 16px; }
       .card-body { padding: 12px; }
       .card-title { font-size: 16px; }
       .series-grid, .footer-trust { grid-template-columns: 1fr; }
@@ -518,7 +528,7 @@ export async function buildModernPortal(outputDirArg) {
           <span class="h-line" data-i18n="heroLine2">Guides for</span>
           <span class="gold-italic">
             <span data-i18n="heroLine3">Everyday Living</span>
-            <svg class="hero-arc-svg" viewBox="0 0 220 12" fill="none" preserveAspectRatio="none"><path d="M2 9 C65 2, 155 2, 218 8" stroke="#DFC06E" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <svg class="hero-arc-svg" viewBox="0 0 220 12" fill="none" preserveAspectRatio="none"><path d="M2 9 C65 2, 155 2, 218 8" stroke="#E2C472" stroke-width="2.4" stroke-linecap="round"/></svg>
           </span>
         </h1>
         <p class="hero-lead" data-i18n="heroLead">Beautifully designed books to help you live more intentionally, feel more at ease, and make space for what truly matters.</p>
@@ -533,7 +543,11 @@ export async function buildModernPortal(outputDirArg) {
         </div>
       </div>
       <div class="hero-visual">
-        <div class="arch-stage">
+        <div class="studio-stage">
+          <div class="studio-table"></div>
+          <svg class="studio-botanical" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M110 10 C80 30, 62 56, 48 92"/><ellipse cx="78" cy="28" rx="12" ry="6" transform="rotate(-25 78 28)"/><ellipse cx="64" cy="48" rx="13" ry="6" transform="rotate(20 64 48)"/><ellipse cx="92" cy="44" rx="11" ry="5" transform="rotate(-40 92 44)"/><ellipse cx="56" cy="70" rx="12" ry="5" transform="rotate(-15 56 70)"/>
+          </svg>
           <svg class="arch-bird" viewBox="0 0 64 56" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="8,10 28,24 20,38"/><polygon points="28,24 54,14 38,34"/><polygon points="20,38 28,24 38,34 26,48"/></svg>
           <div class="fanned-covers">
             ${heroCovers[0] ? `<a class="fan-book left" href="${esc(heroCovers[0].editions[0]?.landingUrl || '/' + heroCovers[0].id + '/')}"><img src="${esc(heroCovers[0].coverImg)}" alt="${esc(heroCovers[0].title)}" width="240" height="360" /></a>` : ''}
@@ -549,7 +563,7 @@ export async function buildModernPortal(outputDirArg) {
     </div>
   </section>
 
-  <!-- Mobile Search + Category Pills (matches ref_mobile.jpg) -->
+  <!-- Mobile Search + Category Pills -->
   <div class="mobile-app-strip">
     <div class="m-search-row">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--muted);"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -560,7 +574,7 @@ export async function buildModernPortal(outputDirArg) {
     </div>
     <div class="m-pills">
       <button type="button" class="m-pill active" onclick="clearSeriesFilter()">All</button>
-      ${catalogSeries.slice(0, 6).map(s => `<button type="button" class="m-pill" onclick="filterBySeries('${esc(s.id)}','${esc(s.title)}')">${esc(s.title.split(' ').slice(0, 2).join(' '))}</button>`).join('')}
+      ${catalogSeries.slice(0, 6).map(s => { const shortLabel = s.title.replace(/^(The\s+)?Calm\s+/i, '').replace(/\s+Series$/i, '').trim() || s.title; return `<button type="button" class="m-pill" onclick="filterBySeries('${esc(s.id)}','${esc(s.title)}')">${esc(shortLabel)}</button>`; }).join('')}
     </div>
   </div>
 
@@ -574,7 +588,7 @@ export async function buildModernPortal(outputDirArg) {
       <a class="view-all-link" href="#seriesBand"><span data-i18n="viewAllSeries">View all series</span> →</a>
     </div>
     <div class="book-grid">
-      ${featuredBooks.map(b => renderBookCard(b, true)).join('')}
+      ${featuredBooks.map(b => renderBookCard(b)).join('')}
     </div>
   </section>
 
@@ -634,12 +648,11 @@ export async function buildModernPortal(outputDirArg) {
     </div>
 
     <div class="book-grid" id="booksGrid">
-      ${allMasterBooks.map(b => renderBookCard(b, true)).join('')}
+      ${allMasterBooks.map(b => renderBookCard(b)).join('')}
     </div>
     <div class="empty-state" id="emptyState" data-i18n="emptySearch">No matching books found. Try another keyword.</div>
   </section>
 
-  <!-- Single-Row Dark Teal Footer Strip (matches ref_home.jpg) -->
   <footer class="footer-band">
     <div class="footer-trust">
       <div class="trust-item">
@@ -658,7 +671,6 @@ export async function buildModernPortal(outputDirArg) {
     </div>
   </footer>
 
-  <!-- 5-Tab Monochrome Mobile Bottom Nav (matches ref_mobile.jpg) -->
   <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
     <button type="button" class="m-nav-btn active" onclick="showTab('home', this)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
