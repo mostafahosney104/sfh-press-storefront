@@ -1945,10 +1945,12 @@ ${JSON.stringify(bookSchema, null, 2)}
           <span>${isArabic ? 'تصفح عينة مجانية (Look Inside)' : 'Read Sample Preview'}</span>
           <span class="look-badge">${isArabic ? '✨ 12 صفحة' : '12 Pages'}</span>
         </button>
+        <div class="thumb-row"><img src="${escapeHtml(coverSrc)}" alt=""><img src="${escapeHtml(coverSrc)}" alt=""></div>
       </div>
 
       <!-- Right Column: Compact Details & Large Floating Store Cards -->
       <div class="book-details-column">
+        <span class="series-badge">S.F.H Books</span>
         <h1 class="book-title">${escapeHtml(title)}</h1>
         ${subtitle ? `<p class="book-subtitle">${escapeHtml(subtitle)}</p>` : ''}
         
@@ -1962,6 +1964,7 @@ ${JSON.stringify(bookSchema, null, 2)}
           </div>
         </div>
 
+        <div class="lang-pills"><a>English</a><a>Deutsch</a><a>Français</a><a>Italiano</a></div>
         <!-- Floating Stores Cards Container -->
         <div class="stores-card">
           <div class="stores-header-row">
