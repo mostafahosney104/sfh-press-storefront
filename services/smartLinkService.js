@@ -1896,6 +1896,11 @@ ${JSON.stringify(bookSchema, null, 2)}
     .store-btn, .stores-card a { display:flex; align-items:center; justify-content:space-between; width:100%; padding:18px 22px; border-radius:14px; font-size:17px; font-weight:600; }
     .lang-pills { display:flex; gap:10px; flex-wrap:wrap; }
     .lang-pills a, .lang-pills button { border:1px solid #D8CBB6; border-radius:999px; padding:9px 18px; background:#fff; }
+  
+    .thumb-row { display:flex; gap:12px; margin-top:16px; }
+    .thumb-row img { width:76px; aspect-ratio:2/3; object-fit:cover; border-radius:8px; border:1px solid #E5D9C5; }
+    .more-series { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:18px; }
+    @media (max-width:700px){ .stores-card { position:sticky; bottom:10px; z-index:40; } }
   </style>
 </head>
 <body>
