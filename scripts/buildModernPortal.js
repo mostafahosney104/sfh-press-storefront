@@ -437,6 +437,16 @@ export async function buildModernPortal(outputDirArg) {
       .series-grid { display:flex; overflow-x:auto; }
       .series-card { min-width:72%; }
     }
+
+    /* V4 complete: featured series, perks bar, chips */
+    .perks-bar { background:#211B16; color:#EDE3D3; margin:56px calc(50% - 50vw) 0; padding:26px calc(50vw - 50%); display:flex; gap:36px; flex-wrap:wrap; justify-content:space-between; font-size:14px; }
+    .perks-bar b { color:#E8C48A; display:block; font-family:'Fraunces',serif; font-size:16px; }
+    .cat-chips { display:none; gap:10px; overflow-x:auto; padding:14px 0 4px; }
+    .cat-chips a { border:1px solid var(--border); background:#fff; border-radius:999px; padding:9px 18px; white-space:nowrap; color:var(--ink); text-decoration:none; font-weight:600; }
+    .cat-chips a:first-child { background:#211B16; color:#F5EDE0; }
+    @media (max-width:700px){ .cat-chips{display:flex;} }
+    .series-card { border-radius:20px; padding:22px; }
+    .brand-mark::before { content:"◇ "; color:#B87333; }
   </style>
 </head>
 <body>
@@ -479,6 +489,7 @@ export async function buildModernPortal(outputDirArg) {
       </section></div>
 
       <div class="marquee" aria-hidden="true"><div class="marquee-track">${catalogSeries.map(s=>`<span>${esc(s.title)}</span>`).join('')}${catalogSeries.map(s=>`<span>${esc(s.title)}</span>`).join('')}</div></div>
+      <div class="cat-chips"><a href="#catalog-books">Home</a><a href="#catalog-books">Money</a><a href="#catalog-books">Care</a><a href="#catalog-books">Sleep</a><a href="#series">All Series</a></div>
       <div class="section-head" id="catalog-books">
         <h2 data-i18n="featured">Featured &amp; Latest Books</h2><span id="booksCount" style="font-size:13px;color:var(--muted);font-weight:700;"></span>
       </div>
@@ -524,7 +535,8 @@ export async function buildModernPortal(outputDirArg) {
     </section>
   </main>
 
-  <footer class="site-footer">
+  <div class="perks-bar"><div><b>Premium editions</b>Designed to be kept and revisited</div><div><b>Read anywhere</b>Kindle · Apple Books · Google Play</div><div><b>4 languages</b>English · Deutsch · Français · Italiano</div><div><b>Calm, practical guides</b>For everyday living</div></div>
+      <footer class="site-footer">
     <div class="container">
       <div class="footer-links">
         <a href="https://www.facebook.com/SFHBooks" target="_blank" rel="noopener noreferrer">Facebook</a>
