@@ -405,6 +405,25 @@ export async function buildModernPortal(outputDirArg) {
     .marquee:hover .marquee-track { animation-play-state:paused; }
     .site-header.scrolled { box-shadow:0 10px 30px rgba(28,25,23,.10); }
     @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } .book-card,.series-card{opacity:1;transform:none;} }
+
+    /* V4 mockup hero: dark band + 3-cover collage */
+    .hero-band { background: radial-gradient(1100px 520px at 85% 20%, #3A2E24 0%, #211B16 55%, #171310 100%); color:#F5EDE0; margin:0 calc(50% - 50vw); padding:0 calc(50vw - 50%); }
+    .hero-band .hero { padding:76px 0 84px; }
+    .hero-band .hero-eyebrow { color:#D9A05B; }
+    .hero-band .hero h1 { color:#F8F1E4; font-size:64px; }
+    .hero-band .hero h1 em { font-style:italic; color:#E8C48A; }
+    .hero-band .hero p { color:#D8CCBA; }
+    .hero-band .hero-stats div b { color:#F8F1E4; }
+    .hero-band .hero-stats div span { color:#B8A88F; }
+    .cover-collage { position:relative; min-height:460px; }
+    .cover-collage a { position:absolute; width:46%; border-radius:10px; overflow:hidden; box-shadow:0 34px 64px rgba(0,0,0,.5); transition:transform .45s ease; display:block; }
+    .cover-collage a:hover { transform:translateY(-10px) rotate(0deg) scale(1.03); z-index:5; }
+    .cover-collage img { width:100%; display:block; aspect-ratio:2/3; object-fit:cover; }
+    .cover-collage a:nth-child(1){ left:0; top:64px; transform:rotate(-7deg); }
+    .cover-collage a:nth-child(2){ left:27%; top:0; width:50%; z-index:3; }
+    .cover-collage a:nth-child(3){ right:0; top:78px; transform:rotate(6deg); }
+    @media (max-width:960px){ .hero-band .hero h1{font-size:40px;} .cover-collage{min-height:380px;} }
+    @media (max-width:600px){ .cover-collage{min-height:300px;} .hero-band .hero{padding:44px 0 52px;} }
   </style>
 </head>
 <body>
@@ -431,7 +450,7 @@ export async function buildModernPortal(outputDirArg) {
 
   <main id="sfhMain">
     <div class="container">
-      <section class="hero" id="heroSec">
+      <div class="hero-band"><section class="hero" id="heroSec">
         <div>
           <div class="hero-eyebrow" data-i18n="eyebrow">S.F.H PRESS • OFFICIAL CATALOG</div>
           <h1 data-i18n="heroTitle">Calm, Practical Guides for Everyday Living</h1>
@@ -443,17 +462,8 @@ export async function buildModernPortal(outputDirArg) {
             <div><b>4</b><span>EN \u00b7 DE \u00b7 FR \u00b7 IT</span></div>
           </div>
         </div>
-        ${spotlight ? `
-        <div class="spotlight-card">
-          <a class="spotlight-cover" href="./${esc(spotlight.id)}/"><img src="${esc(spotlight.coverImg)}" alt="${esc(spotlight.title)}"></a>
-          <div class="spotlight-info">
-            <h3>${esc(spotlight.title)}</h3>
-            <div class="spotlight-price">${esc(spotlight.fromPrice)}</div>
-            <p class="book-blurb" style="margin-bottom:10px;">${esc(spotlight.blurb)}</p>
-            <div class="store-row">${storeBtnsHtml(spotlight.editions[0])}<a class="store-pill" href="./${esc(spotlight.id)}/">Look Inside</a></div>
-          </div>
-        </div>` : ''}
-      </section>
+        <div class="cover-collage">${(featuredBooks.length>=3?featuredBooks:catalogSeries.flatMap(x=>x.books)).slice(0,3).map(b=>`<a href="./${esc(b.id)}/"><img src="${esc(b.coverImg)}" alt="${esc(b.title)}"></a>`).join('')}</div>
+      </section></div>
 
       <div class="marquee" aria-hidden="true"><div class="marquee-track">${catalogSeries.map(s=>`<span>${esc(s.title)}</span>`).join('')}${catalogSeries.map(s=>`<span>${esc(s.title)}</span>`).join('')}</div></div>
       <div class="section-head" id="catalog-books">
