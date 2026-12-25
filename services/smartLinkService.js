@@ -1888,6 +1888,14 @@ ${JSON.stringify(bookSchema, null, 2)}
     .stores-card { border-radius: 24px; padding: 26px; box-shadow: 0 24px 50px rgba(28,25,23,.10); }
     .series-main-title { font-family: 'Fraunces', Georgia, serif; font-size: 30px; font-weight: 600; }
     @media (max-width: 860px) { .book-title { font-size: 32px; } .book-card { width: 280px; height: 420px; } .hero-section { gap: 36px; } }
+  
+    /* V4 mockup book page */
+    .book-layout { max-width:1240px; }
+    .cover-3d, .book-cover-wrap { transform:perspective(1200px) rotateY(-14deg); box-shadow:34px 44px 70px rgba(28,25,23,.28); border-radius:8px; }
+    .series-badge { display:inline-block; border:1px solid #B87333; color:#8A5A2B; border-radius:999px; padding:6px 14px; letter-spacing:.14em; font-size:11px; text-transform:uppercase; }
+    .store-btn, .stores-card a { display:flex; align-items:center; justify-content:space-between; width:100%; padding:18px 22px; border-radius:14px; font-size:17px; font-weight:600; }
+    .lang-pills { display:flex; gap:10px; flex-wrap:wrap; }
+    .lang-pills a, .lang-pills button { border:1px solid #D8CBB6; border-radius:999px; padding:9px 18px; background:#fff; }
   </style>
 </head>
 <body>
