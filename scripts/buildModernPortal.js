@@ -235,6 +235,7 @@ export async function buildModernPortal(outputDirArg) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>S.F.H PRESS — Calm, Practical Guides for Everyday Living</title>
+  <meta name="google-site-verification" content="N4aaj8ik4Qdnnq1yAgxWwbDjh-_kjmSWBP2xaDR1gL8">
   <meta name="description" content="Official bookstore of S.F.H PRESS. Mindful, practical guides on home organization, personal finance, caregiving, and balanced living.">
   <link rel="canonical" href="${SITE_URL}/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
