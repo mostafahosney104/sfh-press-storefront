@@ -728,1738 +728,309 @@ class SmartLinkService {
 <html lang="${langCode}" dir="${dir}">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>${escapeHtml(title)} - ${escapeHtml(author)} | Available on Amazon, Apple & Google Play</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHtml(title)} — ${escapeHtml(author)} | S.F.H BOOKS</title>
   <meta name="description" content="${escapeHtml(cleanDesc)}">
   <link rel="canonical" href="${canonicalUrl}">
-  
-  <meta property="og:title" content="${escapeHtml(title)} - ${escapeHtml(author)}">
+  <meta property="og:title" content="${escapeHtml(title)} — ${escapeHtml(author)}">
   <meta property="og:description" content="${escapeHtml(cleanDesc)}">
   <meta property="og:image" content="${escapeHtml(publicCoverUrl)}">
   <meta property="og:url" content="${canonicalUrl}">
   <meta property="og:type" content="book">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${escapeHtml(title)}">
-  <meta name="twitter:description" content="${escapeHtml(cleanDesc)}">
-  <meta name="twitter:image" content="${escapeHtml(publicCoverUrl)}">
-
-  <!-- Schema.org Rich Snippets for Google Search & Books -->
   <script type="application/ld+json">
 ${JSON.stringify(bookSchema, null, 2)}
   </script>
-
-  <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-page: #FAF6EF;
-      --text-main: #1C1917;
-      --text-muted: #6B6259;
-      --card-bg: #ffffff;
-      --border-color: #E7DCCB;
-      --accent: #B87333;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    
-    body {
-      font-family: ${isArabic ? "'Cairo', system-ui, sans-serif" : "'Inter', system-ui, -apple-system, sans-serif"};
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      position: relative;
-      overflow-x: hidden;
-      line-height: 1.5;
-    }
-
-    /* Ambient Books2Read-style soft blurred cover glow */
-    .ambient-header-bg {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 520px;
-      overflow: hidden;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .ambient-cover-blur {
-      position: absolute;
-      top: -50px;
-      left: -20%;
-      width: 140%;
-      height: 125%;
-      background-image: url('${escapeHtml(coverSrc)}');
-      background-position: center;
-      background-size: cover;
-      filter: blur(85px) saturate(1.45);
-      opacity: 0.32;
-      transform: scale(1.15);
-    }
-
-    .ambient-gradient-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(250, 246, 239, 0.15) 0%, rgba(250, 246, 239, 0.92) 75%, var(--bg-page) 100%);
-    }
-
-    /* Main Container */
-    .page-wrapper {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 1060px;
-      padding: 30px 20px 60px 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    /* Header Nav Brand */
-    .brand-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      margin-bottom: 30px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid rgba(231, 220, 203, 0.8);
-    }
-
-    .brand-left-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #B87333;
-      background: #F6EBDD;
-      border: 1px solid #E3CBA8;
-      padding: 4px 12px;
-      border-radius: 20px;
-    }
-
-    .lang-top-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #1C1917;
-      background: #ffffff;
-      border: 1.5px solid #D8CBB6;
-      padding: 4px 12px;
-      border-radius: 20px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-    }
-
-    .verified-imprint {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    /* Book Hero Showcase Section */
-    .hero-section {
-      width: 100%;
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: center;
-      gap: 48px;
-      margin-bottom: 40px;
-    }
-
-    @media (max-width: 860px) {
-      .hero-section {
-        flex-direction: column;
-        text-align: center;
-        gap: 32px;
-      }
-    }
-
-    /* 3D Realistic Floating Book Mockup (320px x 480px) */
-    .book-showcase-column {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      flex-shrink: 0;
-    }
-
-    .book-stage {
-      perspective: 1400px;
-      cursor: pointer;
-      position: relative;
-      margin-bottom: 22px;
-    }
-
-    .book-card {
-      width: 320px;
-      height: 480px;
-      position: relative;
-      transform-style: preserve-3d;
-      border-radius: 4px 16px 16px 4px;
-      animation: bookFloat 4.8s ease-in-out infinite;
-      box-shadow: -22px 28px 50px rgba(0, 0, 0, 0.32), 0 10px 22px rgba(0, 0, 0, 0.08);
-      transition: transform 0.4s ease;
-    }
-
-    @keyframes bookFloat {
-      0%, 100% {
-        transform: rotateY(-15deg) rotateX(3deg) translateY(0px);
-        box-shadow: -22px 28px 50px rgba(0, 0, 0, 0.32), 0 10px 22px rgba(0,0,0,0.08);
-      }
-      50% {
-        transform: rotateY(-10deg) rotateX(1deg) translateY(-12px);
-        box-shadow: -18px 40px 65px rgba(0, 0, 0, 0.4), 0 20px 32px rgba(0,0,0,0.12);
-      }
-    }
-
-    @media (max-width: 480px) {
-      .book-card {
-        width: 240px;
-        height: 360px;
-      }
-    }
-
-    .book-cover {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 4px 16px 16px 4px;
-      display: block;
-    }
-
-    .book-card::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 22px;
-      height: 100%;
-      background: linear-gradient(90deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 25%, rgba(0,0,0,0.55) 100%);
-      border-radius: 4px 0 0 4px;
-      pointer-events: none;
-    }
-
-    .book-card::after {
-      content: '';
-      position: absolute;
-      right: 0;
-      top: 0;
-      width: 6px;
-      height: 100%;
-      background: linear-gradient(90deg, rgba(255,255,255,0.4), rgba(255,255,255,0.05));
-      border-radius: 0 16px 16px 0;
-      pointer-events: none;
-    }
-
-    /* Interactive "Look Inside" Button */
-    .btn-look-inside {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #ffffff;
-      color: #1C1917;
-      border: 1.5px solid #D8CBB6;
-      padding: 11px 22px;
-      border-radius: 28px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .btn-look-inside:hover {
-      background: #F3EDE2;
-      border-color: #A89B8C;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 22px rgba(0,0,0,0.12);
-    }
-
-    .look-badge {
-      background: #fef3c7;
-      color: #b45309;
-      font-size: 11px;
-      padding: 3px 9px;
-      border-radius: 12px;
-      font-weight: 800;
-    }
-
-    /* COMPACT Details Column (440px max width) */
-    .book-details-column {
-      flex: 1;
-      max-width: 440px;
-    }
-
-    .book-title {
-      font-size: 26px;
-      font-weight: 800;
-      line-height: 1.25;
-      color: #1C1917;
-      margin-bottom: 6px;
-      letter-spacing: -0.02em;
-    }
-
-    .book-subtitle {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.45;
-      margin-bottom: 10px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .book-author-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-
-    .book-author {
-      font-size: 14px;
-      font-weight: 700;
-      color: #44403C;
-    }
-
-    .author-name-highlight {
-      color: #B87333;
-    }
-
-    .lang-badge-inline {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11.5px;
-      font-weight: 700;
-      background: #F6EBDD;
-      color: #96592A;
-      border: 1px solid #E3CBA8;
-      padding: 2px 10px;
-      border-radius: 12px;
-    }
-
-    /* FLOATING STORES CARDS (Large 56px Branded Icons) */
-    .stores-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.08);
-    }
-
-    .stores-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #F3EDE2;
-    }
-
-    .stores-header-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: #292524;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .stores-format-tag {
-      font-size: 11px;
-      font-weight: 600;
-      color: #6B6259;
-      background: #F3EDE2;
-      padding: 2px 8px;
-      border-radius: 10px;
-    }
-
-    .stores-floating-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .store-floating-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #ffffff;
-      border: 1.5px solid #E7DCCB;
-      border-radius: 16px;
-      padding: 14px 18px;
-      text-decoration: none;
-      color: #1C1917;
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
-      position: relative;
-    }
-
-    .store-floating-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .store-floating-card.amazon-card:hover {
-      border-color: #ff9900;
-      box-shadow: 0 12px 28px rgba(255, 153, 0, 0.22);
-    }
-
-    .store-floating-card.apple-card:hover {
-      border-color: #ff5e3a;
-      box-shadow: 0 12px 28px rgba(255, 94, 58, 0.22);
-    }
-
-    .store-floating-card.google-card:hover {
-      border-color: #4285f4;
-      box-shadow: 0 12px 28px rgba(66, 133, 244, 0.22);
-    }
-
-    .store-card-left {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      text-align: ${isArabic ? 'right' : 'left'};
-    }
-
-    .store-icon-56 {
-      width: 56px;
-      height: 56px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    }
-
-    .store-info-text {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .store-type-badge {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #6B6259;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .store-headline {
-      font-size: 16px;
-      font-weight: 800;
-      color: #1C1917;
-      margin: 1px 0;
-    }
-
-    .store-subheadline {
-      font-size: 11.5px;
-      color: #A89B8C;
-    }
-
-    .store-action-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: #FAF6EF;
-      border: 1.5px solid #D8CBB6;
-      color: #1C1917;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 8px 16px;
-      border-radius: 20px;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .store-floating-card.amazon-card:hover .store-action-pill {
-      background: #ff9900;
-      border-color: #ff9900;
-      color: #ffffff;
-    }
-
-    .store-floating-card.apple-card:hover .store-action-pill {
-      background: linear-gradient(135deg, #ff9500, #ff5e3a);
-      border-color: #ff5e3a;
-      color: #ffffff;
-    }
-
-    .store-floating-card.google-card:hover .store-action-pill {
-      background: #4285f4;
-      border-color: #4285f4;
-      color: #ffffff;
-    }
-
-    /* ============================================================ */
-    /* COMPLETE SERIES SHOWCASE SECTION (OTHER BOOKS IN SERIES)    */
-    /* ============================================================ */
-    .series-section {
-      width: 100%;
-      margin-top: 20px;
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      padding: 24px 28px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-    }
-
-    .series-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 20px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid #F3EDE2;
-    }
-
-    .series-header-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .series-tag-badge {
-      font-size: 11px;
-      font-weight: 800;
-      background: #fef3c7;
-      color: #b45309;
-      padding: 3px 10px;
-      border-radius: 12px;
-      text-transform: uppercase;
-    }
-
-    .series-main-title {
-      font-size: 18px;
-      font-weight: 800;
-      color: #1C1917;
-    }
-
-    .series-count-pill {
-      font-size: 12px;
-      font-weight: 700;
-      color: #6B6259;
-      background: #F3EDE2;
-      padding: 4px 12px;
-      border-radius: 14px;
-    }
-
-    .series-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 20px;
-    }
-
-    @media (max-width: 600px) {
-      .series-grid {
-        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-        gap: 14px;
-      }
-    }
-
-    .series-item-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      background: #ffffff;
-      border: 1.5px solid #E7DCCB;
-      border-radius: 14px;
-      padding: 14px 12px;
-      text-decoration: none;
-      color: #1C1917;
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-      cursor: pointer;
-    }
-
-    .series-item-card:hover {
-      transform: translateY(-5px);
-      border-color: #B87333;
-      box-shadow: 0 12px 25px rgba(37, 99, 235, 0.15);
-    }
-
-    .series-mini-stage {
-      perspective: 800px;
-      margin-bottom: 10px;
-    }
-
-    .series-mini-cover {
-      width: 110px;
-      height: 165px;
-      object-fit: cover;
-      border-radius: 3px 8px 8px 3px;
-      box-shadow: -6px 8px 16px rgba(0,0,0,0.22);
-      transition: transform 0.3s ease;
-    }
-
-    .series-item-card:hover .series-mini-cover {
-      transform: rotateY(-8deg) scale(1.04);
-    }
-
-    .series-item-index {
-      font-size: 10px;
-      font-weight: 800;
-      color: #B87333;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 2px;
-    }
-
-    .series-item-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: #1C1917;
-      line-height: 1.35;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      margin-bottom: 8px;
-    }
-
-    .series-view-btn {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #B87333;
-      background: #F6EBDD;
-      padding: 3px 10px;
-      border-radius: 10px;
-    }
-
-    /* Footer */
-    .smartlink-footer {
-      margin-top: 36px;
-      text-align: center;
-      font-size: 12px;
-      color: #A89B8C;
-      letter-spacing: 0.02em;
-    }
-
-    /* ============================================================ */
-    /* LIGHT FLOATING LUXURY MODAL WITH 6-LEAF (12-PAGE) 3D ENGINE  */
-    /* ============================================================ */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-    }
-
-    .modal-overlay.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    /* Light Theme Luxury Floating Popup Container (Compact & Fully Visible on Mobile) */
-    .flipbook-container {
-      width: 100%;
-      max-width: 440px;
-      height: 78vh;
-      max-height: 660px;
-      background: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      border-radius: 20px;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), 0 10px 25px rgba(0, 0, 0, 0.2);
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow: hidden;
-      perspective: 1800px;
-      margin: auto;
-      transform: scale(0.96);
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .modal-overlay.active .flipbook-container {
-      transform: scale(1);
-    }
-
-    @media (max-width: 600px) {
-      .modal-overlay {
-        padding: 12px;
-      }
-      .flipbook-container {
-        width: 100%;
-        max-width: 385px;
-        height: 75vh;
-        max-height: 590px;
-        border-radius: 18px;
-      }
-    }
-
-    /* Top Bar: Ultra Minimal, Clean, Uncluttered */
-    .ereader-top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 16px;
-      border-bottom: 1px solid #F3EDE2;
-      background: #ffffff;
-      z-index: 100;
-      color: #1C1917;
-      flex-shrink: 0;
-    }
-
-    .ereader-header-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: #292524;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      flex: 1;
-    }
-
-    .ereader-book-name {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      flex: 1;
-    }
-
-    .modal-badge-chip {
-      font-size: 11px;
-      font-weight: 700;
-      background: #F6EBDD;
-      color: #96592A;
-      padding: 3px 8px;
-      border-radius: 10px;
-      border: 1px solid #E3CBA8;
-      flex-shrink: 0;
-    }
-
-    .btn-ereader-close {
-      background: #F3EDE2;
-      border: 1px solid #E7DCCB;
-      color: #6B6259;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s;
-      flex-shrink: 0;
-      margin-left: 8px;
-    }
-    .btn-ereader-close:hover {
-      background: #fee2e2;
-      color: #ef4444;
-      border-color: #fca5a5;
-      transform: scale(1.08);
-    }
-
-    /* 3D Page Curl Stage */
-    .ereader-page-stage {
-      flex: 1;
-      position: relative;
-      width: 100%;
-      height: 100%;
-      background: #faf8f5;
-      perspective: 1800px;
-      transform-style: preserve-3d;
-      overflow: hidden;
-    }
-
-    /* Tap zones for intuitive page turning */
-    .ereader-tap-left {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      width: 25%;
-      z-index: 15;
-      cursor: pointer;
-    }
-    .ereader-tap-right {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      right: 0;
-      width: 25%;
-      z-index: 15;
-      cursor: pointer;
-    }
-
-    /* Individual E-Reader Single Pages */
-    .ereader-page {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      background: #fcfbf9;
-      display: flex;
-      flex-direction: column;
-      transform-origin: left center;
-      transform-style: preserve-3d;
-      user-select: none;
-      visibility: hidden;
-      opacity: 0;
-      z-index: 1;
-      overflow: hidden;
-    }
-
-    /* Natural book spine shadow overlay */
-    .ereader-page::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(to right, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.02) 4%, rgba(0,0,0,0) 10%, rgba(0,0,0,0) 92%, rgba(0,0,0,0.04) 100%);
-      z-index: 12;
-    }
+      --cream: #FBF8F3;
+      --cream-soft: #F4EFE6;
+      --paper: #FFFFFF;
+      --teal: #0D4A54;
+      --teal-deep: #083A44;
+      --gold: #C8A24A;
+      --ink: #1A2226;
+      --muted: #5F6B72;
+      --border: #E8E0D2;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', 'Tajawal', -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: var(--cream); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    html[dir="rtl"] body { font-family: 'Tajawal', var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(251, 248, 243, 0.96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    .topbar-inner { max-width: 1200px; margin: 0 auto; padding: 13px 24px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; }
+    .bird-mark { width: 32px; height: 28px; color: var(--gold); flex-shrink: 0; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1; }
+    .brand-main { font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: 0.08em; }
+    .brand-sub { font-size: 9px; font-weight: 600; letter-spacing: 0.34em; color: var(--muted); margin-top: 3px; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 13.5px; font-weight: 500; }
+    .nav-links a:hover { color: var(--teal); }
+    .top-search { display: flex; align-items: center; gap: 8px; background: var(--paper); border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; min-width: 220px; }
+    .top-search input { border: 0; outline: none; background: transparent; font-size: 13px; width: 100%; font-family: inherit; }
+
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 34px 24px 64px; }
+    .hero-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 44px; align-items: start; }
+
+    /* Left Cover Stage */
+    .cover-panel { background: var(--cream-soft); border: 1px solid var(--border); border-radius: 18px; padding: 36px 24px 22px; display: flex; flex-direction: column; align-items: center; perspective: 1100px; }
+    .cover-3d { width: 100%; max-width: 300px; aspect-ratio: 2/3; border-radius: 4px 10px 10px 4px; overflow: hidden; transform: rotateY(-10deg); box-shadow: 14px 22px 42px rgba(13, 42, 48, 0.28), 6px 0 0 #E5DDD0, 9px 0 0 #D5CBB8; background: var(--paper); transition: transform .25s ease; }
+    .cover-3d:hover { transform: rotateY(-4deg); }
+    .cover-3d img { width: 100%; height: 100%; object-fit: cover; }
+    .thumb-strip { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; justify-content: center; }
+    .thumb-btn { width: 58px; height: 76px; border-radius: 8px; overflow: hidden; border: 2px solid transparent; padding: 0; background: var(--paper); cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+    .thumb-btn.active { border-color: var(--teal); }
+    .thumb-btn img { width: 100%; height: 100%; object-fit: cover; }
+    .cover-footnote { margin-top: 14px; font-size: 12px; color: var(--muted); text-align: center; }
+
+    /* Right Details */
+    .series-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--cream-soft); border: 1px solid var(--border); color: var(--teal); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; margin-bottom: 14px; }
+    h1.book-title { font-family: var(--serif); font-size: clamp(32px, 4vw, 46px); line-height: 1.08; font-weight: 600; color: var(--teal-deep); margin: 0 0 10px; }
+    .book-subtitle { font-family: var(--serif); font-style: italic; font-size: 19px; color: var(--muted); margin: 0 0 12px; }
+    .book-author { font-size: 14px; color: var(--muted); margin: 0 0 18px; }
+    .book-author strong { color: var(--ink); }
+    .price-row { display: flex; align-items: baseline; gap: 12px; padding: 14px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 18px; }
+    .price-main { font-size: 28px; font-weight: 700; color: var(--ink); }
+    .price-note { font-size: 13px; color: var(--muted); }
+
+    .lang-label { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+    .lang-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .l-pill { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--paper); font-size: 13px; font-weight: 600; color: var(--ink); transition: all .15s; }
+    .l-pill.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .l-pill:hover:not(.active) { border-color: var(--teal); }
+
+    .store-stack { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .store-btn { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-radius: 10px; color: #fff; font-size: 15px; font-weight: 600; transition: transform .15s, opacity .15s; }
+    .store-btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .store-btn.amazon { background: #14191D; }
+    .store-btn.apple { background: #18343B; }
+    .store-btn.google { background: #0D5C63; }
+    .store-btn.d2d { background: #475569; }
+    .store-btn.disabled { background: var(--cream-soft); color: var(--muted); border: 1px solid var(--border); pointer-events: none; }
+    .store-left { display: inline-flex; align-items: center; gap: 12px; }
+    .micro-row { display: flex; flex-wrap: wrap; gap: 18px; font-size: 12.5px; color: var(--muted); padding-top: 6px; }
+
+    /* About & Media Split */
+    .split-section { margin-top: 44px; padding-top: 34px; border-top: 1px solid var(--border); display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: start; }
+    .split-section h2 { font-family: var(--serif); font-size: 28px; font-weight: 600; color: var(--teal-deep); margin: 0 0 12px; }
+    .about-text { font-size: 15px; color: var(--ink); line-height: 1.75; white-space: pre-line; margin: 0 0 18px; }
+    .highlights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .hi-item { background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; font-size: 13px; font-weight: 500; color: var(--ink); }
+
+    .media-card { background: var(--paper); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 12px 28px rgba(0,0,0,0.06); }
+    .media-card-head { padding: 14px 18px; border-bottom: 1px solid var(--border); font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--teal-deep); display: flex; justify-content: space-between; align-items: center; }
+    .media-card-body { padding: 16px; }
+    .media-card video { width: 100%; border-radius: 10px; background: #000; }
+    .sample-box { background: var(--cream); border: 1px solid var(--border); border-radius: 10px; padding: 16px; font-size: 13.5px; color: var(--ink); max-height: 290px; overflow-y: auto; }
+
+    /* More in series */
+    .series-more { margin-top: 48px; padding-top: 34px; border-top: 1px solid var(--border); }
+    .series-more-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+    .series-more-head h2 { font-family: var(--serif); font-size: 28px; margin: 0; color: var(--teal-deep); }
+    .more-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .more-card { background: var(--paper); border: 1px solid var(--border); border-radius: 12px; padding: 12px; position: relative; transition: transform .15s, border-color .15s; }
+    .more-card:hover { transform: translateY(-2px); border-color: var(--teal); }
+    .more-card.current { border-color: var(--gold); box-shadow: 0 8px 20px rgba(200, 162, 74, 0.16); }
+    .here-badge { position: absolute; top: 10px; left: 10px; background: var(--teal-deep); color: #fff; font-size: 10.5px; font-weight: 700; padding: 4px 8px; border-radius: 6px; z-index: 2; }
+    .more-card img { width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 8px; background: var(--cream-soft); margin-bottom: 10px; }
+    .more-card .m-num { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .more-card .m-title { font-family: var(--serif); font-size: 17px; font-weight: 600; margin: 2px 0 4px; color: var(--ink); line-height: 1.25; }
+    .more-card .m-price { font-size: 13.5px; font-weight: 700; color: var(--teal-deep); }
+
+    .footer-bar { background: var(--teal-deep); color: rgba(251, 248, 243, 0.88); padding: 18px 24px; font-size: 13px; }
+    .footer-bar-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    .mobile-sticky-buy { display: none; }
 
-    .ereader-page.active {
-      visibility: visible;
-      opacity: 1;
-      z-index: 10;
-      transform: rotateY(0deg);
+    @media (max-width: 960px) {
+      .hero-grid, .split-section { grid-template-columns: 1fr; gap: 28px; }
+      .more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-links, .top-search { display: none; }
     }
-
-    /* Apple Books Authentic 3D Page Curl */
-    .ereader-page.peeling-out {
-      visibility: visible;
-      opacity: 1;
-      z-index: 20;
-      animation: applePageCurlOut 0.65s cubic-bezier(0.25, 1, 0.35, 1) forwards;
-      transform-origin: left center;
-    }
-
-    .ereader-page.peeling-in {
-      visibility: visible;
-      opacity: 1;
-      z-index: 20;
-      animation: applePageCurlIn 0.65s cubic-bezier(0.25, 1, 0.35, 1) forwards;
-      transform-origin: left center;
-    }
-
-    @keyframes applePageCurlOut {
-      0% {
-        transform: rotateY(0deg) skewY(0deg);
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-      }
-      35% {
-        transform: rotateY(-35deg) skewY(-3deg) scale(0.98);
-        box-shadow: -18px 12px 35px rgba(0, 0, 0, 0.28);
-      }
-      70% {
-        transform: rotateY(-85deg) skewY(-5deg) scale(0.96);
-        box-shadow: -28px 18px 50px rgba(0, 0, 0, 0.38);
-      }
-      100% {
-        transform: rotateY(-135deg) skewY(-7deg) scale(0.94);
-        opacity: 0;
-        box-shadow: -40px 22px 65px rgba(0, 0, 0, 0.45);
-      }
-    }
-
-    @keyframes applePageCurlIn {
-      0% {
-        transform: rotateY(-135deg) skewY(-7deg) scale(0.94);
-        opacity: 0;
-        box-shadow: -40px 22px 65px rgba(0, 0, 0, 0.45);
-      }
-      35% {
-        transform: rotateY(-85deg) skewY(-5deg) scale(0.96);
-        opacity: 1;
-        box-shadow: -28px 18px 50px rgba(0, 0, 0, 0.38);
-      }
-      70% {
-        transform: rotateY(-35deg) skewY(-3deg) scale(0.98);
-        box-shadow: -18px 12px 35px rgba(0, 0, 0, 0.28);
-      }
-      100% {
-        transform: rotateY(0deg) skewY(0deg) scale(1);
-        opacity: 1;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-      }
-    }
-
-    /* Cylindrical specular highlight when page bends */
-    .ereader-page.peeling-out::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to right, transparent 55%, rgba(255,255,255,0.85) 75%, rgba(0,0,0,0.2) 90%, rgba(0,0,0,0.45) 100%);
-      pointer-events: none;
-      z-index: 25;
-      animation: curlLightSweep 0.65s ease-in-out forwards;
-    }
-    @keyframes curlLightSweep {
-      0% { opacity: 0; }
-      40% { opacity: 0.95; }
-      100% { opacity: 0.1; }
-    }
-
-    /* Page Content Inner Container */
-    .page-content-wrapper {
-      padding: 18px 16px 20px;
-      height: 100%;
-      overflow-y: auto;
-      box-sizing: border-box;
-      -webkit-overflow-scrolling: touch;
-      position: relative;
-      z-index: 13;
-    }
-
-    /* Bottom E-Reader Controls Bar */
-    .ereader-bottom-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 18px;
-      background: #ffffff;
-      border-top: 1px solid #F3EDE2;
-      z-index: 100;
-      flex-shrink: 0;
-    }
-      background: #ffffff;
-      border-top: 1px solid #F3EDE2;
-      z-index: 100;
-    }
-    .btn-ereader-arrow {
-      background: #FAF6EF;
-      border: 1px solid #E7DCCB;
-      font-size: 14px;
-      color: #44403C;
-      cursor: pointer;
-      padding: 7px 12px;
-      border-radius: 8px;
-      transition: all 0.2s;
-      letter-spacing: -1px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .btn-ereader-arrow:hover {
-      background: #F6EBDD;
-      color: #B87333;
-      border-color: #E3CBA8;
-    }
-    .btn-ereader-arrow:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
-    .ereader-progress-container {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-    }
-    .ereader-scrubber {
-      width: 100%;
-      height: 5px;
-      -webkit-appearance: none;
-      background: #E7DCCB;
-      border-radius: 999px;
-      outline: none;
-    }
-    .ereader-scrubber::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #B87333;
-      cursor: pointer;
-      box-shadow: 0 1px 4px rgba(37,99,235,0.3);
-    }
-    .ereader-counter-text {
-      font-size: 12px;
-      font-weight: 700;
-      color: #6B6259;
-      letter-spacing: 0.5px;
-    }
-
-    /* Typography inside pages */
-    .page-top-num {
-      font-size: 11px;
-      font-weight: 700;
-      color: #A89B8C;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .sample-page-inner {
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .sample-page-inner.title-page { text-align: center; align-items: center; }
-    .ornament { color: #d97706; font-size: 16px; margin-bottom: 10px; letter-spacing: 4px; }
-    .sample-title { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 700; color: #1C1917; margin-bottom: 6px; line-height: 1.25; }
-    .sample-subtitle { font-size: 13px; color: #6B6259; margin-bottom: 16px; }
-    .divider-line { width: 50px; height: 2px; background: #D8CBB6; margin-bottom: 14px; }
-    .sample-author { font-size: 13.5px; color: #44403C; margin-bottom: 16px; }
-    .sample-badge-edition { font-size: 11.5px; background: #F6EBDD; color: #B87333; padding: 4px 14px; border-radius: 14px; font-weight: 700; }
-
-    .toc-page { text-align: ${isArabic ? 'right' : 'left'}; }
-    .sample-chapter-heading { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 700; color: #1C1917; margin-bottom: 12px; }
-    .toc-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
-    .toc-item { display: flex; align-items: baseline; justify-content: space-between; font-size: 12px; color: #44403C; }
-    .toc-num { font-weight: 800; color: #B87333; margin-right: 6px; }
-    .toc-dots { flex: 1; border-bottom: 1px dotted #D8CBB6; margin: 0 6px; }
-    .toc-footer { font-size: 11px; color: #A89B8C; font-style: italic; }
-
-    .chapter-number-label { font-size: 10.5px; font-weight: 800; color: #b45309; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
-    .sample-body-text { font-size: 12.5px; line-height: 1.65; color: #44403C; margin-bottom: 10px; text-align: justify; }
-    .sample-body-text.drop-cap::first-letter {
-      float: ${isArabic ? 'right' : 'left'};
-      font-family: 'Fraunces', serif;
-      font-size: 40px;
-      line-height: 34px;
-      padding-top: 4px;
-      padding-right: ${isArabic ? '0' : '8px'};
-      padding-left: ${isArabic ? '8px' : '0'};
-      color: #B87333;
-      font-weight: 700;
-    }
-
-    .highlight-callout {
-      background: #FAF6EF;
-      border: 1px solid #E7DCCB;
-      border-left: 4px solid #B87333;
-      padding: 10px 12px;
-      border-radius: 6px;
-      font-size: 11.5px;
-      color: #292524;
-      margin: 8px 0;
-      display: flex;
-      gap: 8px;
-    }
-
-    .highlight-callout.warning-box {
-      border-left-color: #f59e0b;
-      background: #fffbeb;
-    }
-
-    .illustration-frame {
-      width: 100%;
-      max-height: 48vh;
-      background: #ffffff;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px;
-      margin: 10px 0;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
-      border: 1px solid #F3EDE2;
-      box-sizing: border-box;
-      overflow: hidden;
-    }
-
-    .sample-img {
-      max-width: 100%;
-      max-height: 44vh;
-      width: auto;
-      height: auto;
-      object-fit: contain !important;
-      border-radius: 8px;
-      display: block;
-      margin: 0 auto;
-    }
-    .illustration-caption { font-size: 11.5px; color: #6B6259; font-style: italic; text-align: center; margin-top: 6px; }
-
-    .sample-mini-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 11px;
-      margin-top: 6px;
-    }
-
-    .sample-mini-table th {
-      background: #F3EDE2;
-      color: #292524;
-      font-weight: 700;
-      padding: 6px 8px;
-      border: 1px solid #E7DCCB;
-      text-align: ${isArabic ? 'right' : 'left'};
-    }
-
-    .sample-mini-table td {
-      padding: 6px 8px;
-      border: 1px solid #E7DCCB;
-      color: #44403C;
-    }
-
-    .routine-cards { display: flex; flex-direction: column; gap: 8px; }
-    .routine-card { background: #FAF6EF; border: 1px solid #E7DCCB; border-radius: 6px; padding: 8px 10px; font-size: 11.5px; }
-    .routine-tag { font-size: 10px; font-weight: 800; color: #B87333; text-transform: uppercase; margin-bottom: 2px; display: block; }
-
-    .sample-check-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 12px; color: #44403C; }
-    .sample-check-list li { display: flex; align-items: flex-start; gap: 8px; }
-    .sample-check-list li span { color: #10b981; font-weight: 800; }
-
-    .cta-page { text-align: center; align-items: center; }
-    .cta-badge { font-size: 11.5px; font-weight: 700; color: #b45309; margin-bottom: 8px; }
-    .cta-buy-btn {
-      background: linear-gradient(135deg, #B87333, #96592A);
-      color: #ffffff;
-      border: none;
-      padding: 12px 28px;
-      border-radius: 30px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
-      transition: transform 0.2s ease;
+    @media (max-width: 640px) {
+      .wrap { padding: 20px 16px 96px; }
+      .highlights { grid-template-columns: 1fr; }
+      .mobile-sticky-buy { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: var(--paper); border-top: 1px solid var(--border); padding: 10px 14px; gap: 8px; box-shadow: 0 -6px 20px rgba(0,0,0,0.08); }
+      .mobile-sticky-buy a { flex: 1; text-align: center; padding: 11px 8px; border-radius: 8px; color: #fff; font-size: 12.5px; font-weight: 700; }
     }
-    .cta-buy-btn:hover { transform: scale(1.04); }
-
-    /* Bottom Flip Controls */
-    .flip-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 18px;
-    }
-
-    .flip-btn {
-      background: #ffffff;
-      border: 1.5px solid #D8CBB6;
-      color: #1C1917;
-      padding: 9px 20px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-      transition: all 0.2s;
-    }
-
-    .flip-btn:hover:not(:disabled) { background: #F3EDE2; border-color: #A89B8C; }
-    .flip-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-
-    .page-indicator { font-size: 13px; color: #475569; font-weight: 700; }
-
-    /* V2 luxury book page (mockup-matched) */
-    .page-wrapper { max-width: 1180px; padding: 40px 28px 80px; }
-    .hero-section { gap: 72px; margin-bottom: 64px; align-items: flex-start; padding-top: 24px; }
-    .book-card { width: 360px; height: 540px; }
-    .book-details-column { max-width: 560px; padding-top: 12px; }
-    .book-title { font-family: 'Fraunces', Georgia, serif; font-size: 44px; font-weight: 600; line-height: 1.12; margin-bottom: 14px; }
-    .book-subtitle { font-size: 16.5px; line-height: 1.65; -webkit-line-clamp: 4; margin-bottom: 18px; }
-    .book-author { font-size: 15.5px; }
-    .stores-card { border-radius: 24px; padding: 26px; box-shadow: 0 24px 50px rgba(28,25,23,.10); }
-    .series-main-title { font-family: 'Fraunces', Georgia, serif; font-size: 30px; font-weight: 600; }
-    @media (max-width: 860px) { .book-title { font-size: 32px; } .book-card { width: 280px; height: 420px; } .hero-section { gap: 36px; } }
-  
-    /* V4 mockup book page */
-    .book-layout { max-width:1240px; }
-    .cover-3d, .book-cover-wrap { transform:perspective(1200px) rotateY(-14deg); box-shadow:34px 44px 70px rgba(28,25,23,.28); border-radius:8px; }
-    .series-badge { display:inline-block; border:1px solid #B87333; color:#8A5A2B; border-radius:999px; padding:6px 14px; letter-spacing:.14em; font-size:11px; text-transform:uppercase; }
-    .store-btn, .stores-card a { display:flex; align-items:center; justify-content:space-between; width:100%; padding:18px 22px; border-radius:14px; font-size:17px; font-weight:600; }
-    .lang-pills { display:flex; gap:10px; flex-wrap:wrap; }
-    .lang-pills a, .lang-pills button { border:1px solid #D8CBB6; border-radius:999px; padding:9px 18px; background:#fff; }
-  
-    .thumb-row { display:flex; gap:12px; margin-top:16px; }
-    .thumb-row img { width:76px; aspect-ratio:2/3; object-fit:cover; border-radius:8px; border:1px solid #E5D9C5; }
-    .more-series { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:18px; }
-    @media (max-width:700px){ .stores-card { position:sticky; bottom:10px; z-index:40; } }
   </style>
 </head>
 <body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <svg class="bird-mark" viewBox="0 0 64 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="8,10 28,24 20,38"/><polygon points="28,24 54,14 38,34"/><polygon points="20,38 28,24 38,34 26,48"/><polyline points="54,14 60,17 50,21"/><line x1="20" y1="38" x2="10" y2="48"/></svg>
+        <span class="brand-text">
+          <span class="brand-main">S.F.H</span>
+          <span class="brand-sub">BOOKS —</span>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="/">Store</a>
+        <a href="/#seriesBand">Series</a>
+        <a href="/#catalog-books">Books</a>
+        <a href="/links/">All Links</a>
+      </nav>
+      <form class="top-search" onsubmit="location.href='/?q='+encodeURIComponent(this.q.value);return false;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--muted);"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input name="q" type="search" placeholder="Search titles, authors..." />
+      </form>
+    </div>
+  </header>
 
-  <!-- Ambient Blurred Cover Aura -->
-  <div class="ambient-header-bg">
-    <div class="ambient-cover-blur"></div>
-    <div class="ambient-gradient-overlay"></div>
-  </div>
-
-  <div class="page-wrapper">
-    <!-- Top Brand Imprint Bar -->
-    <header class="brand-bar">
-      <div class="brand-left-group">
-        <div class="brand-badge">
-          <span>✨</span>
-          <span>${isArabic ? 'طبعة موثقة للمؤلف' : 'Verified Author Edition'}</span>
+  <main class="wrap">
+    <div class="hero-grid">
+      <div class="cover-panel">
+        <div class="cover-3d">
+          <img id="mainCoverImg" src="${escapeHtml(coverSrc || publicCoverUrl)}" alt="${escapeHtml(title)}" />
         </div>
-        <div class="lang-top-pill">
-          <span>${langBadge.flag}</span>
-          <span>${escapeHtml(langBadge.name)}</span>
+        <div class="thumb-strip">
+          <button type="button" class="thumb-btn active" onclick="swapPreview(this, '${escapeHtml(coverSrc || publicCoverUrl)}')"><img src="${escapeHtml(coverSrc || publicCoverUrl)}" alt="Cover" /></button>
+          ${sampleImgs.map((s, idx) => `<button type="button" class="thumb-btn" onclick="swapPreview(this, '${escapeHtml(s)}')"><img src="${escapeHtml(s)}" alt="Sample ${idx + 1}" /></button>`).join('')}
         </div>
-      </div>
-      <div class="verified-imprint">
-        ${isArabic ? 'الرابط المجمع للمتاجر الرسمية' : 'Official Multi-Platform Smart Link'}
-      </div>
-    </header>
-
-    <!-- Hero Section: Floating 320x480px 3D Book + Floating Store Badges -->
-    <section class="hero-section">
-      <!-- Left Column: Enlarged 3D Book & "Look Inside" Trigger -->
-      <div class="book-showcase-column">
-        <div class="book-stage" onclick="openLookInsideModal()">
-          <div class="book-card" id="main-book-card">
-            <img class="book-cover" src="${escapeHtml(coverSrc)}" alt="${escapeHtml(title)}">
-          </div>
-        </div>
-
-        <!-- Prominent Look Inside Button (12 Pages) -->
-        <button type="button" class="btn-look-inside" onclick="openLookInsideModal()" title="انقر لتصفح 12 صفحة حصرية بتقليب 3D حقيقي">
-          <span>📖</span>
-          <span>${isArabic ? 'تصفح عينة مجانية (Look Inside)' : 'Read Sample Preview'}</span>
-          <span class="look-badge">${isArabic ? '✨ 12 صفحة' : '12 Pages'}</span>
-        </button>
-        <div class="thumb-row"><img src="${escapeHtml(coverSrc)}" alt=""><img src="${escapeHtml(coverSrc)}" alt=""></div>
+        <div class="cover-footnote">Paperback & eBook • ${escapeHtml(langBadge.label || 'English')} • S.F.H BOOKS</div>
       </div>
 
-      <!-- Right Column: Compact Details & Large Floating Store Cards -->
-      <div class="book-details-column">
-        <span class="series-badge">S.F.H Books</span>
+      <div>
+        ${project.seriesTitle ? `<div class="series-pill">✦ ${escapeHtml(project.seriesTitle)}</div>` : ''}
         <h1 class="book-title">${escapeHtml(title)}</h1>
         ${subtitle ? `<p class="book-subtitle">${escapeHtml(subtitle)}</p>` : ''}
-        
-        <div class="book-author-row">
-          <div class="book-author">
-            ${isArabic ? 'تأليف:' : 'By'} <span class="author-name-highlight">${escapeHtml(author)}</span>
-          </div>
-          <div class="lang-badge-inline">
-            <span>${langBadge.flag}</span>
-            <span>${escapeHtml(langBadge.name)}</span>
-          </div>
+        <p class="book-author">by <strong>${escapeHtml(author)}</strong></p>
+
+        <div class="price-row">
+          <span class="price-main">$${escapeHtml(String(project.price || '12.99'))}</span>
+          <span class="price-note">eBook • Available in digital & print editions</span>
         </div>
 
-        <div class="lang-pills"><a>English</a><a>Deutsch</a><a>Français</a><a>Italiano</a></div>
-        <!-- Floating Stores Cards Container -->
-        <div class="stores-card">
-          <div class="stores-header-row">
-            <span class="stores-header-title">
-              <span>🛒</span>
-              <span>${isArabic ? 'منصات الشراء الرسمية:' : 'Official Bookstores:'}</span>
-            </span>
-            <span class="stores-format-tag">${isArabic ? 'ورقي + إلكتروني' : 'Print & Ebook'}</span>
-          </div>
+        <div class="lang-label">Available in</div>
+        <div class="lang-pills" id="langPills">
+          <span class="l-pill active">${escapeHtml(langBadge.label || 'English')} ✓</span>
+        </div>
 
-          <div class="stores-floating-list">
-            ${amazonUrl ? `
-            <a class="store-floating-card amazon-card" href="${escapeHtml(amazonUrl)}" target="_blank" rel="noopener" onclick="trackClick('${project.id}', 'amazon')">
-              <div class="store-card-left">
-                <div class="store-icon-56">
-                  <svg viewBox="0 0 100 100" width="56" height="56">
-                    <rect width="100" height="100" rx="16" fill="#ffffff" stroke="#E7DCCB" stroke-width="2"/>
-                    <text x="50" y="52" font-family="'Inter', system-ui, sans-serif" font-size="22" font-weight="800" fill="#232f3e" text-anchor="middle" letter-spacing="-0.5">kindle</text>
-                    <path d="M 28 66 Q 50 78 72 66" fill="none" stroke="#ff9900" stroke-width="4.5" stroke-linecap="round"/>
-                    <polygon points="73,63 77,69 69,69" fill="#ff9900" transform="rotate(15 73 66)"/>
-                  </svg>
-                </div>
-                <div class="store-info-text">
-                  <span class="store-type-badge">${isArabic ? 'غلاف ورقي وكيندل' : 'Paperback & Kindle'}</span>
-                  <div class="store-headline">Amazon Marketplace</div>
-                  <span class="store-subheadline">${isArabic ? 'شراء مباشر مع شحن دولي' : '1-Click Direct Delivery'}</span>
-                </div>
-              </div>
-              <div class="store-action-pill">
-                <span>${isArabic ? 'شراء الآن' : 'Buy Now'}</span>
-                <span>↗</span>
-              </div>
-            </a>` : ''}
+        <div class="store-stack">
+          ${amazonUrl ? `<a class="store-btn amazon" href="${escapeHtml(amazonUrl)}" target="_blank" rel="noopener" onclick="trackClick('${project.id}','amazon')"><span class="store-left"><strong>a</strong> Buy on Amazon Kindle</span><span>›</span></a>` : `<span class="store-btn disabled"><span class="store-left">Buy on Amazon Kindle</span><span>Coming soon</span></span>`}
+          ${appleUrl ? `<a class="store-btn apple" href="${escapeHtml(appleUrl)}" target="_blank" rel="noopener" onclick="trackClick('${project.id}','apple')"><span class="store-left"> Buy on Apple Books</span><span>›</span></a>` : `<span class="store-btn disabled"><span class="store-left">Buy on Apple Books</span><span>Coming soon</span></span>`}
+          ${googleUrl ? `<a class="store-btn google" href="${escapeHtml(googleUrl)}" target="_blank" rel="noopener" onclick="trackClick('${project.id}','google')"><span class="store-left">▶ Buy on Google Play</span><span>›</span></a>` : `<span class="store-btn disabled"><span class="store-left">Buy on Google Play</span><span>Coming soon</span></span>`}
+          ${project.draft2digitalUrl ? `<a class="store-btn d2d" href="${escapeHtml(project.draft2digitalUrl)}" target="_blank" rel="noopener" onclick="trackClick('${project.id}','draft2digital')"><span class="store-left">More Retailers (Draft2Digital)</span><span>›</span></a>` : ''}
+        </div>
 
-            ${appleUrl ? `
-            <a class="store-floating-card apple-card" href="${escapeHtml(appleUrl)}" target="_blank" rel="noopener" onclick="trackClick('${project.id}', 'apple')">
-              <div class="store-card-left">
-                <div class="store-icon-56">
-                  <svg viewBox="0 0 100 100" width="56" height="56">
-                    <defs>
-                      <linearGradient id="appleGrad56" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#ff9500"/>
-                        <stop offset="100%" stop-color="#ff5e3a"/>
-                      </linearGradient>
-                    </defs>
-                    <rect width="100" height="100" rx="16" fill="url(#appleGrad56)"/>
-                    <path d="M 50 36 C 42 30 32 30 24 33 C 22.5 33.5 22 35 22 36.5 L 22 68 C 22 69 23 70 24 69.5 C 31 67 40 67 48 72 C 49 72.5 51 72.5 52 72 C 60 67 69 67 76 69.5 C 77 70 78 69 78 68 L 78 36.5 C 78 35 77.5 33.5 76 33 C 68 30 58 30 50 36 Z M 48 66 C 41 62 33 62 26 64 L 26 38 C 32 36 40 36 48 40 Z M 74 64 C 67 62 59 62 52 66 L 52 40 C 60 36 68 36 74 38 Z" fill="#ffffff"/>
-                  </svg>
-                </div>
-                <div class="store-info-text">
-                  <span class="store-type-badge">${isArabic ? 'نسخة إلكترونية EPUB' : 'EPUB EBook'}</span>
-                  <div class="store-headline">Apple Books</div>
-                  <span class="store-subheadline">${isArabic ? 'أجهزة أبل و iPad و Mac' : 'iPhone, iPad & Mac'}</span>
-                </div>
-              </div>
-              <div class="store-action-pill">
-                <span>${isArabic ? 'قراءة على أبل' : 'Read'}</span>
-                <span>↗</span>
-              </div>
-            </a>` : ''}
-
-            ${googleUrl ? `
-            <a class="store-floating-card google-card" href="${escapeHtml(googleUrl)}" target="_blank" rel="noopener" onclick="trackClick('${project.id}', 'google')">
-              <div class="store-card-left">
-                <div class="store-icon-56">
-                  <svg viewBox="0 0 100 100" width="56" height="56">
-                    <rect width="100" height="100" rx="16" fill="#ffffff" stroke="#E7DCCB" stroke-width="2"/>
-                    <defs>
-                      <linearGradient id="gPlayGrad56" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#00C3FF"/>
-                        <stop offset="100%" stop-color="#0066FF"/>
-                      </linearGradient>
-                    </defs>
-                    <path d="M 28 22 L 72 47 C 74 48.5 74 51.5 72 53 L 28 78 C 25.5 79.5 22 77.5 22 74.5 L 22 25.5 C 22 22.5 25.5 20.5 28 22 Z" fill="url(#gPlayGrad56)"/>
-                    <path d="M 45 42 C 41 39 36 39 32 41 L 32 58 C 36 56 41 56 45 59 Z M 57 41 C 53 39 48 39 45 42 L 45 59 C 48 56 53 56 57 58 Z" fill="#ffffff"/>
-                  </svg>
-                </div>
-                <div class="store-info-text">
-                  <span class="store-type-badge">${isArabic ? 'أجهزة أندرويد وويب' : 'Android & Web'}</span>
-                  <div class="store-headline">Google Play Books</div>
-                  <span class="store-subheadline">${isArabic ? 'تطبيق قراءة جوجل وقراءة فورية' : 'Instant Web & App Reader'}</span>
-                </div>
-              </div>
-              <div class="store-action-pill">
-                <span>${isArabic ? 'احصل عليه' : 'Get on Play'}</span>
-                <span>↗</span>
-              </div>
-            </a>` : ''}
-
-            ${d2dUrl ? `
-            <a class="store-floating-card" href="${escapeHtml(d2dUrl)}" target="_blank" rel="noopener" onclick="trackClick('${project.id}', 'draft2digital')">
-              <div class="store-card-left">
-                <div class="store-icon-56">
-                  <svg viewBox="0 0 100 100" width="56" height="56">
-                    <rect width="100" height="100" rx="16" fill="#4f46e5"/>
-                    <text x="50" y="62" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="34" fill="#ffffff">D2D</text>
-                  </svg>
-                </div>
-                <div class="store-info-text">
-                  <span class="store-type-badge">${isArabic ? 'متاجر عالمية متعددة' : 'Global Retailers'}</span>
-                  <div class="store-headline">Draft2Digital</div>
-                  <span class="store-subheadline">${isArabic ? 'نسخة إلكترونية ومطبوعة عبر المتاجر العالمية' : 'Kobo, Barnes & Noble & More'}</span>
-                </div>
-              </div>
-              <div class="store-action-pill">
-                <span>${isArabic ? 'تصفح المتاجر' : 'Get Book'}</span>
-                <span>↗</span>
-              </div>
-            </a>` : ''}
-
-            ${!amazonUrl && !appleUrl && !googleUrl && !d2dUrl ? `
-            <div style="padding: 20px; text-align: center; font-size: 13px; color: var(--text-muted);">
-              ${isArabic ? 'جاري تجهيز روابط الشراء من قبل الناشر.' : 'Store links are being configured. Check back soon!'}
-            </div>` : ''}
-          </div>
+        <div class="micro-row">
+          <span>✓ Instant delivery</span>
+          <span>✓ Read on any device</span>
+          <span>✓ Multi-chapter illustrated guide</span>
         </div>
       </div>
-    </section>
-
-    <!-- Official Book Video Preview Section (If Video Exists) -->
-    ${options.videoSrc ? `
-    <section class="video-showcase-section" style="width: 100%; margin-top: 24px; background: var(--card-bg, #ffffff); border: 1px solid var(--border-color, #E7DCCB); border-radius: 20px; padding: 22px 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: center;">
-      <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 14px;">
-        <span style="font-size: 20px;">🎬</span>
-        <h3 style="font-size: 16px; font-weight: 800; color: #1C1917; margin: 0;">${isArabic ? 'معاينة الفيديو الترويجي الرسمي' : 'Official Book Video Preview'}</h3>
-        <span style="background: #F6EBDD; color: #B87333; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 12px;">HD Video</span>
-      </div>
-      <div style="max-width: 520px; margin: 0 auto; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 32px rgba(15,23,42,0.12); background: #000;">
-        <video controls playsinline preload="metadata" style="width: 100%; display: block;" poster="${escapeHtml(coverSrc)}">
-          <source src="${escapeHtml(options.videoSrc)}" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-      </div>
-    </section>
-    ` : ''}
-
-    <!-- Complete Series Showcase Section (If Sibling Books Exist) -->
-    ${seriesBooks.length > 0 ? `
-    <section class="series-section">
-      <div class="series-header-row">
-        <div class="series-header-left">
-          <span class="series-tag-badge">📚 ${isArabic ? 'سلسلة متكاملة' : 'Complete Series'}</span>
-          <h2 class="series-main-title">${escapeHtml(project.seriesTitle || (isArabic ? 'باقي كتب السلسلة' : 'More in this Series'))}</h2>
-        </div>
-        <span class="series-count-pill">${seriesBooks.length} ${isArabic ? 'كتب أخرى' : 'More Books'}</span>
-      </div>
-
-      <div class="series-grid">
-        ${seriesBooks.map(b => `
-          <a class="series-item-card" href="${escapeHtml(b.smartLinkUrl)}">
-            <div class="series-mini-stage">
-              <img class="series-mini-cover" src="${escapeHtml(b.coverUrl)}" alt="${escapeHtml(b.title)}">
-            </div>
-            <span class="series-item-index">Book ${b.seriesIndex || ''}</span>
-            <div class="series-item-title">${escapeHtml(b.title)}</div>
-            <span class="series-view-btn">${isArabic ? 'عرض الكتاب ↗' : 'View Book ↗'}</span>
-          </a>
-        `).join('')}
-      </div>
-    </section>` : ''}
-
-    <!-- Footer Note -->
-    <footer class="smartlink-footer">
-      ${isArabic 
-        ? 'رابط ذكي سحابي مستقل • مباشر للقارئ خالي من الإعلانات وعمولات المنصات الخارجية' 
-        : 'Direct Author Smart Link • Verified Global Edition • 100% Free & Fast'}
-    </footer>
-  </div>
-
-  <!-- E-READER 3D PAGE-CURL MODAL (12 Single Sequential Pages - Apple Books Inspired) -->
-  <div class="modal-overlay" id="lookInsideModal" onclick="handleModalBackdropClick(event)">
-    <div class="flipbook-container" onclick="event.stopPropagation()">
-      
-      <!-- Top Navigation Bar: Minimal, Clean, with Close Button -->
-      <div class="ereader-top-bar">
-        <div class="ereader-header-title">
-          <span class="modal-badge-chip">${langBadge.flag} ${escapeHtml(langBadge.name)}</span>
-          <span class="ereader-book-name" title="${escapeHtml(title)}">📖 ${escapeHtml(title)}</span>
-        </div>
-        <button class="btn-ereader-close" onclick="closeLookInsideModal()" title="${isArabic ? 'إغلاق' : 'Close'}">✕</button>
-      </div>
-
-      <!-- 3D Page Curl Stage (Single Page View - Fits Screen 100%) -->
-      <div class="ereader-page-stage" id="ereaderPageStage">
-        <!-- Intuitive Tap Zones for Realistic Page Turning -->
-        <div class="ereader-tap-left" onclick="flipPrevPage()" title="${isArabic ? 'السابق' : 'Previous'}"></div>
-        <div class="ereader-tap-right" onclick="flipNextPage()" title="${isArabic ? 'التالي' : 'Next'}"></div>
-
-        <!-- 12 Individual Stacked Pages with Authentic 3D Page Curl -->
-        <div class="ereader-page active" id="epage-1" data-page="1">
-          <div class="page-content-wrapper">
-            ${leaves.leaf1.frontHtml}
-          </div>
-        </div>
-
-        <div class="ereader-page" id="epage-2" data-page="2">
-          <div class="page-content-wrapper">
-            ${leaves.leaf1.backHtml}
-          </div>
-        </div>
-
-        <div class="ereader-page" id="epage-3" data-page="3">
-          <div class="page-content-wrapper">
-            ${leaves.leaf2.frontHtml}
-          </div>
-        </div>
-
-        <div class="ereader-page" id="epage-4" data-page="4">
-          <div class="page-content-wrapper">
-            ${leaves.leaf2.backHtml}
-          </div>
-        </div>
-
-        <div class="ereader-page" id="epage-5" data-page="5">
-          <div class="page-content-wrapper">
-            ${leaves.leaf3.frontHtml}
-          </div>
-        </div>
-
-        <div class="ereader-page" id="epage-6" data-page="6">
-          <div class="page-content-wrapper">
-            ${leaves.leaf3.backHtml}
-          </div>
-        </div>
-
-        <div class="ereader-page" id="epage-7" data-page="7">
-          <div class="page-content-wrapper">
-            ${leaves.leaf4.frontHtml}
-          </div>
-        </div>
-
-        <div class="ereader-page" id="epage-8" data-page="8">
-          <div class="page-content-wrapper">
-            ${leaves.leaf4.backHtml}
-          </div>
-        </div>
-
-        <div class="ereader-page" id="epage-9" data-page="9">
-          <div class="page-content-wrapper">
-            ${leaves.leaf5.frontHtml}
-          </div>
-        </div>
-
-        <div class="ereader-page" id="epage-10" data-page="10">
-          <div class="page-content-wrapper">
-            ${leaves.leaf5.backHtml}
-          </div>
-        </div>
-
-        <div class="ereader-page" id="epage-11" data-page="11">
-          <div class="page-content-wrapper">
-            ${leaves.leaf6.frontHtml}
-          </div>
-        </div>
-
-        <div class="ereader-page" id="epage-12" data-page="12">
-          <div class="page-content-wrapper">
-            ${leaves.leaf6.backHtml}
-          </div>
-        </div>
-      </div>
-
-      <!-- Bottom Audio/E-Reader Progress Bar (Matching Target Reference) -->
-      <div class="ereader-bottom-bar">
-        <button class="btn-ereader-arrow" id="btn-prev-page" onclick="flipPrevPage()" title="${isArabic ? 'السابق' : 'Previous'}">
-          ◀◀
-        </button>
-        <div class="ereader-progress-container">
-          <input type="range" id="readerScrubber" min="1" max="12" value="1" oninput="jumpToPage(parseInt(this.value))" class="ereader-scrubber">
-          <div class="ereader-counter-text" id="readerCounter">1 / 12</div>
-        </div>
-        <button class="btn-ereader-arrow" id="btn-next-page" onclick="flipNextPage()" title="${isArabic ? 'التالي' : 'Next'}">
-          ▶▶
-        </button>
-      </div>
-
     </div>
+
+    <section class="split-section">
+      <div>
+        <h2>About this book</h2>
+        <p class="about-text">${escapeHtml(project.description || cleanDesc)}</p>
+        <div class="highlights">
+          <div class="hi-item">✦ Practical scripts & real-life guidance</div>
+          <div class="hi-item">✦ Calm, step-by-step structure</div>
+          <div class="hi-item">✦ Thoughtful questions & checklists</div>
+          <div class="hi-item">✦ Designed for everyday reading</div>
+        </div>
+      </div>
+      <div class="media-card">
+        <div class="media-card-head">
+          <span>${options?.hasVideo && options?.videoSrc ? 'Watch the trailer' : 'Look inside'}</span>
+          <span style="font-size:12px;font-family:var(--sans);color:var(--muted);">Preview</span>
+        </div>
+        <div class="media-card-body">
+          ${options?.hasVideo && options?.videoSrc ? `<video controls preload="metadata" poster="${escapeHtml(coverSrc || publicCoverUrl)}"><source src="${escapeHtml(options.videoSrc)}" type="video/mp4"></video>` : `<div class="sample-box">${leaves && leaves.leaf1 ? leaves.leaf1.frontHtml + (leaves.leaf2 ? leaves.leaf2.frontHtml : '') : '<p>Full chapter previews and illustrations included inside the edition.</p>'}</div>`}
+        </div>
+      </div>
+    </section>
+
+    <section class="series-more" id="seriesMoreSection" style="display:none;">
+      <div class="series-more-head">
+        <div>
+          <h2>More in this series</h2>
+          <span id="seriesMoreSubtitle" style="font-size:14px;color:var(--muted);"></span>
+        </div>
+        <a href="/#catalog-books" style="font-size:13.5px;font-weight:600;border-bottom:1px solid var(--ink);">View all books →</a>
+      </div>
+      <div class="more-grid" id="seriesMoreGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer-bar">
+    <div class="footer-bar-inner">
+      <span>S.F.H BOOKS — Thoughtful reading for everyday living</span>
+      <span><a href="/">Home</a> · <a href="/links/">All Links</a></span>
+    </div>
+  </footer>
+
+  <div class="mobile-sticky-buy">
+    ${amazonUrl ? `<a style="background:#14191D;" href="${escapeHtml(amazonUrl)}" target="_blank" rel="noopener">Amazon</a>` : ''}
+    ${appleUrl ? `<a style="background:#18343B;" href="${escapeHtml(appleUrl)}" target="_blank" rel="noopener">Apple</a>` : ''}
+    ${googleUrl ? `<a style="background:#0D5C63;" href="${escapeHtml(googleUrl)}" target="_blank" rel="noopener">Google Play</a>` : ''}
   </div>
 
   <script>
-    let currentReaderPage = 1;
-    const totalReaderPages = 12;
-
-    function updateReaderUI() {
-      const btnPrev = document.getElementById('btn-prev-page');
-      const btnNext = document.getElementById('btn-next-page');
-      const scrubber = document.getElementById('readerScrubber');
-      const counter = document.getElementById('readerCounter');
-
-      if (btnPrev) btnPrev.disabled = (currentReaderPage === 1);
-      if (btnNext) btnNext.disabled = (currentReaderPage === totalReaderPages);
-      if (scrubber) scrubber.value = currentReaderPage;
-      if (counter) counter.textContent = currentReaderPage + ' / ' + totalReaderPages;
-
-      // Update page visibility
-      for (let i = 1; i <= totalReaderPages; i++) {
-        const p = document.getElementById('epage-' + i);
-        if (!p) continue;
-        if (i === currentReaderPage) {
-          p.className = 'ereader-page active';
-          p.style.zIndex = 10;
-        } else if (i < currentReaderPage) {
-          p.className = 'ereader-page';
-          p.style.zIndex = i;
-        } else {
-          p.className = 'ereader-page';
-          p.style.zIndex = totalReaderPages - i;
-        }
-      }
+    function swapPreview(btn, src) {
+      const img = document.getElementById('mainCoverImg');
+      if (img) img.src = src;
+      document.querySelectorAll('.thumb-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
     }
-
-    function flipNextPage() {
-      if (currentReaderPage < totalReaderPages) {
-        const curEl = document.getElementById('epage-' + currentReaderPage);
-        const nextEl = document.getElementById('epage-' + (currentReaderPage + 1));
-        
-        if (curEl) {
-          curEl.className = 'ereader-page peeling-out';
-          setTimeout(function() {
-            if (curEl.classList.contains('peeling-out')) {
-              curEl.className = 'ereader-page';
-            }
-          }, 650);
-        }
-        if (nextEl) {
-          nextEl.className = 'ereader-page active';
-          nextEl.style.zIndex = 10;
-        }
-        
-        currentReaderPage++;
-        updateReaderUI();
-      }
-    }
-
-    function flipPrevPage() {
-      if (currentReaderPage > 1) {
-        const curEl = document.getElementById('epage-' + currentReaderPage);
-        const prevEl = document.getElementById('epage-' + (currentReaderPage - 1));
-
-        if (curEl) {
-          curEl.className = 'ereader-page';
-        }
-        if (prevEl) {
-          prevEl.className = 'ereader-page peeling-in';
-          prevEl.style.zIndex = 20;
-          setTimeout(function() {
-            if (prevEl.classList.contains('peeling-in')) {
-              prevEl.className = 'ereader-page active';
-            }
-          }, 650);
-        }
-
-        currentReaderPage--;
-        updateReaderUI();
-      }
-    }
-
-    function jumpToPage(targetNum) {
-      const num = parseInt(targetNum, 10);
-      if (num >= 1 && num <= totalReaderPages) {
-        currentReaderPage = num;
-        updateReaderUI();
-      }
-    }
-
-    // Touch Swipe Gestures
-    (function initTouchGestures() {
-      const stage = document.getElementById('ereaderPageStage');
-      if (!stage) return;
-      let startX = 0;
-      let startY = 0;
-
-      stage.addEventListener('touchstart', function(e) {
-        if (e.touches && e.touches[0]) {
-          startX = e.touches[0].clientX;
-          startY = e.touches[0].clientY;
-        }
-      }, { passive: true });
-
-      stage.addEventListener('touchend', function(e) {
-        if (!e.changedTouches || !e.changedTouches[0]) return;
-        const diffX = e.changedTouches[0].clientX - startX;
-        const diffY = e.changedTouches[0].clientY - startY;
-        if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 40) {
-          if (diffX < 0) {
-            ${isArabic ? 'flipPrevPage()' : 'flipNextPage()'};
-          } else {
-            ${isArabic ? 'flipNextPage()' : 'flipPrevPage()'};
-          }
-        }
-      }, { passive: true });
-    })();
-
-    function openLookInsideModal() {
-      const modal = document.getElementById('lookInsideModal');
-      currentReaderPage = 1;
-      updateReaderUI();
-      modal.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeLookInsideModal() {
-      const modal = document.getElementById('lookInsideModal');
-      modal.classList.remove('active');
-      document.body.style.overflow = '';
-    }
-
-    function handleModalBackdropClick(e) {
-      if (e.target.id === 'lookInsideModal') {
-        closeLookInsideModal();
-      }
-    }
-
-    function triggerStorePurchase() {
-      closeLookInsideModal();
-      const firstStore = document.querySelector('.store-floating-card');
-      if (firstStore) {
-        firstStore.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        firstStore.style.borderColor = '#B87333';
-        setTimeout(function() { firstStore.style.borderColor = ''; }, 1500);
-      }
-    }
-
-    document.addEventListener('keydown', function(e) {
-      const modal = document.getElementById('lookInsideModal');
-      if (!modal.classList.contains('active')) return;
-      if (e.key === 'ArrowRight') ${isArabic ? 'flipPrevPage()' : 'flipNextPage()'};
-      if (e.key === 'ArrowLeft') ${isArabic ? 'flipNextPage()' : 'flipPrevPage()'};
-      if (e.key === 'Escape') closeLookInsideModal();
-    });
-
-    if (window.location.hash === '#preview' || window.location.search.includes('preview=1')) {
-      setTimeout(openLookInsideModal, 200);
-    }
-
-    // Traffic Source Detection & Store Link Tagging
-    (function initTrafficSource() {
-      try {
-        const urlParams = new URLSearchParams(window.location.search);
-        let src = urlParams.get('src') || urlParams.get('utm_source') || urlParams.get('ref');
-        if (!src) {
-          const ref = (document.referrer || '').toLowerCase();
-          if (ref.includes('pinterest.')) src = 'pinterest';
-          else if (ref.includes('tiktok.')) src = 'tiktok';
-          else if (ref.includes('instagram.')) src = 'instagram';
-          else if (ref.includes('facebook.') || ref.includes('fb.')) src = 'facebook';
-          else if (ref.includes('youtube.')) src = 'youtube';
-          else if (ref.includes('twitter.') || ref.includes('x.com')) src = 'twitter';
-        }
-        if (src) {
-          sessionStorage.setItem('book_traffic_src', src.toLowerCase().trim());
-        }
-        const activeSrc = src || sessionStorage.getItem('book_traffic_src');
-        if (activeSrc) {
-          // Append ?src= to all outbound store links
-          document.querySelectorAll('a[href*="amazon."], a[href*="apple.com"], a[href*="play.google"], a[href*="draft2digital"], .store-floating-card').forEach(function(link) {
-            try {
-              if (!link.href || link.href.startsWith('#') || link.href.startsWith('javascript:')) return;
-              const u = new URL(link.href, window.location.origin);
-              if (!u.searchParams.has('src')) {
-                u.searchParams.set('src', activeSrc);
-                link.href = u.toString();
-              }
-            } catch (_) {}
-          });
-        }
-      } catch (_) {}
-    })();
-
-    function getActiveSource() {
-      try {
-        const p = new URLSearchParams(window.location.search);
-        return p.get('src') || p.get('utm_source') || sessionStorage.getItem('book_traffic_src') || 'direct';
-      } catch (_) {
-        return 'direct';
-      }
-    }
-
     function trackClick(projectId, platform) {
       try {
-        const src = getActiveSource();
-        const payload = JSON.stringify({ platform: platform, src: src, timestamp: Date.now() });
-        if (navigator.sendBeacon) {
-          const blob = new Blob([payload], { type: 'application/json' });
-          navigator.sendBeacon('/api/smartlink/' + projectId + '/click', blob);
-        } else {
-          fetch('/api/smartlink/' + projectId + '/click', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: payload,
-            keepalive: true
-          }).catch(function(){});
-        }
+        const payload = JSON.stringify({ platform: platform, timestamp: Date.now() });
+        if (navigator.sendBeacon) navigator.sendBeacon('/api/smartlink/' + projectId + '/click', new Blob([payload], { type: 'application/json' }));
       } catch (_) {}
     }
+    (async function hydrateFromCatalog() {
+      try {
+        const res = await fetch('/catalog.json');
+        if (!res.ok) return;
+        const cat = await res.json();
+        const currentId = '${escapeHtml(project.id)}';
+        let currentBook = null;
+        let currentSeries = null;
+        for (const s of (cat.series || [])) {
+          for (const b of (s.books || [])) {
+            if (b.id === currentId || (b.editions || []).some(e => e.id === currentId)) {
+              currentBook = b;
+              currentSeries = s;
+              break;
+            }
+          }
+          if (currentBook) break;
+        }
+        if (currentBook && (currentBook.editions || []).length > 0) {
+          const pills = document.getElementById('langPills');
+          pills.innerHTML = currentBook.editions.map(e => {
+            const isCur = e.id === currentId;
+            return '<a class="l-pill' + (isCur ? ' active' : '') + '" href="' + e.landingUrl + '">' + e.langName + (isCur ? ' ✓' : '') + '</a>';
+          }).join('');
+        }
+        if (currentSeries && (currentSeries.books || []).length > 1) {
+          document.getElementById('seriesMoreSection').style.display = 'block';
+          document.getElementById('seriesMoreSubtitle').textContent = currentSeries.title;
+          document.getElementById('seriesMoreGrid').innerHTML = currentSeries.books.slice(0, 4).map(b => {
+            const isCur = b.id === (currentBook && currentBook.id);
+            const url = (b.editions && b.editions[0] && b.editions[0].landingUrl) || ('/' + b.id + '/');
+            return '<a class="more-card' + (isCur ? ' current' : '') + '" href="' + url + '">' +
+              (isCur ? '<span class="here-badge">You are here</span>' : '') +
+              '<img src="' + b.coverImg + '" alt="' + b.title.replace(/"/g, '&quot;') + '" />' +
+              '<div class="m-num">Book ' + b.index + '</div>' +
+              '<div class="m-title">' + b.title + '</div>' +
+              '<div class="m-price">' + b.fromPrice + '</div>' +
+            '</a>';
+          }).join('');
+        }
+      } catch (_) {}
+    })();
   </script>
 </body>
 </html>`;
