@@ -245,14 +245,14 @@ export async function buildModernPortal(outputDirArg) {
     <line x1="20" y1="38" x2="10" y2="48"/>
   </svg>`;
 
-  const renderBookCard = (b, showPlus = true) => {
+  const renderBookCard = (b, eager = false) => {
     const targetUrl = esc(b.editions[0]?.landingUrl || `/${b.id}/`);
     const edLangs = b.editions.map(e => esc(e.langCode.toUpperCase())).slice(0, 4).join(' · ');
     const searchBlob = esc(`${b.title} ${b.seriesTitle} ${b.blurb} ${b.author}`.toLowerCase());
     return `
       <article class="book-card" data-series="${esc(b.seriesId)}" data-search="${searchBlob}" data-buyable="${b.hasBuyLink ? '1' : '0'}" data-price="${esc(b.fromPrice)}" data-sort-title="${esc(b.title.toLowerCase())}">
         <a class="cover-stage" href="${targetUrl}">
-          <img src="${esc(b.coverImg)}" alt="${esc(b.title)}" loading="lazy" width="400" height="600" />
+          <img src="${esc(b.coverImg)}" alt="${esc(b.title)}" ${eager ? 'loading="eager"' : 'loading="eager"'} decoding="async" width="400" height="600" />
         </a>
         <div class="card-body">
           <div class="card-cat">${esc(b.seriesTitle)}</div>
@@ -260,7 +260,7 @@ export async function buildModernPortal(outputDirArg) {
           <div class="card-langs">${edLangs || 'EN'}</div>
           <div class="card-footer">
             <span class="card-price">${esc(b.fromPrice)}</span>
-            ${showPlus ? `<a class="card-plus" href="${targetUrl}" aria-label="${esc(b.title)}">+</a>` : ''}
+            <a class="card-plus" href="${targetUrl}" aria-label="${esc(b.title)}">+</a>
           </div>
         </div>
       </article>
@@ -269,9 +269,9 @@ export async function buildModernPortal(outputDirArg) {
 
   const renderSeriesCard = (s) => `
     <a class="series-card" href="?series=${encodeURIComponent(s.id)}" onclick="return filterBySeries('${esc(s.id)}', '${esc(s.title)}', event)">
-      <div class="series-thumb"><img src="${esc(s.coverImg)}" alt="${esc(s.title)}" loading="lazy" width="200" height="300" /></div>
+      <div class="series-thumb"><img src="${esc(s.coverImg)}" alt="${esc(s.title)}" loading="eager" width="200" height="300" /></div>
       <div class="series-meta">
-        <span class="series-eyebrow">${s.totalBooks} <span data-i18n="booksWord">Books</span></span>
+        <span class="series-eyebrow">${s.totalBooks} <span data-i18n="${s.totalBooks === 1 ? 'bookWord' : 'booksWord'}">${s.totalBooks === 1 ? 'Book' : 'Books'}</span></span>
         <h3>${esc(s.title)}</h3>
       </div>
     </a>
@@ -310,57 +310,63 @@ export async function buildModernPortal(outputDirArg) {
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
 
-    /* Top Header */
-    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(251, 248, 243, 0.96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    /* Static Top Header (matches ref_home.jpg) */
+    .topbar { position: static; background: var(--cream); border-bottom: 1px solid var(--border); }
     .topbar-inner { max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); }
     .brand .bird-mark { width: 34px; height: 30px; color: var(--gold); flex-shrink: 0; }
     .brand-text { display: flex; flex-direction: column; line-height: 1; }
     .brand-main { font-family: var(--serif); font-size: 23px; font-weight: 600; letter-spacing: 0.08em; color: var(--ink); }
     .brand-sub { font-size: 9px; font-weight: 600; letter-spacing: 0.34em; color: var(--muted); margin-top: 3px; text-transform: uppercase; }
-    .nav-links { display: flex; align-items: center; gap: 26px; font-size: 14px; font-weight: 500; color: var(--ink); }
+    .nav-links { display: flex; align-items: center; gap: 28px; font-size: 14px; font-weight: 500; color: var(--ink); }
+    .nav-links a { display: inline-flex; align-items: center; gap: 4px; }
     .nav-links a:hover { color: var(--teal); }
     .topbar-right { display: flex; align-items: center; gap: 14px; }
-    .icon-btn { width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--border); background: var(--paper); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
-    .icon-btn:hover { border-color: var(--teal); color: var(--teal); }
-    .lang-group { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
-    .lang-btn { border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; padding: 4px 6px; border-radius: 6px; }
-    .lang-btn.active { color: var(--ink); background: var(--cream-soft); }
+    .icon-btn { width: 34px; height: 34px; border: 0; background: transparent; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .icon-btn:hover { color: var(--teal); }
+    .lang-group { position: relative; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .lang-btn { border: 0; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 600; cursor: pointer; padding: 4px 6px; border-radius: 6px; display: inline-flex; align-items: center; gap: 3px; }
+    .lang-btn.active { color: var(--ink); font-weight: 700; }
+    .lang-divider { width: 1px; height: 14px; background: var(--border); }
 
-    /* Hero Band (Deep Petrol Teal) */
-    .hero { background: radial-gradient(circle at 80% 35%, #135A66 0%, var(--teal) 45%, var(--teal-deep) 100%); color: #fff; position: relative; overflow: hidden; }
-    .hero-bg-bird { position: absolute; left: -30px; bottom: -20px; width: 260px; height: 220px; color: rgba(223, 192, 110, 0.16); pointer-events: none; }
-    .hero-inner { max-width: 1240px; margin: 0 auto; padding: 54px 24px 58px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; position: relative; z-index: 2; }
-    .hero-eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(251, 248, 243, 0.82); margin-bottom: 16px; }
-    .hero-eyebrow::after { content: ''; width: 42px; height: 1px; background: rgba(223, 192, 110, 0.6); }
-    .hero h1 { font-family: var(--serif); font-size: clamp(42px, 5vw, 64px); line-height: 1.03; font-weight: 600; margin: 0 0 18px; letter-spacing: -0.01em; color: #FBF8F3; }
-    .hero h1 .gold-italic { display: inline-block; font-style: italic; font-weight: 500; color: var(--gold-bright); position: relative; }
-    .hero h1 .gold-italic::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold-bright), transparent); border-radius: 999px; }
-    .hero-lead { font-size: 15.5px; line-height: 1.65; color: rgba(251, 248, 243, 0.86); max-width: 470px; margin: 0 0 28px; }
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 28px; }
+    /* Hero Band (Deep Petrol Teal + Warm Cream Arch) */
+    .hero { background: linear-gradient(105deg, var(--teal-deep) 0%, var(--teal) 54%, #1A5E68 100%); color: #fff; position: relative; overflow: hidden; }
+    .hero-bg-bird { position: absolute; left: 2%; top: 22%; width: 220px; height: 190px; color: rgba(223, 192, 110, 0.14); pointer-events: none; }
+    .hero-inner { max-width: 1240px; margin: 0 auto; padding: 48px 24px 54px; display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 36px; align-items: center; position: relative; z-index: 2; }
+    .hero-eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(251, 248, 243, 0.85); margin-bottom: 14px; }
+    .hero-eyebrow::after { content: ''; width: 44px; height: 1px; background: rgba(223, 192, 110, 0.65); }
+    .hero h1 { font-family: var(--serif); font-size: clamp(42px, 4.8vw, 62px); line-height: 1.02; font-weight: 600; margin: 0 0 16px; letter-spacing: -0.01em; color: #FBF8F3; }
+    .hero h1 .h-line { display: block; }
+    .hero h1 .gold-italic { display: inline-block; font-style: italic; font-weight: 500; color: var(--gold-bright); position: relative; padding-bottom: 8px; }
+    .hero-arc-svg { position: absolute; left: 0; bottom: -2px; width: 100%; height: 10px; pointer-events: none; }
+    .hero-lead { font-size: 15px; line-height: 1.65; color: rgba(251, 248, 243, 0.86); max-width: 440px; margin: 0 0 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-bottom: 26px; }
     .btn-gold { display: inline-flex; align-items: center; gap: 10px; background: var(--gold-bright); color: #162226; font-weight: 700; font-size: 14px; padding: 13px 26px; border-radius: 999px; transition: transform .15s, background .15s; }
     .btn-gold:hover { transform: translateY(-1px); background: #E9CE82; }
-    .btn-ghost { display: inline-flex; align-items: center; gap: 9px; color: #FBF8F3; font-size: 14px; font-weight: 500; padding: 10px 4px; border-bottom: 1px solid rgba(251, 248, 243, 0.45); }
-    .btn-ghost:hover { color: var(--gold-bright); border-color: var(--gold-bright); }
-    .hero-trust { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; font-size: 12.5px; color: rgba(251, 248, 243, 0.82); padding-top: 8px; }
+    .btn-ghost { display: inline-flex; align-items: center; gap: 10px; color: #FBF8F3; font-size: 14px; font-weight: 500; }
+    .play-ring { width: 28px; height: 28px; border-radius: 999px; border: 1.5px solid rgba(251, 248, 243, 0.65); display: inline-flex; align-items: center; justify-content: center; font-size: 10px; padding-left: 2px; }
+    .btn-ghost .ghost-label { border-bottom: 1px solid rgba(251, 248, 243, 0.45); padding-bottom: 2px; }
+    .btn-ghost:hover { color: var(--gold-bright); }
+    .hero-trust { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; font-size: 12.5px; color: rgba(251, 248, 243, 0.84); padding-top: 6px; }
     .hero-trust span { display: inline-flex; align-items: center; gap: 6px; }
 
-    /* Hero Right Arch & 3 Fanned Covers */
+    /* Hero Right Arch & 3 Fanned 3D Covers */
     .hero-visual { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .arch-stage { position: relative; width: 100%; max-width: 500px; min-height: 330px; background: radial-gradient(circle at 50% 45%, #FBF8F3 0%, #EFE6D8 100%); border-radius: 260px 260px 24px 24px; padding: 36px 24px 44px; display: flex; align-items: center; justify-content: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25); }
-    .arch-bird { position: absolute; top: 22px; right: 28px; width: 42px; height: 36px; color: var(--gold); opacity: 0.7; }
-    .fanned-covers { display: flex; align-items: flex-end; justify-content: center; position: relative; z-index: 2; }
-    .fan-book { width: 136px; aspect-ratio: 2/3; border-radius: 8px; overflow: hidden; box-shadow: 0 18px 36px rgba(13, 42, 48, 0.34); border: 1px solid rgba(255,255,255,0.6); transition: transform .25s ease; background: var(--cream-soft); }
+    .arch-stage { position: relative; width: 100%; max-width: 500px; min-height: 330px; background: radial-gradient(circle at 50% 45%, #FBF8F3 0%, #ECE2D0 100%); border-radius: 260px 260px 24px 24px; padding: 38px 24px 44px; display: flex; align-items: center; justify-content: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28); }
+    .arch-stage::before { content: ''; position: absolute; inset: 12px; border-radius: 250px 250px 18px 18px; border: 1px solid rgba(200, 162, 74, 0.28); pointer-events: none; }
+    .arch-bird { position: absolute; top: 24px; right: 32px; width: 42px; height: 36px; color: var(--gold); opacity: 0.9; }
+    .fanned-covers { display: flex; align-items: flex-end; justify-content: center; position: relative; z-index: 2; perspective: 900px; }
+    .fan-book { width: 136px; aspect-ratio: 2/3; border-radius: 3px 7px 7px 3px; overflow: hidden; box-shadow: -8px 18px 34px rgba(13, 42, 48, 0.34), 4px 0 0 #E7DFD2; border: 1px solid rgba(255,255,255,0.65); transition: transform .25s ease; background: var(--cream-soft); }
     .fan-book img { width: 100%; height: 100%; object-fit: cover; }
-    .fan-book.left { transform: rotate(-8deg) translateX(22px) translateY(8px); z-index: 1; }
-    .fan-book.center { width: 156px; transform: translateY(-10px); z-index: 3; box-shadow: 0 24px 48px rgba(8, 30, 36, 0.42); }
-    .fan-book.right { transform: rotate(8deg) translateX(-22px) translateY(10px); z-index: 2; }
+    .fan-book.left { transform: rotate(-9deg) translateX(22px) translateY(8px); z-index: 1; }
+    .fan-book.center { width: 156px; transform: translateY(-10px); z-index: 3; box-shadow: 0 24px 48px rgba(8, 30, 36, 0.42), 5px 0 0 #E7DFD2; }
+    .fan-book.right { transform: rotate(9deg) translateX(-22px) translateY(10px); z-index: 2; }
     .fan-book:hover { transform: translateY(-14px) scale(1.03); z-index: 5; }
-    .hero-pill { margin-top: -18px; position: relative; z-index: 6; background: var(--paper); color: var(--ink); font-size: 12.5px; font-weight: 600; padding: 9px 18px; border-radius: 999px; box-shadow: 0 10px 24px rgba(0,0,0,0.12); display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border); }
-    .hero-pill .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--teal); }
+    .hero-pill { margin-top: -18px; align-self: flex-end; margin-right: 28px; position: relative; z-index: 6; background: var(--paper); color: var(--ink); font-size: 12.5px; font-weight: 600; padding: 9px 18px; border-radius: 999px; box-shadow: 0 10px 24px rgba(0,0,0,0.14); display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border); }
 
-    /* Mobile-only Search + Pills (hidden on desktop, shown on <= 768px) */
-    .mobile-search-wrap { display: none; }
+    /* Mobile-first Search & Pills (shown on <= 720px) */
+    .mobile-app-strip { display: none; }
+    .mobile-series-banner { display: none; }
     .mobile-bottom-nav { display: none; }
 
     /* Main Sections */
@@ -371,15 +377,15 @@ export async function buildModernPortal(outputDirArg) {
     .section-head h2 { font-family: var(--serif); font-size: clamp(28px, 3vw, 38px); font-weight: 600; margin: 0; color: var(--ink); line-height: 1.1; }
     .section-head h2 em { font-style: italic; font-weight: 500; color: var(--teal); }
     .section-blurb { font-size: 14px; color: var(--muted); max-width: 360px; margin: 0; }
-    .view-all-link { font-size: 13.5px; font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 2px; white-space: nowrap; }
-    .view-all-link:hover { color: var(--teal); border-color: var(--teal); }
+    .view-all-link { font-size: 13.5px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+    .view-all-link:hover { color: var(--teal); }
 
     /* 4-Column Book Grid */
     .book-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
     .book-card { background: var(--paper); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: transform .18s, box-shadow .18s; }
     .book-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(26, 34, 38, 0.08); }
     .cover-stage { background: var(--cream-soft); padding: 22px 26px; display: flex; align-items: center; justify-content: center; }
-    .cover-stage img { width: 100%; max-width: 175px; height: auto; aspect-ratio: 2/3; object-fit: cover; border-radius: 6px; box-shadow: 0 10px 22px rgba(26, 34, 38, 0.16); }
+    .cover-stage img { width: 100%; max-width: 175px; height: auto; aspect-ratio: 2/3; object-fit: cover; border-radius: 4px 7px 7px 4px; box-shadow: 4px 10px 22px rgba(26, 34, 38, 0.18), 3px 0 0 #E5DDD0; }
     .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
     .card-cat { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .card-title { font-family: var(--serif); font-size: 20px; font-weight: 600; line-height: 1.2; margin: 0 0 6px; color: var(--ink); }
@@ -410,21 +416,15 @@ export async function buildModernPortal(outputDirArg) {
     .series-eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); }
     .series-meta h3 { font-family: var(--serif); font-size: 19px; font-weight: 600; margin: 4px 0 0; color: var(--ink); line-height: 1.2; }
 
-    /* About Band */
-    .about-box { background: var(--paper); border: 1px solid var(--border); border-radius: 18px; padding: 36px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center; }
-    .about-box h2 { font-family: var(--serif); font-size: 32px; margin: 0 0 12px; }
-    .about-box p { color: var(--muted); margin: 0 0 12px; font-size: 15px; }
-
-    /* Bottom Teal Trust Bar (matches Image 1 bottom strip) */
+    /* Single-Row Dark Teal Footer Strip (matches ref_home.jpg) */
     .footer-band { background: var(--teal-deep); color: #FBF8F3; }
-    .footer-trust { max-width: 1240px; margin: 0 auto; padding: 28px 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.12); }
-    .trust-item { display: flex; align-items: flex-start; gap: 12px; }
-    .trust-icon { color: var(--gold-bright); font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+    .footer-trust { max-width: 1240px; margin: 0 auto; padding: 24px 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; align-items: center; }
+    .trust-item { display: flex; align-items: center; gap: 12px; border-right: 1px solid rgba(255,255,255,0.12); padding-right: 16px; }
+    .trust-icon { width: 28px; height: 28px; color: var(--gold-bright); flex-shrink: 0; }
     .trust-title { font-size: 13.5px; font-weight: 700; margin: 0 0 2px; }
     .trust-sub { font-size: 12px; color: rgba(251, 248, 243, 0.72); margin: 0; }
-    .trust-quote { font-family: var(--serif); font-style: italic; font-size: 16px; color: #FBF8F3; line-height: 1.35; }
+    .trust-quote { font-family: var(--serif); font-style: italic; font-size: 15.5px; color: #FBF8F3; line-height: 1.35; }
     .trust-quote span { display: block; font-family: var(--sans); font-style: normal; font-size: 11.5px; color: var(--gold-bright); margin-top: 4px; }
-    .footer-bottom { max-width: 1240px; margin: 0 auto; padding: 16px 24px; display: flex; justify-content: space-between; font-size: 12px; color: rgba(251, 248, 243, 0.65); flex-wrap: wrap; gap: 12px; }
 
     .empty-state { display: none; text-align: center; padding: 48px 20px; color: var(--muted); }
 
@@ -432,28 +432,45 @@ export async function buildModernPortal(outputDirArg) {
       .hero-inner { grid-template-columns: 1fr; text-align: center; }
       .hero-lead { margin: 0 auto 24px; }
       .hero-actions, .hero-trust { justify-content: center; }
+      .hero-pill { align-self: center; margin-right: 0; }
       .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .series-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .footer-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .about-box { grid-template-columns: 1fr; }
+      .trust-item { border-right: 0; padding-right: 0; }
     }
     @media (max-width: 720px) {
-      .nav-links, .icon-btn { display: none; }
+      .nav-links, .icon-btn, .hero-visual, .hero-actions, .hero-trust { display: none; }
       .topbar-inner { padding: 12px 16px; }
-      .hero-inner { padding: 32px 16px 38px; }
-      .arch-stage { min-height: 250px; padding: 26px 14px 34px; }
-      .fan-book { width: 98px; }
-      .fan-book.center { width: 116px; }
-      .section { padding: 32px 16px; }
+      /* Mobile Editorial Cream Hero matching ref_mobile.jpg */
+      .hero { background: var(--cream); color: var(--ink); }
+      .hero-bg-bird { display: none; }
+      .hero-inner { padding: 18px 16px 14px; text-align: left; }
+      .hero-eyebrow { color: var(--gold); margin-bottom: 8px; }
+      .hero-eyebrow::after { display: none; }
+      .hero h1 { color: var(--teal-deep); font-size: 36px; margin-bottom: 10px; }
+      .hero h1 .gold-italic { color: var(--teal); }
+      .hero-lead { color: var(--muted); margin: 0; font-size: 14px; }
+      .mobile-app-strip { display: block; padding: 6px 16px 14px; }
+      .m-search-row { display: flex; align-items: center; gap: 8px; background: var(--paper); border: 1px solid var(--border); border-radius: 999px; padding: 6px 6px 6px 14px; margin-bottom: 12px; }
+      .m-search-row input { flex: 1; border: 0; outline: none; font-size: 13.5px; background: transparent; font-family: inherit; }
+      .m-filter-btn { width: 34px; height: 34px; border-radius: 999px; border: 0; background: var(--teal); color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+      .m-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+      .m-pill { white-space: nowrap; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--paper); font-size: 12.5px; font-weight: 600; color: var(--ink); cursor: pointer; }
+      .m-pill.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+      .mobile-series-banner { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 8px 16px 24px; background: linear-gradient(120deg, var(--teal-deep), var(--teal)); color: #fff; border-radius: 16px; padding: 18px; }
+      .mobile-series-banner h3 { font-family: var(--serif); font-size: 22px; margin: 4px 0 10px; line-height: 1.15; }
+      .mobile-series-banner a { display: inline-block; background: var(--gold-bright); color: #162226; font-size: 12.5px; font-weight: 700; padding: 8px 14px; border-radius: 999px; }
+      .section { padding: 24px 16px; }
       .book-grid { gap: 12px; }
       .cover-stage { padding: 14px; }
       .card-body { padding: 12px; }
       .card-title { font-size: 16px; }
       .series-grid, .footer-trust { grid-template-columns: 1fr; }
-      body { padding-bottom: 66px; }
-      .mobile-bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: var(--paper); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 6px; }
-      .m-nav-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; color: var(--muted); border: 0; background: transparent; padding: 4px; cursor: pointer; }
+      body { padding-bottom: 68px; }
+      .mobile-bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: var(--paper); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 4px; }
+      .m-nav-btn { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 600; color: var(--muted); border: 0; background: transparent; padding: 4px 2px; cursor: pointer; text-decoration: none; }
       .m-nav-btn.active { color: var(--teal); }
+      .m-nav-btn svg { width: 18px; height: 18px; }
     }
   </style>
 </head>
@@ -468,17 +485,18 @@ export async function buildModernPortal(outputDirArg) {
         </span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#seriesBand" data-i18n="navSeries">Series</a>
-        <a href="#catalog-books" data-i18n="navBooks">Books</a>
-        <a href="#aboutSection" data-i18n="navAbout">About</a>
+        <a href="#seriesBand"><span data-i18n="navSeries">Series</span> <span style="font-size:10px;opacity:0.65;">▾</span></a>
+        <a href="#catalog-books"><span data-i18n="navBooks">Books</span> <span style="font-size:10px;opacity:0.65;">▾</span></a>
+        <a href="#seriesBand" data-i18n="navAbout">Collections</a>
         <a href="/links/" data-i18n="navLinks">All Links</a>
       </nav>
       <div class="topbar-right">
         <button type="button" class="icon-btn" onclick="document.getElementById('searchInput').focus()" aria-label="Search">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </button>
+        <div class="lang-divider"></div>
         <div class="lang-group" role="group" aria-label="Language">
-          <button type="button" class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+          <button type="button" class="lang-btn active" data-lang="en" onclick="setLang('en')">EN <span style="font-size:9px;">▾</span></button>
           <button type="button" class="lang-btn" data-lang="de" onclick="setLang('de')">DE</button>
           <button type="button" class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
           <button type="button" class="lang-btn" data-lang="it" onclick="setLang('it')">IT</button>
@@ -496,13 +514,17 @@ export async function buildModernPortal(outputDirArg) {
       <div>
         <div class="hero-eyebrow" data-i18n="heroEyebrow">A DIFFERENT KIND OF LIBRARY</div>
         <h1>
-          <span data-i18n="heroLine1">Calm, Practical Guides for</span>
-          <span class="gold-italic" data-i18n="heroLine2">Everyday Living</span>
+          <span class="h-line" data-i18n="heroLine1">Calm, Practical</span>
+          <span class="h-line" data-i18n="heroLine2">Guides for</span>
+          <span class="gold-italic">
+            <span data-i18n="heroLine3">Everyday Living</span>
+            <svg class="hero-arc-svg" viewBox="0 0 220 12" fill="none" preserveAspectRatio="none"><path d="M2 9 C65 2, 155 2, 218 8" stroke="#DFC06E" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </span>
         </h1>
         <p class="hero-lead" data-i18n="heroLead">Beautifully designed books to help you live more intentionally, feel more at ease, and make space for what truly matters.</p>
         <div class="hero-actions">
           <a class="btn-gold" href="#catalog-books"><span data-i18n="exploreBooks">Explore Books</span> →</a>
-          <a class="btn-ghost" href="#seriesBand"><span>▶</span> <span data-i18n="browseSeries">Browse Series</span></a>
+          <a class="btn-ghost" href="#seriesBand"><span class="play-ring">▶</span> <span class="ghost-label" data-i18n="browseSeries">Browse Series</span></a>
         </div>
         <div class="hero-trust">
           <span>✦ <span data-i18n="trust1">Amazon, Apple & Google Play</span></span>
@@ -512,23 +534,41 @@ export async function buildModernPortal(outputDirArg) {
       </div>
       <div class="hero-visual">
         <div class="arch-stage">
-          <svg class="arch-bird" viewBox="0 0 64 56" fill="none" stroke="currentColor" stroke-width="1.4"><polygon points="8,10 28,24 20,38"/><polygon points="28,24 54,14 38,34"/><polygon points="20,38 28,24 38,34 26,48"/></svg>
+          <svg class="arch-bird" viewBox="0 0 64 56" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="8,10 28,24 20,38"/><polygon points="28,24 54,14 38,34"/><polygon points="20,38 28,24 38,34 26,48"/></svg>
           <div class="fanned-covers">
             ${heroCovers[0] ? `<a class="fan-book left" href="${esc(heroCovers[0].editions[0]?.landingUrl || '/' + heroCovers[0].id + '/')}"><img src="${esc(heroCovers[0].coverImg)}" alt="${esc(heroCovers[0].title)}" width="240" height="360" /></a>` : ''}
             ${heroCovers[1] ? `<a class="fan-book center" href="${esc(heroCovers[1].editions[0]?.landingUrl || '/' + heroCovers[1].id + '/')}"><img src="${esc(heroCovers[1].coverImg)}" alt="${esc(heroCovers[1].title)}" width="280" height="420" /></a>` : ''}
             ${heroCovers[2] ? `<a class="fan-book right" href="${esc(heroCovers[2].editions[0]?.landingUrl || '/' + heroCovers[2].id + '/')}"><img src="${esc(heroCovers[2].coverImg)}" alt="${esc(heroCovers[2].title)}" width="240" height="360" /></a>` : ''}
           </div>
         </div>
-        <div class="hero-pill"><span class="dot"></span> <span data-i18n="heroPill">${catalogSeries.length} Curated Series · ${allMasterBooks.length} Books</span></div>
+        <div class="hero-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0D4A54" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+          <span data-i18n="heroPill">${catalogSeries.length} Curated Series · ${allMasterBooks.length} Books</span>
+        </div>
       </div>
     </div>
   </section>
+
+  <!-- Mobile Search + Category Pills (matches ref_mobile.jpg) -->
+  <div class="mobile-app-strip">
+    <div class="m-search-row">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--muted);"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="search" placeholder="Search titles, topics, series..." oninput="document.getElementById('searchInput').value=this.value;filterCatalog();" />
+      <button type="button" class="m-filter-btn" onclick="document.getElementById('catalog-books').scrollIntoView({behavior:'smooth'})" aria-label="Filter">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="m-pills">
+      <button type="button" class="m-pill active" onclick="clearSeriesFilter()">All</button>
+      ${catalogSeries.slice(0, 6).map(s => `<button type="button" class="m-pill" onclick="filterBySeries('${esc(s.id)}','${esc(s.title)}')">${esc(s.title.split(' ').slice(0, 2).join(' '))}</button>`).join('')}
+    </div>
+  </div>
 
   <section class="section" id="featuredSection">
     <div class="section-head">
       <div>
         <div class="section-eyebrow" data-i18n="curatedLabel">CURATED COLLECTIONS</div>
-        <h2><span data-i18n="featuredTitle">Featured</span> <em data-i18n="featuredItalic">Books</em></h2>
+        <h2><span data-i18n="featuredTitle">Featured</span> <em data-i18n="featuredItalic">Series</em></h2>
       </div>
       <p class="section-blurb" data-i18n="featuredBlurb">Practical, beautifully made guides for a calmer life — designed to be kept, gifted, and revisited.</p>
       <a class="view-all-link" href="#seriesBand"><span data-i18n="viewAllSeries">View all series</span> →</a>
@@ -537,6 +577,16 @@ export async function buildModernPortal(outputDirArg) {
       ${featuredBooks.map(b => renderBookCard(b, true)).join('')}
     </div>
   </section>
+
+  ${spotlightSeries ? `
+  <div class="mobile-series-banner">
+    <div>
+      <div style="font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold-bright);">FEATURED SERIES</div>
+      <h3>${esc(spotlightSeries.title)}</h3>
+      <a href="#catalog-books" onclick="return filterBySeries('${esc(spotlightSeries.id)}', '${esc(spotlightSeries.title)}', event)">Explore the series →</a>
+    </div>
+    <img src="${esc(spotlightSeries.coverImg)}" alt="${esc(spotlightSeries.title)}" style="width:74px;height:110px;object-fit:cover;border-radius:8px;flex-shrink:0;" />
+  </div>` : ''}
 
   <section class="series-section" id="seriesBand">
     <div class="section">
@@ -589,49 +639,56 @@ export async function buildModernPortal(outputDirArg) {
     <div class="empty-state" id="emptyState" data-i18n="emptySearch">No matching books found. Try another keyword.</div>
   </section>
 
-  <section class="section" id="aboutSection" style="padding-top:0;">
-    <div class="about-box">
-      <div>
-        <div class="section-eyebrow">S.F.H BOOKS</div>
-        <h2 data-i18n="aboutTitle">Thoughtful guides for real life</h2>
-        <p data-i18n="aboutP1">Every title in the S.F.H BOOKS catalog is crafted for clarity, calm pacing, and immediate everyday use — covering home organization, mindful finances, caregiving, and balanced living.</p>
-        <p data-i18n="aboutP2">Available globally across Amazon Kindle, Apple Books, and Google Play Books in multiple languages.</p>
-      </div>
-      <div style="background:var(--cream-soft);border-radius:14px;padding:24px;border:1px solid var(--border);">
-        <div style="font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--teal);margin-bottom:8px;">OFFICIAL LINKS</div>
-        <p style="margin:0 0 14px;font-size:14px;">Browse our complete directory of store editions and series.</p>
-        <a class="btn-gold" href="/links/" style="background:var(--teal);color:#fff;">Open Links Hub →</a>
-      </div>
-    </div>
-  </section>
-
+  <!-- Single-Row Dark Teal Footer Strip (matches ref_home.jpg) -->
   <footer class="footer-band">
     <div class="footer-trust">
-      <div class="trust-item"><span class="trust-icon">✦</span><div><p class="trust-title">Digital & Print Editions</p><p class="trust-sub">Kindle, EPUB & Paperback</p></div></div>
-      <div class="trust-item"><span class="trust-icon">✦</span><div><p class="trust-title">Worldwide Availability</p><p class="trust-sub">Amazon, Apple & Google Play</p></div></div>
-      <div class="trust-item"><span class="trust-icon">✦</span><div><p class="trust-title">Multi-Language Library</p><p class="trust-sub">English, German, French & Italian</p></div></div>
+      <div class="trust-item">
+        <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg>
+        <div><p class="trust-title">Digital & Print Editions</p><p class="trust-sub">Kindle, EPUB & Paperback</p></div>
+      </div>
+      <div class="trust-item">
+        <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <div><p class="trust-title">Worldwide Availability</p><p class="trust-sub">Amazon, Apple & Google Play</p></div>
+      </div>
+      <div class="trust-item">
+        <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <div><p class="trust-title">Multi-Language Library</p><p class="trust-sub"><a href="/links/" style="text-decoration:underline;">All Links</a> · <a href="/sitemap.xml" style="text-decoration:underline;">Sitemap</a></p></div>
+      </div>
       <div class="trust-quote">“Books that make everyday life feel a little more beautiful.”<span>— S.F.H BOOKS</span></div>
-    </div>
-    <div class="footer-bottom">
-      <span>© ${new Date().getFullYear()} S.F.H BOOKS. All rights reserved.</span>
-      <span><a href="/sitemap.xml">Sitemap</a> · <a href="/links/">Links</a></span>
     </div>
   </footer>
 
+  <!-- 5-Tab Monochrome Mobile Bottom Nav (matches ref_mobile.jpg) -->
   <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
-    <button type="button" class="m-nav-btn active" onclick="showTab('home', this)"><span>🏠</span><span data-i18n="navHome">Home</span></button>
-    <button type="button" class="m-nav-btn" onclick="showTab('books', this)"><span>📚</span><span data-i18n="navBooks">Books</span></button>
-    <button type="button" class="m-nav-btn" onclick="showTab('series', this)"><span>🗂️</span><span data-i18n="navSeries">Series</span></button>
-    <button type="button" class="m-nav-btn" onclick="cycleLang()"><span>🌐</span><span id="mobileLangBadge">EN</span></button>
+    <button type="button" class="m-nav-btn active" onclick="showTab('home', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span data-i18n="navHome">Home</span>
+    </button>
+    <button type="button" class="m-nav-btn" onclick="showTab('books', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+      <span data-i18n="navBooks">Books</span>
+    </button>
+    <button type="button" class="m-nav-btn" onclick="showTab('series', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span data-i18n="navSeries">Series</span>
+    </button>
+    <a class="m-nav-btn" href="/links/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      <span>Links</span>
+    </a>
+    <button type="button" class="m-nav-btn" onclick="cycleLang()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <span id="mobileLangBadge">EN</span>
+    </button>
   </nav>
 
   <script>
     const i18n = {
-      en: { navHome:'Home', navSeries:'Series', navBooks:'Books', navAbout:'About', navLinks:'All Links', heroEyebrow:'A DIFFERENT KIND OF LIBRARY', heroLine1:'Calm, Practical Guides for', heroLine2:'Everyday Living', heroLead:'Beautifully designed books to help you live more intentionally, feel more at ease, and make space for what truly matters.', exploreBooks:'Explore Books', browseSeries:'Browse Series', heroPill:'${catalogSeries.length} Curated Series · ${allMasterBooks.length} Books', trust1:'Amazon, Apple & Google Play', trust2:'Digital & Print Editions', trust3:'Multi-Language Catalog', curatedLabel:'CURATED COLLECTIONS', featuredTitle:'Featured', featuredItalic:'Books', featuredBlurb:'Practical, beautifully made guides for a calmer life — designed to be kept, gifted, and revisited.', viewAllSeries:'View all series', seriesEyebrow:'COMPLETE LIBRARIES', allSeriesTitle:'All', seriesItalic:'Series', showAllBooks:'Show all books', catalogEyebrow:'FULL CATALOG', browseTitle:'Explore All', booksItalic:'Books', onlyAvailable:'Available to buy only', filteringBy:'Filtered by series:', clearFilter:'Clear filter', emptySearch:'No matching books found. Try another keyword.', showing:'Showing', booksWord:'Books', aboutTitle:'Thoughtful guides for real life', aboutP1:'Every title in the S.F.H BOOKS catalog is crafted for clarity, calm pacing, and immediate everyday use.', aboutP2:'Available globally across Amazon Kindle, Apple Books, and Google Play Books in multiple languages.' },
-      de: { navHome:'Start', navSeries:'Reihen', navBooks:'Bücher', navAbout:'Über uns', navLinks:'Alle Links', heroEyebrow:'EINE BESONDERE BIBLIOTHEK', heroLine1:'Ruhige, praktische Ratgeber für', heroLine2:'den Alltag', heroLead:'Sorgfältig gestaltete Bücher für mehr Klarheit, Ruhe und Struktur im Alltag.', exploreBooks:'Bücher entdecken', browseSeries:'Reihen ansehen', heroPill:'${catalogSeries.length} kuratierte Reihen · ${allMasterBooks.length} Bücher', trust1:'Amazon, Apple & Google Play', trust2:'Digital & Taschenbuch', trust3:'Mehrsprachiger Katalog', curatedLabel:'AUSGEWÄHLTE SAMMLUNGEN', featuredTitle:'Ausgewählte', featuredItalic:'Bücher', featuredBlurb:'Praktische, liebevoll gestaltete Begleiter für ein ruhigeres Leben.', viewAllSeries:'Alle Reihen', seriesEyebrow:'ALLE REIHEN', allSeriesTitle:'Alle', seriesItalic:'Reihen', showAllBooks:'Alle Bücher zeigen', catalogEyebrow:'GESAMTKATALOG', browseTitle:'Alle', booksItalic:'Bücher', onlyAvailable:'Nur verfügbare Titel', filteringBy:'Gefiltert nach Reihe:', clearFilter:'Filter zurücksetzen', emptySearch:'Keine passenden Bücher gefunden.', showing:'Angezeigt', booksWord:'Bücher', aboutTitle:'Durchdachte Ratgeber für das echte Leben', aboutP1:'Jeder Titel im S.F.H BOOKS Katalog ist auf Klarheit und sofortige Praxistauglichkeit ausgelegt.', aboutP2:'Weltweit erhältlich auf Amazon Kindle, Apple Books und Google Play.' },
-      fr: { navHome:'Accueil', navSeries:'Séries', navBooks:'Livres', navAbout:'À propos', navLinks:'Liens', heroEyebrow:'UNE BIBLIOTHÈQUE DIFFÉRENTE', heroLine1:'Des guides calmes et pratiques pour', heroLine2:'la vie quotidienne', heroLead:'Des livres conçus avec soin pour vivre avec plus d’intention et de sérénité.', exploreBooks:'Explorer les livres', browseSeries:'Voir les séries', heroPill:'${catalogSeries.length} séries · ${allMasterBooks.length} livres', trust1:'Amazon, Apple & Google Play', trust2:'Numérique & Broché', trust3:'Catalogue multilingue', curatedLabel:'COLLECTIONS CHOISIES', featuredTitle:'Livres en', featuredItalic:'Vedette', featuredBlurb:'Des guides pratiques et élégants pour une vie plus sereine.', viewAllSeries:'Voir les séries', seriesEyebrow:'COLLECTIONS COMPLÈTES', allSeriesTitle:'Toutes les', seriesItalic:'Séries', showAllBooks:'Tous les livres', catalogEyebrow:'CATALOGUE COMPLET', browseTitle:'Explorer tous les', booksItalic:'Livres', onlyAvailable:'Disponibles uniquement', filteringBy:'Filtré par série :', clearFilter:'Effacer', emptySearch:'Aucun livre trouvé.', showing:'Affichage', booksWord:'Livres', aboutTitle:'Des guides pensés pour la vraie vie', aboutP1:'Chaque titre S.F.H BOOKS privilégie la clarté et l’application concrète au quotidien.', aboutP2:'Disponible dans le monde entier sur Amazon, Apple Books et Google Play.' },
-      it: { navHome:'Home', navSeries:'Serie', navBooks:'Libri', navAbout:'Chi siamo', navLinks:'Tutti i link', heroEyebrow:'UNA LIBRERIA DIVERSA', heroLine1:'Guide calme e pratiche per', heroLine2:'la vita quotidiana', heroLead:'Libri curati nei dettagli per vivere con più equilibrio, chiarezza e serenità.', exploreBooks:'Esplora i libri', browseSeries:'Sfoglia le serie', heroPill:'${catalogSeries.length} serie · ${allMasterBooks.length} libri', trust1:'Amazon, Apple & Google Play', trust2:'Digitale & Cartaceo', trust3:'Catalogo multilingue', curatedLabel:'COLLEZIONI SELEZIONATE', featuredTitle:'Libri in', featuredItalic:'Evidenza', featuredBlurb:'Guide pratiche ed eleganti per una vita più serena.', viewAllSeries:'Vedi le serie', seriesEyebrow:'COLLEZIONI COMPLETE', allSeriesTitle:'Tutte le', seriesItalic:'Serie', showAllBooks:'Mostra tutti i libri', catalogEyebrow:'CATALOGO COMPLETO', browseTitle:'Esplora tutti i', booksItalic:'Libri', onlyAvailable:'Solo disponibili', filteringBy:'Filtrato per serie:', clearFilter:'Cancella', emptySearch:'Nessun libro trovato.', showing:'Visualizzati', booksWord:'Libri', aboutTitle:'Guide pensate per la vita reale', aboutP1:'Ogni titolo S.F.H BOOKS è progettato per chiarezza e utilità immediata.', aboutP2:'Disponibile su Amazon Kindle, Apple Books e Google Play in più lingue.' },
-      ar: { navHome:'الرئيسية', navSeries:'السلاسل', navBooks:'الكتب', navAbout:'عن الدار', navLinks:'كل الروابط', heroEyebrow:'مكتبة بنهج هادئ ومختلف', heroLine1:'أدلة عملية هادئة', heroLine2:'للحياة اليومية', heroLead:'كتب مصممة بعناية لتمنحك وضوحاً وهدوءاً أكبر في تنظيم المنزل والمال والأسرة.', exploreBooks:'استكشف الكتب', browseSeries:'تصفح السلاسل', heroPill:'${catalogSeries.length} سلسلة مختارة · ${allMasterBooks.length} كتاباً', trust1:'أمازون وأبل وجوجل بلاي', trust2:'نسخ رقمية ومطبوعة', trust3:'مكتبة متعددة اللغات', curatedLabel:'مجموعات مختارة', featuredTitle:'كتب', featuredItalic:'مميزة', featuredBlurb:'أدلة عملية أنيقة لحياة أهدأ، مصممة لتبقى مرجعاً دائماً.', viewAllSeries:'عرض كل السلاسل', seriesEyebrow:'المكتبات الكاملة', allSeriesTitle:'كل', seriesItalic:'السلاسل', showAllBooks:'عرض جميع الكتب', catalogEyebrow:'الفهرس الكامل', browseTitle:'تصفح جميع', booksItalic:'الكتب', onlyAvailable:'المتاح للشراء فقط', filteringBy:'تصفية حسب السلسلة:', clearFilter:'إزالة التصفية', emptySearch:'لا توجد كتب مطابقة للبحث.', showing:'يعرض', booksWord:'كتب', aboutTitle:'أدلة مدروسة للحياة اليومية', aboutP1:'كل كتاب في مكتبة S.F.H BOOKS مصمم بوضوح وتدرج عملي للاستخدام اليومي الفوري.', aboutP2:'متوفر عالمياً عبر Amazon Kindle وApple Books وGoogle Play بعدة لغات.' }
+      en: { navHome:'Home', navSeries:'Series', navBooks:'Books', navAbout:'Collections', navLinks:'All Links', heroEyebrow:'A DIFFERENT KIND OF LIBRARY', heroLine1:'Calm, Practical', heroLine2:'Guides for', heroLine3:'Everyday Living', heroLead:'Beautifully designed books to help you live more intentionally, feel more at ease, and make space for what truly matters.', exploreBooks:'Explore Books', browseSeries:'Browse Series', heroPill:'${catalogSeries.length} Curated Series · ${allMasterBooks.length} Books', trust1:'Amazon, Apple & Google Play', trust2:'Digital & Print Editions', trust3:'Multi-Language Catalog', curatedLabel:'CURATED COLLECTIONS', featuredTitle:'Featured', featuredItalic:'Series', featuredBlurb:'Practical, beautifully made guides for a calmer life — designed to be kept, gifted, and revisited.', viewAllSeries:'View all series', seriesEyebrow:'COMPLETE LIBRARIES', allSeriesTitle:'All', seriesItalic:'Series', showAllBooks:'Show all books', catalogEyebrow:'FULL CATALOG', browseTitle:'Explore All', booksItalic:'Books', onlyAvailable:'Available to buy only', filteringBy:'Filtered by series:', clearFilter:'Clear filter', emptySearch:'No matching books found. Try another keyword.', showing:'Showing', bookWord:'Book', booksWord:'Books' },
+      de: { navHome:'Start', navSeries:'Reihen', navBooks:'Bücher', navAbout:'Sammlungen', navLinks:'Alle Links', heroEyebrow:'EINE BESONDERE BIBLIOTHEK', heroLine1:'Ruhige, praktische', heroLine2:'Ratgeber für', heroLine3:'den Alltag', heroLead:'Sorgfältig gestaltete Bücher für mehr Klarheit, Ruhe und Struktur im Alltag.', exploreBooks:'Bücher entdecken', browseSeries:'Reihen ansehen', heroPill:'${catalogSeries.length} kuratierte Reihen · ${allMasterBooks.length} Bücher', trust1:'Amazon, Apple & Google Play', trust2:'Digital & Taschenbuch', trust3:'Mehrsprachiger Katalog', curatedLabel:'AUSGEWÄHLTE SAMMLUNGEN', featuredTitle:'Ausgewählte', featuredItalic:'Reihen', featuredBlurb:'Praktische, liebevoll gestaltete Begleiter für ein ruhigeres Leben.', viewAllSeries:'Alle Reihen', seriesEyebrow:'ALLE REIHEN', allSeriesTitle:'Alle', seriesItalic:'Reihen', showAllBooks:'Alle Bücher zeigen', catalogEyebrow:'GESAMTKATALOG', browseTitle:'Alle', booksItalic:'Bücher', onlyAvailable:'Nur verfügbare Titel', filteringBy:'Gefiltert nach Reihe:', clearFilter:'Filter zurücksetzen', emptySearch:'Keine passenden Bücher gefunden.', showing:'Angezeigt', bookWord:'Buch', booksWord:'Bücher' },
+      fr: { navHome:'Accueil', navSeries:'Séries', navBooks:'Livres', navAbout:'Collections', navLinks:'Liens', heroEyebrow:'UNE BIBLIOTHÈQUE DIFFÉRENTE', heroLine1:'Des guides calmes', heroLine2:'et pratiques pour', heroLine3:'la vie quotidienne', heroLead:'Des livres conçus avec soin pour vivre avec plus d’intention et de sérénité.', exploreBooks:'Explorer les livres', browseSeries:'Voir les séries', heroPill:'${catalogSeries.length} séries · ${allMasterBooks.length} livres', trust1:'Amazon, Apple & Google Play', trust2:'Numérique & Broché', trust3:'Catalogue multilingue', curatedLabel:'COLLECTIONS CHOISIES', featuredTitle:'Séries en', featuredItalic:'Vedette', featuredBlurb:'Des guides pratiques et élégants pour une vie plus sereine.', viewAllSeries:'Voir les séries', seriesEyebrow:'COLLECTIONS COMPLÈTES', allSeriesTitle:'Toutes les', seriesItalic:'Séries', showAllBooks:'Tous les livres', catalogEyebrow:'CATALOGUE COMPLET', browseTitle:'Explorer tous les', booksItalic:'Livres', onlyAvailable:'Disponibles uniquement', filteringBy:'Filtré par série :', clearFilter:'Effacer', emptySearch:'Aucun livre trouvé.', showing:'Affichage', bookWord:'Livre', booksWord:'Livres' },
+      it: { navHome:'Home', navSeries:'Serie', navBooks:'Libri', navAbout:'Collezioni', navLinks:'Tutti i link', heroEyebrow:'UNA LIBRERIA DIVERSA', heroLine1:'Guide calme', heroLine2:'e pratiche per', heroLine3:'la vita quotidiana', heroLead:'Libri curati nei dettagli per vivere con più equilibrio, chiarezza e serenità.', exploreBooks:'Esplora i libri', browseSeries:'Sfoglia le serie', heroPill:'${catalogSeries.length} serie · ${allMasterBooks.length} libri', trust1:'Amazon, Apple & Google Play', trust2:'Digitale & Cartaceo', trust3:'Catalogo multilingue', curatedLabel:'COLLEZIONI SELEZIONATE', featuredTitle:'Serie in', featuredItalic:'Evidenza', featuredBlurb:'Guide pratiche ed eleganti per una vita più serena.', viewAllSeries:'Vedi le serie', seriesEyebrow:'COLLEZIONI COMPLETE', allSeriesTitle:'Tutte le', seriesItalic:'Serie', showAllBooks:'Mostra tutti i libri', catalogEyebrow:'CATALOGO COMPLETO', browseTitle:'Esplora tutti i', booksItalic:'Libri', onlyAvailable:'Solo disponibili', filteringBy:'Filtrato per serie:', clearFilter:'Cancella', emptySearch:'Nessun libro trovato.', showing:'Visualizzati', bookWord:'Libro', booksWord:'Libri' },
+      ar: { navHome:'الرئيسية', navSeries:'السلاسل', navBooks:'الكتب', navAbout:'المجموعات', navLinks:'كل الروابط', heroEyebrow:'مكتبة بنهج هادئ ومختلف', heroLine1:'أدلة عملية', heroLine2:'هادئة', heroLine3:'للحياة اليومية', heroLead:'كتب مصممة بعناية لتمنحك وضوحاً وهدوءاً أكبر في تنظيم المنزل والمال والأسرة.', exploreBooks:'استكشف الكتب', browseSeries:'تصفح السلاسل', heroPill:'${catalogSeries.length} سلسلة مختارة · ${allMasterBooks.length} كتاباً', trust1:'أمازون وأبل وجوجل بلاي', trust2:'نسخ رقمية ومطبوعة', trust3:'مكتبة متعددة اللغات', curatedLabel:'مجموعات مختارة', featuredTitle:'سلاسل', featuredItalic:'مميزة', featuredBlurb:'أدلة عملية أنيقة لحياة أهدأ، مصممة لتبقى مرجعاً دائماً.', viewAllSeries:'عرض كل السلاسل', seriesEyebrow:'المكتبات الكاملة', allSeriesTitle:'كل', seriesItalic:'السلاسل', showAllBooks:'عرض جميع الكتب', catalogEyebrow:'الفهرس الكامل', browseTitle:'تصفح جميع', booksItalic:'الكتب', onlyAvailable:'المتاح للشراء فقط', filteringBy:'تصفية حسب السلسلة:', clearFilter:'إزالة التصفية', emptySearch:'لا توجد كتب مطابقة للبحث.', showing:'يعرض', bookWord:'كتاب', booksWord:'كتب' }
     };
     const langs = ['en','de','fr','it','ar'];
     let currentLang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('sfh_lang') || 'en';
