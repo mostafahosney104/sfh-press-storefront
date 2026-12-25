@@ -1,0 +1,4 @@
+﻿node_modules/
+cloud_deploy/
+.env
+.DS_Store
