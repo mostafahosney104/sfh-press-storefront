@@ -1876,6 +1876,18 @@ ${JSON.stringify(bookSchema, null, 2)}
     .flip-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
     .page-indicator { font-size: 13px; color: #475569; font-weight: 700; }
+
+    /* V2 luxury book page (mockup-matched) */
+    .page-wrapper { max-width: 1180px; padding: 40px 28px 80px; }
+    .hero-section { gap: 72px; margin-bottom: 64px; align-items: flex-start; padding-top: 24px; }
+    .book-card { width: 360px; height: 540px; }
+    .book-details-column { max-width: 560px; padding-top: 12px; }
+    .book-title { font-family: 'Fraunces', Georgia, serif; font-size: 44px; font-weight: 600; line-height: 1.12; margin-bottom: 14px; }
+    .book-subtitle { font-size: 16.5px; line-height: 1.65; -webkit-line-clamp: 4; margin-bottom: 18px; }
+    .book-author { font-size: 15.5px; }
+    .stores-card { border-radius: 24px; padding: 26px; box-shadow: 0 24px 50px rgba(28,25,23,.10); }
+    .series-main-title { font-family: 'Fraunces', Georgia, serif; font-size: 30px; font-weight: 600; }
+    @media (max-width: 860px) { .book-title { font-size: 32px; } .book-card { width: 280px; height: 420px; } .hero-section { gap: 36px; } }
   </style>
 </head>
 <body>

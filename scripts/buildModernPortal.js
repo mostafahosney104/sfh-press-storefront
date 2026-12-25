@@ -337,6 +337,74 @@ export async function buildModernPortal(outputDirArg) {
     @media (max-width: 600px) {
       .nav-btn, .lang-btn, .btn-copper, .store-pill { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
     }
+
+    /* V2 luxury editorial layout (mockup-matched) */
+    .container { max-width: 1280px; padding: 0 28px; }
+    .site-header { background: rgba(250,246,239,.92); backdrop-filter: blur(10px); }
+    .header-inner { min-height: 76px; }
+    .brand { font-size: 26px; letter-spacing: .08em; }
+    .hero { padding: 84px 0 64px; grid-template-columns: 1.1fr .9fr; gap: 56px; }
+    .hero h1 { font-size: 58px; line-height: 1.08; font-weight: 600; letter-spacing: -.01em; }
+    .hero p { font-size: 17.5px; line-height: 1.7; max-width: 560px; }
+    .hero-eyebrow { font-size: 12.5px; letter-spacing: .22em; }
+    .btn-copper { border-radius: 999px; padding: 15px 34px; font-size: 15px; box-shadow: 0 10px 24px rgba(184,115,51,.28); }
+    .spotlight-card { border-radius: 24px; padding: 28px; box-shadow: 0 30px 60px rgba(28,25,23,.14); transform: rotate(-1deg); }
+    .spotlight-cover { width: 190px; border-radius: 12px; box-shadow: 0 18px 36px rgba(28,25,23,.25); }
+    .spotlight-info h3 { font-size: 22px; line-height: 1.25; }
+    .section-head { margin: 28px 0 26px; border-top: 1px solid var(--border); padding-top: 36px; }
+    .section-head h2 { font-size: 34px; font-weight: 600; }
+    .books-grid { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 28px; margin-bottom: 64px; }
+    .book-card { border-radius: 20px; padding: 20px; gap: 14px; box-shadow: 0 4px 18px rgba(28,25,23,.05); }
+    .book-card:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(28,25,23,.13); }
+    .book-cover { border-radius: 12px; box-shadow: 0 12px 26px rgba(28,25,23,.18); }
+    .book-title { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 600; }
+    .book-blurb { font-size: 13.5px; line-height: 1.6; }
+    .price-row { font-size: 15px; }
+    .store-pill { border-radius: 999px; padding: 8px 14px; }
+    .navy-band { padding: 72px 0; }
+    .navy-band h2 { font-size: 34px; font-weight: 600; margin-bottom: 30px; }
+    .series-grid { gap: 22px; }
+    .series-card { border-radius: 18px; padding: 22px; }
+    .series-thumb { width: 84px; border-radius: 8px; box-shadow: 0 10px 22px rgba(28,25,23,.2); }
+    .series-meta h3 { font-family: 'Fraunces', serif; font-size: 18px; }
+    .site-footer { padding: 40px 0; }
+    @media (max-width: 960px) { .hero { padding: 44px 0 36px; gap: 32px; } .hero h1 { font-size: 38px; } .books-grid { gap: 16px; } .spotlight-cover { width: 140px; } }
+
+    /* V2 mobile (mockup-matched) */
+    @media (max-width: 600px) {
+      .container { padding: 0 16px; }
+      .header-inner { gap: 10px; }
+      .brand { font-size: 21px; }
+      .search-box { order: 3; flex-basis: 100%; max-width: none; }
+      .hero { padding: 36px 0 28px; }
+      .hero h1 { font-size: 34px; }
+      .hero p { font-size: 15.5px; }
+      .btn-copper { width: 100%; padding: 16px; }
+      .spotlight-card { flex-direction: column; text-align: center; transform: none; }
+      .spotlight-cover { width: 170px; }
+      .books-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+      .book-card { padding: 12px; border-radius: 16px; }
+      .book-title { font-size: 15px; }
+      .section-head h2, .navy-band h2 { font-size: 26px; }
+      .toolbar select { flex: 1; min-height: 44px; }
+    }
+
+    /* V3 dynamic layer */
+    @keyframes fadeUp { from { opacity:0; transform:translateY(26px);} to { opacity:1; transform:none;} }
+    @keyframes floaty { 0%,100%{transform:rotate(-1deg) translateY(0);} 50%{transform:rotate(0deg) translateY(-12px);} }
+    @keyframes marquee { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+    .hero > div:first-child { animation: fadeUp .9s ease both; }
+    .spotlight-card { animation: floaty 6s ease-in-out infinite; }
+    .book-card, .series-card { opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease, box-shadow .25s ease; }
+    .book-card.in, .series-card.in { opacity:1; transform:none; }
+    .book-card:hover { transform:translateY(-8px) scale(1.015); }
+    .book-cover img { transition:transform .5s ease; }
+    .book-card:hover .book-cover img { transform:scale(1.06); }
+    .marquee { overflow:hidden; border-block:1px solid var(--border); padding:14px 0; margin:8px 0 0; }
+    .marquee-track { display:flex; gap:48px; width:max-content; animation:marquee 36s linear infinite; font-family:'Fraunces',serif; font-size:17px; color:var(--muted); white-space:nowrap; }
+    .marquee:hover .marquee-track { animation-play-state:paused; }
+    .site-header.scrolled { box-shadow:0 10px 30px rgba(28,25,23,.10); }
+    @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } .book-card,.series-card{opacity:1;transform:none;} }
   </style>
 </head>
 <body>
@@ -387,6 +455,7 @@ export async function buildModernPortal(outputDirArg) {
         </div>` : ''}
       </section>
 
+      <div class="marquee" aria-hidden="true"><div class="marquee-track">${catalogSeries.map(s=>`<span>${esc(s.title)}</span>`).join('')}${catalogSeries.map(s=>`<span>${esc(s.title)}</span>`).join('')}</div></div>
       <div class="section-head" id="catalog-books">
         <h2 data-i18n="featured">Featured &amp; Latest Books</h2><span id="booksCount" style="font-size:13px;color:var(--muted);font-weight:700;"></span>
       </div>
@@ -531,6 +600,9 @@ export async function buildModernPortal(outputDirArg) {
       const card = document.querySelector('.series-card[href="?series=' + CSS.escape(activeSeries) + '"] h3');
       if (card) document.getElementById('filterLabel').textContent = card.textContent;
     }
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.08 });
+    document.querySelectorAll('.book-card, .series-card').forEach(el => io.observe(el));
+    addEventListener('scroll', () => document.querySelector('.site-header')?.classList.toggle('scrolled', scrollY > 24), { passive: true });
     applyLang();
   </script>
 </body>
