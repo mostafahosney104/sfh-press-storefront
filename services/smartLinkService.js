@@ -764,7 +764,7 @@ ${JSON.stringify(bookSchema, null, 2)}
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
 
-    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(251, 248, 243, 0.96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    .topbar { position: static; background: var(--cream); border-bottom: 1px solid var(--border); }
     .topbar-inner { max-width: 1200px; margin: 0 auto; padding: 13px 24px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
     .brand { display: inline-flex; align-items: center; gap: 10px; }
     .bird-mark { width: 32px; height: 28px; color: var(--gold); flex-shrink: 0; }
@@ -775,20 +775,23 @@ ${JSON.stringify(bookSchema, null, 2)}
     .nav-links a:hover { color: var(--teal); }
     .top-search { display: flex; align-items: center; gap: 8px; background: var(--paper); border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; min-width: 220px; }
     .top-search input { border: 0; outline: none; background: transparent; font-size: 13px; width: 100%; font-family: inherit; }
+    .m-back-bar { display: none; }
 
     .wrap { max-width: 1200px; margin: 0 auto; padding: 34px 24px 64px; }
     .hero-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 44px; align-items: start; }
 
-    /* Left Cover Stage */
+    /* Left 3D Hardcover Stage */
     .cover-panel { background: var(--cream-soft); border: 1px solid var(--border); border-radius: 18px; padding: 36px 24px 22px; display: flex; flex-direction: column; align-items: center; perspective: 1100px; }
-    .cover-3d { width: 100%; max-width: 300px; aspect-ratio: 2/3; border-radius: 4px 10px 10px 4px; overflow: hidden; transform: rotateY(-10deg); box-shadow: 14px 22px 42px rgba(13, 42, 48, 0.28), 6px 0 0 #E5DDD0, 9px 0 0 #D5CBB8; background: var(--paper); transition: transform .25s ease; }
-    .cover-3d:hover { transform: rotateY(-4deg); }
+    .book-3d-wrap { position: relative; display: flex; align-items: stretch; transform: rotateY(-12deg); filter: drop-shadow(14px 22px 28px rgba(13, 42, 48, 0.28)); transition: transform .25s ease; }
+    .book-3d-wrap:hover { transform: rotateY(-5deg); }
+    .book-spine { width: 18px; background: linear-gradient(90deg, #072A30 0%, #0D4A54 70%, #062126 100%); border-radius: 4px 0 0 4px; box-shadow: inset -2px 0 4px rgba(0,0,0,0.35); }
+    .cover-3d { width: 100%; max-width: 290px; aspect-ratio: 2/3; border-radius: 0 8px 8px 0; overflow: hidden; box-shadow: 6px 0 0 #EDE6D9, 10px 0 0 #DDD3C2; background: var(--paper); }
     .cover-3d img { width: 100%; height: 100%; object-fit: cover; }
-    .thumb-strip { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; justify-content: center; }
-    .thumb-btn { width: 58px; height: 76px; border-radius: 8px; overflow: hidden; border: 2px solid transparent; padding: 0; background: var(--paper); cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+    .thumb-strip { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; justify-content: center; }
+    .thumb-btn { width: 62px; height: 62px; border-radius: 8px; overflow: hidden; border: 2px solid var(--border); padding: 0; background: var(--paper); cursor: pointer; }
     .thumb-btn.active { border-color: var(--teal); }
     .thumb-btn img { width: 100%; height: 100%; object-fit: cover; }
-    .cover-footnote { margin-top: 14px; font-size: 12px; color: var(--muted); text-align: center; }
+    .cover-footnote { margin-top: 14px; font-size: 12px; color: var(--muted); text-align: center; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
 
     /* Right Details */
     .series-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--cream-soft); border: 1px solid var(--border); color: var(--teal); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; margin-bottom: 14px; }
@@ -796,9 +799,10 @@ ${JSON.stringify(bookSchema, null, 2)}
     .book-subtitle { font-family: var(--serif); font-style: italic; font-size: 19px; color: var(--muted); margin: 0 0 12px; }
     .book-author { font-size: 14px; color: var(--muted); margin: 0 0 18px; }
     .book-author strong { color: var(--ink); }
-    .price-row { display: flex; align-items: baseline; gap: 12px; padding: 14px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 18px; }
+    .price-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 18px; }
     .price-main { font-size: 28px; font-weight: 700; color: var(--ink); }
-    .price-note { font-size: 13px; color: var(--muted); }
+    .price-note { font-size: 13px; color: var(--muted); margin-left: 8px; }
+    .share-circle { width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--border); background: var(--paper); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--ink); }
 
     .lang-label { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
     .lang-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
@@ -807,22 +811,24 @@ ${JSON.stringify(bookSchema, null, 2)}
     .l-pill:hover:not(.active) { border-color: var(--teal); }
 
     .store-stack { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
-    .store-btn { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-radius: 10px; color: #fff; font-size: 15px; font-weight: 600; transition: transform .15s, opacity .15s; }
+    .store-btn { display: flex; align-items: center; justify-content: space-between; padding: 13px 18px; border-radius: 10px; color: #fff; font-size: 15px; font-weight: 600; transition: transform .15s, opacity .15s; }
     .store-btn:hover { transform: translateY(-1px); opacity: 0.95; }
     .store-btn.amazon { background: #14191D; }
     .store-btn.apple { background: #18343B; }
     .store-btn.google { background: #0D5C63; }
     .store-btn.d2d { background: #475569; }
-    .store-btn.disabled { background: var(--cream-soft); color: var(--muted); border: 1px solid var(--border); pointer-events: none; }
+    .store-btn.coming { opacity: 0.62; cursor: default; }
     .store-left { display: inline-flex; align-items: center; gap: 12px; }
+    .store-left svg { width: 20px; height: 20px; flex-shrink: 0; }
     .micro-row { display: flex; flex-wrap: wrap; gap: 18px; font-size: 12.5px; color: var(--muted); padding-top: 6px; }
 
     /* About & Media Split */
     .split-section { margin-top: 44px; padding-top: 34px; border-top: 1px solid var(--border); display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: start; }
     .split-section h2 { font-family: var(--serif); font-size: 28px; font-weight: 600; color: var(--teal-deep); margin: 0 0 12px; }
-    .about-text { font-size: 15px; color: var(--ink); line-height: 1.75; white-space: pre-line; margin: 0 0 18px; }
-    .highlights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .hi-item { background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; font-size: 13px; font-weight: 500; color: var(--ink); }
+    .about-text { font-size: 15px; color: var(--ink); line-height: 1.75; white-space: pre-line; margin: 0 0 20px; }
+    .highlights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
+    .hi-item { display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 500; color: var(--ink); }
+    .hi-item svg { width: 18px; height: 18px; color: var(--teal); flex-shrink: 0; }
 
     .media-card { background: var(--paper); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 12px 28px rgba(0,0,0,0.06); }
     .media-card-head { padding: 14px 18px; border-bottom: 1px solid var(--border); font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--teal-deep); display: flex; justify-content: space-between; align-items: center; }
@@ -855,10 +861,13 @@ ${JSON.stringify(bookSchema, null, 2)}
       .nav-links, .top-search { display: none; }
     }
     @media (max-width: 640px) {
-      .wrap { padding: 20px 16px 96px; }
+      .topbar { display: none; }
+      .m-back-bar { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: var(--cream); border-bottom: 1px solid var(--border); }
+      .wrap { padding: 18px 16px 36px; }
+      .footer-bar { padding-bottom: 84px; }
       .highlights { grid-template-columns: 1fr; }
-      .mobile-sticky-buy { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: var(--paper); border-top: 1px solid var(--border); padding: 10px 14px; gap: 8px; box-shadow: 0 -6px 20px rgba(0,0,0,0.08); }
-      .mobile-sticky-buy a { flex: 1; text-align: center; padding: 11px 8px; border-radius: 8px; color: #fff; font-size: 12.5px; font-weight: 700; }
+      .mobile-sticky-buy { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: var(--paper); border-top: 1px solid var(--border); padding: 10px 12px; gap: 8px; box-shadow: 0 -6px 20px rgba(0,0,0,0.08); }
+      .mobile-sticky-buy a { flex: 1; text-align: center; padding: 11px 8px; border-radius: 8px; color: #fff; font-size: 12px; font-weight: 700; }
     }
   </style>
 </head>
@@ -885,17 +894,30 @@ ${JSON.stringify(bookSchema, null, 2)}
     </div>
   </header>
 
+  <div class="m-back-bar">
+    <a href="/" style="display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;">← Back</a>
+    <span style="font-family:var(--serif);font-weight:600;letter-spacing:0.08em;">S.F.H BOOKS</span>
+    <button type="button" class="share-circle" onclick="navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard.writeText(location.href)" aria-label="Share">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+    </button>
+  </div>
+
   <main class="wrap">
     <div class="hero-grid">
       <div class="cover-panel">
-        <div class="cover-3d">
-          <img id="mainCoverImg" src="${escapeHtml(coverSrc || publicCoverUrl)}" alt="${escapeHtml(title)}" />
+        <div class="book-3d-wrap">
+          <div class="book-spine" aria-hidden="true"></div>
+          <div class="cover-3d">
+            <img id="mainCoverImg" src="${escapeHtml(coverSrc || publicCoverUrl)}" alt="${escapeHtml(title)}" />
+          </div>
         </div>
         <div class="thumb-strip">
           <button type="button" class="thumb-btn active" onclick="swapPreview(this, '${escapeHtml(coverSrc || publicCoverUrl)}')"><img src="${escapeHtml(coverSrc || publicCoverUrl)}" alt="Cover" /></button>
-          ${sampleImgs.map((s, idx) => `<button type="button" class="thumb-btn" onclick="swapPreview(this, '${escapeHtml(s)}')"><img src="${escapeHtml(s)}" alt="Sample ${idx + 1}" /></button>`).join('')}
+          ${sampleImgs.filter(s => s && s !== coverSrc).map((s, idx) => `<button type="button" class="thumb-btn" onclick="swapPreview(this, '${escapeHtml(s)}')"><img src="${escapeHtml(s)}" alt="Sample ${idx + 1}" /></button>`).join('')}
         </div>
-        <div class="cover-footnote">Paperback & eBook • ${escapeHtml(langBadge.label || 'English')} • S.F.H BOOKS</div>
+        <div class="cover-footnote">
+          <span>📖 Paperback & eBook</span> · <span>🌐 ${escapeHtml(langBadge.label || 'English')}</span> · <span>✦ S.F.H BOOKS</span>
+        </div>
       </div>
 
       <div>
@@ -905,8 +927,13 @@ ${JSON.stringify(bookSchema, null, 2)}
         <p class="book-author">by <strong>${escapeHtml(author)}</strong></p>
 
         <div class="price-row">
-          <span class="price-main">$${escapeHtml(String(project.price || '12.99'))}</span>
-          <span class="price-note">eBook • Available in digital & print editions</span>
+          <div>
+            <span class="price-main">$${escapeHtml(String(project.price || '12.99'))}</span>
+            <span class="price-note">eBook • Available in digital & print</span>
+          </div>
+          <button type="button" class="share-circle" onclick="navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard.writeText(location.href)" aria-label="Share">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          </button>
         </div>
 
         <div class="lang-label">Available in</div>
@@ -915,16 +942,34 @@ ${JSON.stringify(bookSchema, null, 2)}
         </div>
 
         <div class="store-stack">
-          ${amazonUrl ? `<a class="store-btn amazon" href="${escapeHtml(amazonUrl)}" target="_blank" rel="noopener" onclick="trackClick('${project.id}','amazon')"><span class="store-left"><strong>a</strong> Buy on Amazon Kindle</span><span>›</span></a>` : `<span class="store-btn disabled"><span class="store-left">Buy on Amazon Kindle</span><span>Coming soon</span></span>`}
-          ${appleUrl ? `<a class="store-btn apple" href="${escapeHtml(appleUrl)}" target="_blank" rel="noopener" onclick="trackClick('${project.id}','apple')"><span class="store-left"> Buy on Apple Books</span><span>›</span></a>` : `<span class="store-btn disabled"><span class="store-left">Buy on Apple Books</span><span>Coming soon</span></span>`}
-          ${googleUrl ? `<a class="store-btn google" href="${escapeHtml(googleUrl)}" target="_blank" rel="noopener" onclick="trackClick('${project.id}','google')"><span class="store-left">▶ Buy on Google Play</span><span>›</span></a>` : `<span class="store-btn disabled"><span class="store-left">Buy on Google Play</span><span>Coming soon</span></span>`}
+          <a class="store-btn amazon${amazonUrl ? '' : ' coming'}" href="${escapeHtml(amazonUrl || '#')}" ${amazonUrl ? `target="_blank" rel="noopener" onclick="trackClick('${project.id}','amazon')"` : 'onclick="return false;"'}>
+            <span class="store-left">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.958 10.09c0 1.232.029 2.256-.591 3.351-.502.891-1.301 1.438-2.186 1.438-1.214 0-1.922-.924-1.922-2.292 0-2.692 2.415-3.182 4.7-3.182v.685zm3.186 7.705c-.209.189-.512.201-.745.074-1.052-.872-1.238-1.276-1.814-2.106-1.734 1.767-2.962 2.297-5.209 2.297-2.66 0-4.731-1.641-4.731-4.925 0-2.565 1.391-4.309 3.37-5.164 1.715-.754 4.11-.891 5.942-1.095v-.41c0-.753.06-1.642-.383-2.294-.385-.579-1.124-.82-1.775-.82-1.205 0-2.277.618-2.54 1.897-.054.285-.261.567-.549.582l-3.061-.333c-.259-.056-.548-.266-.472-.66C6.057 1.264 9.018 0 11.716 0c1.484 0 3.421.396 4.59 1.52 1.484 1.384 1.344 3.23 1.344 5.24v4.749c0 1.428.591 2.054 1.148 2.825.197.274.24.602-.01.811-.622.521-1.731 1.486-2.341 2.027l-.003-.007z"/></svg>
+              <span>Buy on Amazon Kindle</span>
+            </span>
+            <span>${amazonUrl ? '›' : 'Coming soon'}</span>
+          </a>
+          <a class="store-btn apple${appleUrl ? '' : ' coming'}" href="${escapeHtml(appleUrl || '#')}" ${appleUrl ? `target="_blank" rel="noopener" onclick="trackClick('${project.id}','apple')"` : 'onclick="return false;"'}>
+            <span class="store-left">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.96 1.07.08 2.15-.52 2.82-1.33"/></svg>
+              <span>Buy on Apple Books</span>
+            </span>
+            <span>${appleUrl ? '›' : 'Coming soon'}</span>
+          </a>
+          <a class="store-btn google${googleUrl ? '' : ' coming'}" href="${escapeHtml(googleUrl || '#')}" ${googleUrl ? `target="_blank" rel="noopener" onclick="trackClick('${project.id}','google')"` : 'onclick="return false;"'}>
+            <span class="store-left">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5v-17c0-.59.34-1.11.84-1.35L13.69 12l-9.85 9.85c-.5-.24-.84-.76-.84-1.35zm13.81-5.38L6.05 21.34l8.49-8.49 2.27 2.27zm3.35-4.31c.34.27.59.69.59 1.19s-.22.9-.57 1.18l-2.29 1.32-2.5-2.5 2.5-2.5 2.27 1.31zM6.05 2.66l10.76 6.22-2.27 2.27-8.49-8.49z"/></svg>
+              <span>Buy on Google Play</span>
+            </span>
+            <span>${googleUrl ? '›' : 'Coming soon'}</span>
+          </a>
           ${project.draft2digitalUrl ? `<a class="store-btn d2d" href="${escapeHtml(project.draft2digitalUrl)}" target="_blank" rel="noopener" onclick="trackClick('${project.id}','draft2digital')"><span class="store-left">More Retailers (Draft2Digital)</span><span>›</span></a>` : ''}
         </div>
 
         <div class="micro-row">
           <span>✓ Instant delivery</span>
           <span>✓ Read on any device</span>
-          <span>✓ Multi-chapter illustrated guide</span>
+          <span>✓ Illustrated edition</span>
         </div>
       </div>
     </div>
@@ -934,10 +979,10 @@ ${JSON.stringify(bookSchema, null, 2)}
         <h2>About this book</h2>
         <p class="about-text">${escapeHtml(project.description || cleanDesc)}</p>
         <div class="highlights">
-          <div class="hi-item">✦ Practical scripts & real-life guidance</div>
-          <div class="hi-item">✦ Calm, step-by-step structure</div>
-          <div class="hi-item">✦ Thoughtful questions & checklists</div>
-          <div class="hi-item">✦ Designed for everyday reading</div>
+          <div class="hi-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z"/></svg><span>Practical, real-life guidance</span></div>
+          <div class="hi-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span>Step-by-step chapters</span></div>
+          <div class="hi-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg><span>Clear & calm structure</span></div>
+          <div class="hi-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Designed for everyday readers</span></div>
         </div>
       </div>
       <div class="media-card">
@@ -971,9 +1016,9 @@ ${JSON.stringify(bookSchema, null, 2)}
   </footer>
 
   <div class="mobile-sticky-buy">
-    ${amazonUrl ? `<a style="background:#14191D;" href="${escapeHtml(amazonUrl)}" target="_blank" rel="noopener">Amazon</a>` : ''}
-    ${appleUrl ? `<a style="background:#18343B;" href="${escapeHtml(appleUrl)}" target="_blank" rel="noopener">Apple</a>` : ''}
-    ${googleUrl ? `<a style="background:#0D5C63;" href="${escapeHtml(googleUrl)}" target="_blank" rel="noopener">Google Play</a>` : ''}
+    <a style="background:#14191D;${amazonUrl ? '' : 'opacity:0.65;'}" href="${escapeHtml(amazonUrl || '#')}" ${amazonUrl ? 'target="_blank" rel="noopener"' : 'onclick="return false;"'}>Amazon · $${escapeHtml(String(project.price || '12.99'))}</a>
+    <a style="background:#18343B;${appleUrl ? '' : 'opacity:0.65;'}" href="${escapeHtml(appleUrl || '#')}" ${appleUrl ? 'target="_blank" rel="noopener"' : 'onclick="return false;"'}>Apple</a>
+    <a style="background:#0D5C63;${googleUrl ? '' : 'opacity:0.65;'}" href="${escapeHtml(googleUrl || '#')}" ${googleUrl ? 'target="_blank" rel="noopener"' : 'onclick="return false;"'}>Google</a>
   </div>
 
   <script>
