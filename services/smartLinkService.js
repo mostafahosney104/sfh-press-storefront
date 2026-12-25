@@ -448,7 +448,7 @@ class SmartLinkService {
             </div>
             <div class="illustration-caption">
               "${isArabic ? 'الطبيعة لا تتسرع، ومع ذلك يتم إنجاز كل شيء.' : 'Nature does not hurry, yet everything is accomplished.'}"
-              <br><span style="font-size: 11px; color: #94a3b8;">— ${escapeHtml(title)} Plate I</span>
+              <br><span style="font-size: 11px; color: #A89B8C;">— ${escapeHtml(title)} Plate I</span>
             </div>
           </div>
         `,
@@ -485,7 +485,7 @@ class SmartLinkService {
                 </tr>
               </tbody>
             </table>
-            <p class="sample-body-text" style="font-size:11.5px; color:#64748b; margin-top:12px;">
+            <p class="sample-body-text" style="font-size:11.5px; color:#6B6259; margin-top:12px;">
               ${isArabic ? 'يتضمن الكتاب الكامل خطوات تطبيقية وأمثلة واقعية قابلة للتنفيذ فوراً.' : 'The complete edition includes actionable frameworks and step-by-step guidance.'}
             </p>
           </div>
@@ -513,7 +513,7 @@ class SmartLinkService {
             </div>
             <div class="illustration-caption">
               "${isArabic ? 'التوازن في الري يمنح الجذور حرية التنفس والنمو.' : 'Balanced aeration allows roots the vital space to breathe and expand.'}"
-              <br><span style="font-size: 11px; color: #94a3b8;">— ${escapeHtml(title)} Plate II</span>
+              <br><span style="font-size: 11px; color: #A89B8C;">— ${escapeHtml(title)} Plate II</span>
             </div>
           </div>
         `
@@ -549,7 +549,7 @@ class SmartLinkService {
             </div>
             <div class="illustration-caption">
               "${isArabic ? 'الجمال الحقيقي هو ثمرة الرعاية اليومية المستمرة.' : 'Enduring beauty is the daily harvest of mindful, patient nurture.'}"
-              <br><span style="font-size: 11px; color: #94a3b8;">— ${escapeHtml(title)} Plate III</span>
+              <br><span style="font-size: 11px; color: #A89B8C;">— ${escapeHtml(title)} Plate III</span>
             </div>
           </div>
         `
@@ -751,22 +751,22 @@ ${JSON.stringify(bookSchema, null, 2)}
   <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg-page: #f8fafc;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
+      --bg-page: #FAF6EF;
+      --text-main: #1C1917;
+      --text-muted: #6B6259;
       --card-bg: #ffffff;
-      --border-color: #e2e8f0;
-      --accent: #2563eb;
+      --border-color: #E7DCCB;
+      --accent: #B87333;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     
     body {
-      font-family: ${isArabic ? "'Cairo', system-ui, sans-serif" : "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif"};
+      font-family: ${isArabic ? "'Cairo', system-ui, sans-serif" : "'Inter', system-ui, -apple-system, sans-serif"};
       background-color: var(--bg-page);
       color: var(--text-main);
       min-height: 100vh;
@@ -807,7 +807,7 @@ ${JSON.stringify(bookSchema, null, 2)}
     .ambient-gradient-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(248, 250, 252, 0.15) 0%, rgba(248, 250, 252, 0.92) 75%, var(--bg-page) 100%);
+      background: linear-gradient(180deg, rgba(250, 246, 239, 0.15) 0%, rgba(250, 246, 239, 0.92) 75%, var(--bg-page) 100%);
     }
 
     /* Main Container */
@@ -830,7 +830,7 @@ ${JSON.stringify(bookSchema, null, 2)}
       width: 100%;
       margin-bottom: 30px;
       padding-bottom: 14px;
-      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+      border-bottom: 1px solid rgba(231, 220, 203, 0.8);
     }
 
     .brand-left-group {
@@ -845,9 +845,9 @@ ${JSON.stringify(bookSchema, null, 2)}
       gap: 6px;
       font-size: 12px;
       font-weight: 700;
-      color: #2563eb;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
+      color: #B87333;
+      background: #F6EBDD;
+      border: 1px solid #E3CBA8;
       padding: 4px 12px;
       border-radius: 20px;
     }
@@ -858,9 +858,9 @@ ${JSON.stringify(bookSchema, null, 2)}
       gap: 6px;
       font-size: 12px;
       font-weight: 700;
-      color: #0f172a;
+      color: #1C1917;
       background: #ffffff;
-      border: 1.5px solid #cbd5e1;
+      border: 1.5px solid #D8CBB6;
       padding: 4px 12px;
       border-radius: 20px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.04);
@@ -973,8 +973,8 @@ ${JSON.stringify(bookSchema, null, 2)}
       align-items: center;
       gap: 8px;
       background: #ffffff;
-      color: #0f172a;
-      border: 1.5px solid #cbd5e1;
+      color: #1C1917;
+      border: 1.5px solid #D8CBB6;
       padding: 11px 22px;
       border-radius: 28px;
       font-size: 14px;
@@ -985,8 +985,8 @@ ${JSON.stringify(bookSchema, null, 2)}
     }
 
     .btn-look-inside:hover {
-      background: #f1f5f9;
-      border-color: #94a3b8;
+      background: #F3EDE2;
+      border-color: #A89B8C;
       transform: translateY(-2px);
       box-shadow: 0 8px 22px rgba(0,0,0,0.12);
     }
@@ -1010,7 +1010,7 @@ ${JSON.stringify(bookSchema, null, 2)}
       font-size: 26px;
       font-weight: 800;
       line-height: 1.25;
-      color: #0f172a;
+      color: #1C1917;
       margin-bottom: 6px;
       letter-spacing: -0.02em;
     }
@@ -1037,11 +1037,11 @@ ${JSON.stringify(bookSchema, null, 2)}
     .book-author {
       font-size: 14px;
       font-weight: 700;
-      color: #334155;
+      color: #44403C;
     }
 
     .author-name-highlight {
-      color: #2563eb;
+      color: #B87333;
     }
 
     .lang-badge-inline {
@@ -1050,9 +1050,9 @@ ${JSON.stringify(bookSchema, null, 2)}
       gap: 5px;
       font-size: 11.5px;
       font-weight: 700;
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
+      background: #F6EBDD;
+      color: #96592A;
+      border: 1px solid #E3CBA8;
       padding: 2px 10px;
       border-radius: 12px;
     }
@@ -1072,13 +1072,13 @@ ${JSON.stringify(bookSchema, null, 2)}
       justify-content: space-between;
       margin-bottom: 14px;
       padding-bottom: 10px;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid #F3EDE2;
     }
 
     .stores-header-title {
       font-size: 13px;
       font-weight: 800;
-      color: #1e293b;
+      color: #292524;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -1089,8 +1089,8 @@ ${JSON.stringify(bookSchema, null, 2)}
     .stores-format-tag {
       font-size: 11px;
       font-weight: 600;
-      color: #64748b;
-      background: #f1f5f9;
+      color: #6B6259;
+      background: #F3EDE2;
       padding: 2px 8px;
       border-radius: 10px;
     }
@@ -1106,11 +1106,11 @@ ${JSON.stringify(bookSchema, null, 2)}
       align-items: center;
       justify-content: space-between;
       background: #ffffff;
-      border: 1.5px solid #e2e8f0;
+      border: 1.5px solid #E7DCCB;
       border-radius: 16px;
       padding: 14px 18px;
       text-decoration: none;
-      color: #0f172a;
+      color: #1C1917;
       transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(0,0,0,0.04);
@@ -1163,7 +1163,7 @@ ${JSON.stringify(bookSchema, null, 2)}
     .store-type-badge {
       font-size: 10.5px;
       font-weight: 700;
-      color: #64748b;
+      color: #6B6259;
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
@@ -1171,22 +1171,22 @@ ${JSON.stringify(bookSchema, null, 2)}
     .store-headline {
       font-size: 16px;
       font-weight: 800;
-      color: #0f172a;
+      color: #1C1917;
       margin: 1px 0;
     }
 
     .store-subheadline {
       font-size: 11.5px;
-      color: #94a3b8;
+      color: #A89B8C;
     }
 
     .store-action-pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      color: #0f172a;
+      background: #FAF6EF;
+      border: 1.5px solid #D8CBB6;
+      color: #1C1917;
       font-size: 13px;
       font-weight: 700;
       padding: 8px 16px;
@@ -1232,7 +1232,7 @@ ${JSON.stringify(bookSchema, null, 2)}
       justify-content: space-between;
       margin-bottom: 20px;
       padding-bottom: 12px;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid #F3EDE2;
     }
 
     .series-header-left {
@@ -1254,14 +1254,14 @@ ${JSON.stringify(bookSchema, null, 2)}
     .series-main-title {
       font-size: 18px;
       font-weight: 800;
-      color: #0f172a;
+      color: #1C1917;
     }
 
     .series-count-pill {
       font-size: 12px;
       font-weight: 700;
-      color: #64748b;
-      background: #f1f5f9;
+      color: #6B6259;
+      background: #F3EDE2;
       padding: 4px 12px;
       border-radius: 14px;
     }
@@ -1285,18 +1285,18 @@ ${JSON.stringify(bookSchema, null, 2)}
       align-items: center;
       text-align: center;
       background: #ffffff;
-      border: 1.5px solid #e2e8f0;
+      border: 1.5px solid #E7DCCB;
       border-radius: 14px;
       padding: 14px 12px;
       text-decoration: none;
-      color: #0f172a;
+      color: #1C1917;
       transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
       cursor: pointer;
     }
 
     .series-item-card:hover {
       transform: translateY(-5px);
-      border-color: #2563eb;
+      border-color: #B87333;
       box-shadow: 0 12px 25px rgba(37, 99, 235, 0.15);
     }
 
@@ -1321,7 +1321,7 @@ ${JSON.stringify(bookSchema, null, 2)}
     .series-item-index {
       font-size: 10px;
       font-weight: 800;
-      color: #2563eb;
+      color: #B87333;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       margin-bottom: 2px;
@@ -1330,7 +1330,7 @@ ${JSON.stringify(bookSchema, null, 2)}
     .series-item-title {
       font-size: 13px;
       font-weight: 700;
-      color: #0f172a;
+      color: #1C1917;
       line-height: 1.35;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -1342,8 +1342,8 @@ ${JSON.stringify(bookSchema, null, 2)}
     .series-view-btn {
       font-size: 11.5px;
       font-weight: 700;
-      color: #2563eb;
-      background: #eff6ff;
+      color: #B87333;
+      background: #F6EBDD;
       padding: 3px 10px;
       border-radius: 10px;
     }
@@ -1353,7 +1353,7 @@ ${JSON.stringify(bookSchema, null, 2)}
       margin-top: 36px;
       text-align: center;
       font-size: 12px;
-      color: #94a3b8;
+      color: #A89B8C;
       letter-spacing: 0.02em;
     }
 
@@ -1424,17 +1424,17 @@ ${JSON.stringify(bookSchema, null, 2)}
       align-items: center;
       justify-content: space-between;
       padding: 10px 16px;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid #F3EDE2;
       background: #ffffff;
       z-index: 100;
-      color: #0f172a;
+      color: #1C1917;
       flex-shrink: 0;
     }
 
     .ereader-header-title {
       font-size: 13.5px;
       font-weight: 800;
-      color: #1e293b;
+      color: #292524;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -1454,18 +1454,18 @@ ${JSON.stringify(bookSchema, null, 2)}
     .modal-badge-chip {
       font-size: 11px;
       font-weight: 700;
-      background: #eff6ff;
-      color: #1d4ed8;
+      background: #F6EBDD;
+      color: #96592A;
       padding: 3px 8px;
       border-radius: 10px;
-      border: 1px solid #bfdbfe;
+      border: 1px solid #E3CBA8;
       flex-shrink: 0;
     }
 
     .btn-ereader-close {
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
-      color: #64748b;
+      background: #F3EDE2;
+      border: 1px solid #E7DCCB;
+      color: #6B6259;
       width: 32px;
       height: 32px;
       border-radius: 50%;
@@ -1647,19 +1647,19 @@ ${JSON.stringify(bookSchema, null, 2)}
       gap: 12px;
       padding: 10px 18px;
       background: #ffffff;
-      border-top: 1px solid #f1f5f9;
+      border-top: 1px solid #F3EDE2;
       z-index: 100;
       flex-shrink: 0;
     }
       background: #ffffff;
-      border-top: 1px solid #f1f5f9;
+      border-top: 1px solid #F3EDE2;
       z-index: 100;
     }
     .btn-ereader-arrow {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: #FAF6EF;
+      border: 1px solid #E7DCCB;
       font-size: 14px;
-      color: #334155;
+      color: #44403C;
       cursor: pointer;
       padding: 7px 12px;
       border-radius: 8px;
@@ -1670,9 +1670,9 @@ ${JSON.stringify(bookSchema, null, 2)}
       justify-content: center;
     }
     .btn-ereader-arrow:hover {
-      background: #eff6ff;
-      color: #2563eb;
-      border-color: #bfdbfe;
+      background: #F6EBDD;
+      color: #B87333;
+      border-color: #E3CBA8;
     }
     .btn-ereader-arrow:disabled {
       opacity: 0.35;
@@ -1689,7 +1689,7 @@ ${JSON.stringify(bookSchema, null, 2)}
       width: 100%;
       height: 5px;
       -webkit-appearance: none;
-      background: #e2e8f0;
+      background: #E7DCCB;
       border-radius: 999px;
       outline: none;
     }
@@ -1698,14 +1698,14 @@ ${JSON.stringify(bookSchema, null, 2)}
       width: 14px;
       height: 14px;
       border-radius: 50%;
-      background: #2563eb;
+      background: #B87333;
       cursor: pointer;
       box-shadow: 0 1px 4px rgba(37,99,235,0.3);
     }
     .ereader-counter-text {
       font-size: 12px;
       font-weight: 700;
-      color: #64748b;
+      color: #6B6259;
       letter-spacing: 0.5px;
     }
 
@@ -1713,7 +1713,7 @@ ${JSON.stringify(bookSchema, null, 2)}
     .page-top-num {
       font-size: 11px;
       font-weight: 700;
-      color: #94a3b8;
+      color: #A89B8C;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       margin-bottom: 8px;
@@ -1728,42 +1728,42 @@ ${JSON.stringify(bookSchema, null, 2)}
 
     .sample-page-inner.title-page { text-align: center; align-items: center; }
     .ornament { color: #d97706; font-size: 16px; margin-bottom: 10px; letter-spacing: 4px; }
-    .sample-title { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: #0f172a; margin-bottom: 6px; line-height: 1.25; }
-    .sample-subtitle { font-size: 13px; color: #64748b; margin-bottom: 16px; }
-    .divider-line { width: 50px; height: 2px; background: #cbd5e1; margin-bottom: 14px; }
-    .sample-author { font-size: 13.5px; color: #334155; margin-bottom: 16px; }
-    .sample-badge-edition { font-size: 11.5px; background: #eff6ff; color: #2563eb; padding: 4px 14px; border-radius: 14px; font-weight: 700; }
+    .sample-title { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 700; color: #1C1917; margin-bottom: 6px; line-height: 1.25; }
+    .sample-subtitle { font-size: 13px; color: #6B6259; margin-bottom: 16px; }
+    .divider-line { width: 50px; height: 2px; background: #D8CBB6; margin-bottom: 14px; }
+    .sample-author { font-size: 13.5px; color: #44403C; margin-bottom: 16px; }
+    .sample-badge-edition { font-size: 11.5px; background: #F6EBDD; color: #B87333; padding: 4px 14px; border-radius: 14px; font-weight: 700; }
 
     .toc-page { text-align: ${isArabic ? 'right' : 'left'}; }
-    .sample-chapter-heading { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: #0f172a; margin-bottom: 12px; }
+    .sample-chapter-heading { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 700; color: #1C1917; margin-bottom: 12px; }
     .toc-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
-    .toc-item { display: flex; align-items: baseline; justify-content: space-between; font-size: 12px; color: #334155; }
-    .toc-num { font-weight: 800; color: #2563eb; margin-right: 6px; }
-    .toc-dots { flex: 1; border-bottom: 1px dotted #cbd5e1; margin: 0 6px; }
-    .toc-footer { font-size: 11px; color: #94a3b8; font-style: italic; }
+    .toc-item { display: flex; align-items: baseline; justify-content: space-between; font-size: 12px; color: #44403C; }
+    .toc-num { font-weight: 800; color: #B87333; margin-right: 6px; }
+    .toc-dots { flex: 1; border-bottom: 1px dotted #D8CBB6; margin: 0 6px; }
+    .toc-footer { font-size: 11px; color: #A89B8C; font-style: italic; }
 
     .chapter-number-label { font-size: 10.5px; font-weight: 800; color: #b45309; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
-    .sample-body-text { font-size: 12.5px; line-height: 1.65; color: #334155; margin-bottom: 10px; text-align: justify; }
+    .sample-body-text { font-size: 12.5px; line-height: 1.65; color: #44403C; margin-bottom: 10px; text-align: justify; }
     .sample-body-text.drop-cap::first-letter {
       float: ${isArabic ? 'right' : 'left'};
-      font-family: 'Playfair Display', serif;
+      font-family: 'Fraunces', serif;
       font-size: 40px;
       line-height: 34px;
       padding-top: 4px;
       padding-right: ${isArabic ? '0' : '8px'};
       padding-left: ${isArabic ? '8px' : '0'};
-      color: #2563eb;
+      color: #B87333;
       font-weight: 700;
     }
 
     .highlight-callout {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-left: 4px solid #2563eb;
+      background: #FAF6EF;
+      border: 1px solid #E7DCCB;
+      border-left: 4px solid #B87333;
       padding: 10px 12px;
       border-radius: 6px;
       font-size: 11.5px;
-      color: #1e293b;
+      color: #292524;
       margin: 8px 0;
       display: flex;
       gap: 8px;
@@ -1785,7 +1785,7 @@ ${JSON.stringify(bookSchema, null, 2)}
       padding: 8px;
       margin: 10px 0;
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
-      border: 1px solid #f1f5f9;
+      border: 1px solid #F3EDE2;
       box-sizing: border-box;
       overflow: hidden;
     }
@@ -1800,7 +1800,7 @@ ${JSON.stringify(bookSchema, null, 2)}
       display: block;
       margin: 0 auto;
     }
-    .illustration-caption { font-size: 11.5px; color: #64748b; font-style: italic; text-align: center; margin-top: 6px; }
+    .illustration-caption { font-size: 11.5px; color: #6B6259; font-style: italic; text-align: center; margin-top: 6px; }
 
     .sample-mini-table {
       width: 100%;
@@ -1810,32 +1810,32 @@ ${JSON.stringify(bookSchema, null, 2)}
     }
 
     .sample-mini-table th {
-      background: #f1f5f9;
-      color: #1e293b;
+      background: #F3EDE2;
+      color: #292524;
       font-weight: 700;
       padding: 6px 8px;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #E7DCCB;
       text-align: ${isArabic ? 'right' : 'left'};
     }
 
     .sample-mini-table td {
       padding: 6px 8px;
-      border: 1px solid #e2e8f0;
-      color: #334155;
+      border: 1px solid #E7DCCB;
+      color: #44403C;
     }
 
     .routine-cards { display: flex; flex-direction: column; gap: 8px; }
-    .routine-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 10px; font-size: 11.5px; }
-    .routine-tag { font-size: 10px; font-weight: 800; color: #2563eb; text-transform: uppercase; margin-bottom: 2px; display: block; }
+    .routine-card { background: #FAF6EF; border: 1px solid #E7DCCB; border-radius: 6px; padding: 8px 10px; font-size: 11.5px; }
+    .routine-tag { font-size: 10px; font-weight: 800; color: #B87333; text-transform: uppercase; margin-bottom: 2px; display: block; }
 
-    .sample-check-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 12px; color: #334155; }
+    .sample-check-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 12px; color: #44403C; }
     .sample-check-list li { display: flex; align-items: flex-start; gap: 8px; }
     .sample-check-list li span { color: #10b981; font-weight: 800; }
 
     .cta-page { text-align: center; align-items: center; }
     .cta-badge { font-size: 11.5px; font-weight: 700; color: #b45309; margin-bottom: 8px; }
     .cta-buy-btn {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      background: linear-gradient(135deg, #B87333, #96592A);
       color: #ffffff;
       border: none;
       padding: 12px 28px;
@@ -1858,8 +1858,8 @@ ${JSON.stringify(bookSchema, null, 2)}
 
     .flip-btn {
       background: #ffffff;
-      border: 1.5px solid #cbd5e1;
-      color: #0f172a;
+      border: 1.5px solid #D8CBB6;
+      color: #1C1917;
       padding: 9px 20px;
       border-radius: 20px;
       font-size: 13px;
@@ -1872,7 +1872,7 @@ ${JSON.stringify(bookSchema, null, 2)}
       transition: all 0.2s;
     }
 
-    .flip-btn:hover:not(:disabled) { background: #f1f5f9; border-color: #94a3b8; }
+    .flip-btn:hover:not(:disabled) { background: #F3EDE2; border-color: #A89B8C; }
     .flip-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
     .page-indicator { font-size: 13px; color: #475569; font-weight: 700; }
@@ -1953,8 +1953,8 @@ ${JSON.stringify(bookSchema, null, 2)}
               <div class="store-card-left">
                 <div class="store-icon-56">
                   <svg viewBox="0 0 100 100" width="56" height="56">
-                    <rect width="100" height="100" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
-                    <text x="50" y="52" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="22" font-weight="800" fill="#232f3e" text-anchor="middle" letter-spacing="-0.5">kindle</text>
+                    <rect width="100" height="100" rx="16" fill="#ffffff" stroke="#E7DCCB" stroke-width="2"/>
+                    <text x="50" y="52" font-family="'Inter', system-ui, sans-serif" font-size="22" font-weight="800" fill="#232f3e" text-anchor="middle" letter-spacing="-0.5">kindle</text>
                     <path d="M 28 66 Q 50 78 72 66" fill="none" stroke="#ff9900" stroke-width="4.5" stroke-linecap="round"/>
                     <polygon points="73,63 77,69 69,69" fill="#ff9900" transform="rotate(15 73 66)"/>
                   </svg>
@@ -2003,7 +2003,7 @@ ${JSON.stringify(bookSchema, null, 2)}
               <div class="store-card-left">
                 <div class="store-icon-56">
                   <svg viewBox="0 0 100 100" width="56" height="56">
-                    <rect width="100" height="100" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+                    <rect width="100" height="100" rx="16" fill="#ffffff" stroke="#E7DCCB" stroke-width="2"/>
                     <defs>
                       <linearGradient id="gPlayGrad56" x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stop-color="#00C3FF"/>
@@ -2058,11 +2058,11 @@ ${JSON.stringify(bookSchema, null, 2)}
 
     <!-- Official Book Video Preview Section (If Video Exists) -->
     ${options.videoSrc ? `
-    <section class="video-showcase-section" style="width: 100%; margin-top: 24px; background: var(--card-bg, #ffffff); border: 1px solid var(--border-color, #e2e8f0); border-radius: 20px; padding: 22px 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: center;">
+    <section class="video-showcase-section" style="width: 100%; margin-top: 24px; background: var(--card-bg, #ffffff); border: 1px solid var(--border-color, #E7DCCB); border-radius: 20px; padding: 22px 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: center;">
       <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 14px;">
         <span style="font-size: 20px;">🎬</span>
-        <h3 style="font-size: 16px; font-weight: 800; color: #0f172a; margin: 0;">${isArabic ? 'معاينة الفيديو الترويجي الرسمي' : 'Official Book Video Preview'}</h3>
-        <span style="background: #eff6ff; color: #2563eb; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 12px;">HD Video</span>
+        <h3 style="font-size: 16px; font-weight: 800; color: #1C1917; margin: 0;">${isArabic ? 'معاينة الفيديو الترويجي الرسمي' : 'Official Book Video Preview'}</h3>
+        <span style="background: #F6EBDD; color: #B87333; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 12px;">HD Video</span>
       </div>
       <div style="max-width: 520px; margin: 0 auto; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 32px rgba(15,23,42,0.12); background: #000;">
         <video controls playsinline preload="metadata" style="width: 100%; display: block;" poster="${escapeHtml(coverSrc)}">
@@ -2355,7 +2355,7 @@ ${JSON.stringify(bookSchema, null, 2)}
       const firstStore = document.querySelector('.store-floating-card');
       if (firstStore) {
         firstStore.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        firstStore.style.borderColor = '#2563eb';
+        firstStore.style.borderColor = '#B87333';
         setTimeout(function() { firstStore.style.borderColor = ''; }, 1500);
       }
     }
