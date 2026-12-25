@@ -388,6 +388,23 @@ export async function buildModernPortal(outputDirArg) {
       .section-head h2, .navy-band h2 { font-size: 26px; }
       .toolbar select { flex: 1; min-height: 44px; }
     }
+
+    /* V3 dynamic layer */
+    @keyframes fadeUp { from { opacity:0; transform:translateY(26px);} to { opacity:1; transform:none;} }
+    @keyframes floaty { 0%,100%{transform:rotate(-1deg) translateY(0);} 50%{transform:rotate(0deg) translateY(-12px);} }
+    @keyframes marquee { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+    .hero > div:first-child { animation: fadeUp .9s ease both; }
+    .spotlight-card { animation: floaty 6s ease-in-out infinite; }
+    .book-card, .series-card { opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease, box-shadow .25s ease; }
+    .book-card.in, .series-card.in { opacity:1; transform:none; }
+    .book-card:hover { transform:translateY(-8px) scale(1.015); }
+    .book-cover img { transition:transform .5s ease; }
+    .book-card:hover .book-cover img { transform:scale(1.06); }
+    .marquee { overflow:hidden; border-block:1px solid var(--border); padding:14px 0; margin:8px 0 0; }
+    .marquee-track { display:flex; gap:48px; width:max-content; animation:marquee 36s linear infinite; font-family:'Fraunces',serif; font-size:17px; color:var(--muted); white-space:nowrap; }
+    .marquee:hover .marquee-track { animation-play-state:paused; }
+    .site-header.scrolled { box-shadow:0 10px 30px rgba(28,25,23,.10); }
+    @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } .book-card,.series-card{opacity:1;transform:none;} }
   </style>
 </head>
 <body>
@@ -438,6 +455,7 @@ export async function buildModernPortal(outputDirArg) {
         </div>` : ''}
       </section>
 
+      <div class="marquee" aria-hidden="true"><div class="marquee-track">${catalogSeries.map(s=>`<span>${esc(s.title)}</span>`).join('')}${catalogSeries.map(s=>`<span>${esc(s.title)}</span>`).join('')}</div></div>
       <div class="section-head" id="catalog-books">
         <h2 data-i18n="featured">Featured &amp; Latest Books</h2><span id="booksCount" style="font-size:13px;color:var(--muted);font-weight:700;"></span>
       </div>
@@ -582,6 +600,9 @@ export async function buildModernPortal(outputDirArg) {
       const card = document.querySelector('.series-card[href="?series=' + CSS.escape(activeSeries) + '"] h3');
       if (card) document.getElementById('filterLabel').textContent = card.textContent;
     }
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.08 });
+    document.querySelectorAll('.book-card, .series-card').forEach(el => io.observe(el));
+    addEventListener('scroll', () => document.querySelector('.site-header')?.classList.toggle('scrolled', scrollY > 24), { passive: true });
     applyLang();
   </script>
 </body>
