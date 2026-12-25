@@ -424,6 +424,19 @@ export async function buildModernPortal(outputDirArg) {
     .cover-collage a:nth-child(3){ right:0; top:78px; transform:rotate(6deg); }
     @media (max-width:960px){ .hero-band .hero h1{font-size:40px;} .cover-collage{min-height:380px;} }
     @media (max-width:600px){ .cover-collage{min-height:300px;} .hero-band .hero{padding:44px 0 52px;} }
+
+    /* V4 mobile app layout */
+    .bottom-nav { display:none; }
+    @media (max-width:700px){
+      body { padding-bottom:76px; }
+      .bottom-nav { display:flex; position:fixed; left:12px; right:12px; bottom:12px; z-index:60; background:rgba(255,252,246,.94); backdrop-filter:blur(14px); border:1px solid var(--border); border-radius:22px; padding:10px 6px; justify-content:space-around; box-shadow:0 18px 40px rgba(28,25,23,.18); }
+      .bottom-nav a { color:var(--muted); text-decoration:none; font-size:11px; font-weight:600; text-align:center; }
+      .bottom-nav a b { display:block; font-size:19px; line-height:1.2; }
+      .books-grid { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:10px; }
+      .book-card { min-width:62%; scroll-snap-align:start; }
+      .series-grid { display:flex; overflow-x:auto; }
+      .series-card { min-width:72%; }
+    }
   </style>
 </head>
 <body>
@@ -615,6 +628,7 @@ export async function buildModernPortal(outputDirArg) {
     addEventListener('scroll', () => document.querySelector('.site-header')?.classList.toggle('scrolled', scrollY > 24), { passive: true });
     applyLang();
   </script>
+<nav class="bottom-nav"><a href="./"><b>⌂</b>Home</a><a href="#catalog-books"><b>▦</b>Books</a><a href="#series"><b>≣</b>Series</a><a href="#catalog-books"><b>⌕</b>Search</a></nav>
 </body>
 </html>`;
 
