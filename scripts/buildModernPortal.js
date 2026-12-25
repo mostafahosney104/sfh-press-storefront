@@ -369,6 +369,25 @@ export async function buildModernPortal(outputDirArg) {
     .series-meta h3 { font-family: 'Fraunces', serif; font-size: 18px; }
     .site-footer { padding: 40px 0; }
     @media (max-width: 960px) { .hero { padding: 44px 0 36px; gap: 32px; } .hero h1 { font-size: 38px; } .books-grid { gap: 16px; } .spotlight-cover { width: 140px; } }
+
+    /* V2 mobile (mockup-matched) */
+    @media (max-width: 600px) {
+      .container { padding: 0 16px; }
+      .header-inner { gap: 10px; }
+      .brand { font-size: 21px; }
+      .search-box { order: 3; flex-basis: 100%; max-width: none; }
+      .hero { padding: 36px 0 28px; }
+      .hero h1 { font-size: 34px; }
+      .hero p { font-size: 15.5px; }
+      .btn-copper { width: 100%; padding: 16px; }
+      .spotlight-card { flex-direction: column; text-align: center; transform: none; }
+      .spotlight-cover { width: 170px; }
+      .books-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+      .book-card { padding: 12px; border-radius: 16px; }
+      .book-title { font-size: 15px; }
+      .section-head h2, .navy-band h2 { font-size: 26px; }
+      .toolbar select { flex: 1; min-height: 44px; }
+    }
   </style>
 </head>
 <body>
